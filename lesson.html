@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson | MASTERCLASS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="lesson-topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">M</span>
+            <span>MASTER<span class="brand-light">CLASS</span></span>
+        </a>
+        <a href="cybersecurity.html" class="back-link">← Course curriculum</a>
+    </header>
+
+    <main class="lesson-layout">
+
+        <aside class="lesson-sidebar">
+            <p class="eyebrow">YOUR CURRICULUM</p>
+            <h2>Introduction to Cybersecurity</h2>
+            <div id="lessonNavigation"></div>
+            <div class="lesson-progress-box">
+                <p>Your progress</p>
+                <progress id="lessonProgress" value="0" max="4"></progress>
+                <small id="progressText">0 of 4 lessons completed</small>
+            </div>
+        </aside>
+
+        <section class="lesson-main">
+
+            <div class="lesson-heading">
+                <div>
+                    <p class="eyebrow" id="lessonNumber">MODULE 01 · LESSON 01</p>
+                    <h1 id="lessonTitle">Loading lesson...</h1>
+                    <p id="lessonDescription"></p>
+                </div>
+                <span id="lessonLevel" class="lesson-level">BEGINNER</span>
+            </div>
+
+            <section class="lesson-objectives">
+                <h2>What you will learn</h2>
+                <ul id="lessonObjectives"></ul>
+            </section>
+
+            <article class="lesson-content" id="lessonBody"></article>
+
+            <section class="lesson-exercise">
+                <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+                <h2>Knowledge check</h2>
+                <p id="exerciseQuestion"></p>
+                <div id="exerciseOptions"></div>
+                <button class="primary-button" id="checkAnswer">
+                    Check answer →
+                </button>
+                <p id="exerciseFeedback" aria-live="polite"></p>
+            </section>
+
+            <div class="lesson-navigation-buttons">
+                <button class="secondary-button" id="previousLesson">
+                    ← Previous lesson
+                </button>
+                <button class="primary-button" id="nextLesson">
+                    Next lesson →
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="lesson.js"></script>
+</body>
+</html>
