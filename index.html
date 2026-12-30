@@ -1,31 +1,316 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CyberPath: the cybersecurity library</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MASTERCLASS Cybersecurity Academy. Learn cybersecurity through structured lessons and practical labs.">
+    <title>MASTERCLASS | Cybersecurity Academy</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<header>
-<h1>CyberPath Library</h1>
-<p>Learn, try the command, then pass the quiz. Only test systems you own or have permission to test.</p>
-</header>
-<h2>Choose a book</h2>
-<div class="row" id="paths"></div>
-<div class="row" id="levels"></div>
-<p id="count" aria-live="polite"></p>
-<progress id="bar" value="0" aria-label="Progress"></progress>
-<div id="lessons"></div>
-<h2>Tools and commands</h2>
-<input id="find" type="search" aria-label="Search tools" placeholder="Search, e.g. packets or password">
-<div id="tools"></div>
-<h2>Practice terminal</h2>
-<p>A simulation, so nothing real is touched. Type help to begin.</p>
-<pre id="out" aria-live="polite"></pre>
-<input id="cmd" aria-label="Terminal command" placeholder="Type a command and press Enter" autocapitalize="off" autocomplete="off" spellcheck="false">
-</main>
-<script src="script.js"></script>
+
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">M</span>
+                <span>MASTER<span class="brand-light">CLASS</span></span>
+            </a>
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#learning" class="nav-link">
+                    <span>◈</span> My Learning
+                </a>
+                <a href="#programmes" class="nav-link">
+                    <span>▤</span> Courses
+                </a>
+                <a href="#labs" class="nav-link">
+                    <span>⌘</span> Practical Labs
+                </a>
+                <a href="#tools" class="nav-link">
+                    <span>⚙</span> Security Tools
+                </a>
+
+                <p class="nav-heading">MY ACADEMY</p>
+
+                <a href="#certificates" class="nav-link">
+                    <span>♜</span> Certificates
+                </a>
+                <a href="#resources" class="nav-link">
+                    <span>▧</span> Resources
+                </a>
+                <a href="#profile" class="nav-link">
+                    <span>◉</span> My Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="upgrade-card">
+                    <div class="upgrade-icon">✦</div>
+                    <h3>Keep learning</h3>
+                    <p>Your cybersecurity journey starts here.</p>
+                    <a href="#programmes">Explore courses →</a>
+                </div>
+                <p class="sidebar-credit">Built in Kenya 🇰🇪</p>
+            </div>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <button class="menu-button" id="menuToggle"
+                    aria-label="Open menu" aria-expanded="false">☰</button>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="siteSearch"
+                        placeholder="Search courses, lessons and tools...">
+                </div>
+
+                <div class="topbar-right">
+                    <button class="icon-button" aria-label="Notifications">♧</button>
+                    <div class="profile-mini">
+                        <div class="avatar">WI</div>
+                        <div>
+                            <strong>Student</strong>
+                            <small>Cyber learner</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">CYBERSECURITY LEARNING PLATFORM</p>
+                    <h1>Welcome to <span>MASTERCLASS</span></h1>
+                    <p class="welcome-text">
+                        Learn cybersecurity, develop practical skills and
+                        understand how to protect digital systems.
+                    </p>
+                    <a href="#programmes" class="primary-button">
+                        Explore learning paths <span>→</span>
+                    </a>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="shield">⬡</div>
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <span class="floating-code">01 / SECURITY</span>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card purple-card">
+                    <div class="stat-top">
+                        <span>Learning paths</span><span>◈</span>
+                    </div>
+                    <h2>10</h2>
+                    <p>Cybersecurity subjects</p>
+                </article>
+
+                <article class="stat-card blue-card">
+                    <div class="stat-top">
+                        <span>Practical labs</span><span>⌘</span>
+                    </div>
+                    <h2>Coming soon</h2>
+                    <p>Hands-on practice</p>
+                </article>
+
+                <article class="stat-card pink-card">
+                    <div class="stat-top">
+                        <span>Certificates</span><span>♜</span>
+                    </div>
+                    <h2>Available later</h2>
+                    <p>Course completion awards</p>
+                </article>
+
+                <article class="stat-card cyan-card">
+                    <div class="stat-top">
+                        <span>AI tutor</span><span>✧</span>
+                    </div>
+                    <h2>Coming soon</h2>
+                    <p>Personal learning assistant</p>
+                </article>
+            </section>
+
+            <div class="content-grid">
+
+                <section class="panel learning-panel" id="learning">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR JOURNEY</p>
+                            <h2>Continue learning</h2>
+                        </div>
+                        <a href="#programmes">View all →</a>
+                    </div>
+
+                    <div class="empty-learning">
+                        <div class="empty-icon">▤</div>
+                        <h3>Your learning journey starts here</h3>
+                        <p>
+                            Choose a cybersecurity learning path to begin
+                            your first lesson.
+                        </p>
+                        <a href="#programmes" class="secondary-button">
+                            Browse courses
+                        </a>
+                    </div>
+                </section>
+
+                <section class="panel activity-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">ACADEMY OVERVIEW</p>
+                            <h2>Learning environment</h2>
+                        </div>
+                        <span class="status-dot">● Online</span>
+                    </div>
+
+                    <div class="environment-item">
+                        <span class="environment-icon purple-bg">⌘</span>
+                        <div>
+                            <strong>Practice labs</strong>
+                            <p>Safe cybersecurity exercises</p>
+                        </div>
+                    </div>
+
+                    <div class="environment-item">
+                        <span class="environment-icon blue-bg">▤</span>
+                        <div>
+                            <strong>Study materials</strong>
+                            <p>Notes, examples and quizzes</p>
+                        </div>
+                    </div>
+
+                    <div class="environment-item">
+                        <span class="environment-icon pink-bg">✧</span>
+                        <div>
+                            <strong>AI learning assistant</strong>
+                            <p>Guided explanations and support</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="courses-section" id="programmes">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">BUILD YOUR KNOWLEDGE</p>
+                        <h2>Cybersecurity learning paths</h2>
+                    </div>
+                    <span class="section-note">Beginner to advanced</span>
+                </div>
+
+                <div class="course-grid">
+
+                    <article class="course-card">
+                        <div class="course-icon purple-bg">◈</div>
+                        <span class="course-level">BEGINNER</span>
+                        <h3>Cybersecurity Fundamentals</h3>
+                        <p>Understand security principles, threats, risks and protection.</p>
+                        <a href="cybersecurity.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon blue-bg">⌘</div>
+                        <span class="course-level">BEGINNER</span>
+                        <h3>Networking Fundamentals</h3>
+                        <p>Learn IP addresses, DNS, TCP/IP, ports and networks.</p>
+                        <a href="networking.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon pink-bg">$_</div>
+                        <span class="course-level">BEGINNER</span>
+                        <h3>Linux Fundamentals</h3>
+                        <p>Explore Linux, terminal commands, files and permissions.</p>
+                        <a href="linux.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon cyan-bg">{ }</div>
+                        <span class="course-level">BEGINNER</span>
+                        <h3>Programming for Security</h3>
+                        <p>Develop programming foundations using Python and other languages.</p>
+                        <a href="programming.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon blue-bg">⌕</div>
+                        <span class="course-level">INTERMEDIATE</span>
+                        <h3>Ethical Hacking</h3>
+                        <p>Study authorised security testing and assessment methods.</p>
+                        <a href="ethical-hacking.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon purple-bg">⬡</div>
+                        <span class="course-level">INTERMEDIATE</span>
+                        <h3>Web Application Security</h3>
+                        <p>Understand common web vulnerabilities and their prevention.</p>
+                        <a href="web-security.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon pink-bg">🔐</div>
+                        <span class="course-level">INTERMEDIATE</span>
+                        <h3>Cryptography</h3>
+                        <p>Learn encryption, hashing, digital signatures and integrity.</p>
+                        <a href="cryptography.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon cyan-bg">⌁</div>
+                        <span class="course-level">ADVANCED</span>
+                        <h3>Digital Forensics</h3>
+                        <p>Study digital evidence, investigation and incident response.</p>
+                        <a href="forensics.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon blue-bg">◉</div>
+                        <span class="course-level">ADVANCED</span>
+                        <h3>Security Operations</h3>
+                        <p>Explore monitoring, threat detection and security operations.</p>
+                        <a href="security-operations.html">Explore course →</a>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-icon purple-bg">☁</div>
+                        <span class="course-level">ADVANCED</span>
+                        <h3>Cloud Security</h3>
+                        <p>Understand cloud environments, identity and protection.</p>
+                        <a href="cloud-security.html">Explore course →</a>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="bottom-banner" id="labs">
+                <div>
+                    <p class="eyebrow">PRACTICAL KNOWLEDGE</p>
+                    <h2>Don't just learn cybersecurity. Practise it.</h2>
+                    <p>Build your skills with safe, guided and authorised exercises.</p>
+                </div>
+                <a href="#programmes" class="primary-button">Start exploring →</a>
+            </section>
+
+            <footer>
+                <p>MASTERCLASS Cybersecurity Academy</p>
+                <p>Made by Wesamba Innocent from Kenya 🇰🇪</p>
+                <small>© <span id="year"></span> MASTERCLASS. All rights reserved.</small>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
