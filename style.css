@@ -1,4 +1,139 @@
 
+/* MASTERCLASS HOMEPAGE EXPANSION */
+
+.open-access-label {
+    color: #d8b4fe;
+    background: rgba(168,85,247,0.12);
+    border: 1px solid rgba(168,85,247,0.25);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.hero-note {
+    margin-top: 18px;
+    color: #aaa5bd;
+    font-size: 13px;
+}
+
+.section-note {
+    display: block;
+    color: #aaa5bd;
+    margin-top: 10px;
+}
+
+.roadmap-note {
+    color: #aaa5bd;
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.extra-section {
+    margin-top: 65px;
+}
+
+.extra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.extra-card,
+.assistant-banner,
+.certificate-banner {
+    padding: 25px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.extra-card h3 {
+    margin-bottom: 12px;
+}
+
+.extra-card p,
+.assistant-banner p,
+.certificate-banner p {
+    color: #aaa5bd;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.extra-card a {
+    color: #c084fc;
+    text-decoration: none;
+}
+
+.assistant-banner {
+    background: linear-gradient(
+        120deg,
+        rgba(124,58,237,0.18),
+        rgba(219,39,119,0.10)
+    );
+}
+
+.certificate-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: linear-gradient(
+        120deg,
+        rgba(124,58,237,0.18),
+        rgba(219,39,119,0.10)
+    );
+}
+
+.footer-brand {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #d8b4fe;
+    margin-bottom: 12px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #c084fc;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .extra-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .certificate-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 550px) {
+    .extra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .open-access-label {
+        font-size: 9px;
+        padding: 8px;
+    }
+}
+
 :root {
     --background: #080817;
     --sidebar: #11112b;
