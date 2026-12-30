@@ -1,0 +1,28 @@
+:root{color-scheme:dark;--bg:#03150f;--card:#0a271d;--ink:#d8ffe4;--mute:#8fc7a3;--line:#1f5c3f;--accent:#3ee07a;--on:#02150b;--bad:#ff9a92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 16px}
+h2{color:var(--accent);margin-top:32px}
+code{color:var(--accent);overflow-wrap:anywhere}
+h3{color:var(--accent);font-size:1rem;margin:12px 0 0}
+h1{color:var(--accent);margin:0;font-size:2.2rem}
+p{color:var(--mute)}
+button,input{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 14px}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.row button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+.opts{display:grid;gap:8px}
+progress{width:100%;accent-color:var(--accent)}
+pre{background:#000;color:var(--accent);padding:12px;border-radius:8px;height:220px;overflow:auto;white-space:pre-wrap;margin:0}
+input{width:100%;font-family:monospace;margin-top:8px}
+
+/* Library look: topics are books on a shelf */
+h1,h2{font-family:Georgia,serif}
+header{border-bottom:6px double var(--line);margin-bottom:8px}
+#paths{align-items:flex-end;flex-wrap:nowrap;overflow-x:auto;padding:8px 8px 0;border-bottom:10px solid var(--line)}
+#paths button{writing-mode:vertical-rl;height:180px;min-width:58px;border-radius:6px 6px 0 0;border-top:6px solid var(--accent);font-family:Georgia,serif;font-weight:600}
+#paths button[aria-pressed=true]{height:200px}
+#lessons details{border-left:8px solid var(--accent)}
