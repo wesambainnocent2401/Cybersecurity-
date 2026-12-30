@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | MASTERCLASS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <a href="index.html" class="logo">MASTERCLASS</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cybersecurity.html">Academy</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <p class="section-label">STUDENT AREA</p>
+            <h1>Your Learning Dashboard</h1>
+            <p>
+                Track your progress and continue your cybersecurity journey.
+            </p>
+        </section>
+
+        <section class="dashboard-overview">
+            <div class="dashboard-stat">
+                <span>Overall Progress</span>
+                <h2 id="overallProgress">0%</h2>
+                <div class="progress-track">
+                    <div id="overallProgressBar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-stat">
+                <span>Lessons Completed</span>
+                <h2 id="completedLessons">0 / 12</h2>
+            </div>
+
+            <div class="dashboard-stat">
+                <span>Modules</span>
+                <h2>3</h2>
+            </div>
+        </section>
+
+        <section class="dashboard-modules">
+            <h2>My Learning Progress</h2>
+
+            <div class="dashboard-module">
+                <div>
+                    <h3>Module 1: Introduction to Cybersecurity</h3>
+                    <p id="module1Text">0 of 4 lessons completed</p>
+                </div>
+                <div class="progress-track">
+                    <div id="module1Bar" class="progress-fill"></div>
+                </div>
+                <a href="lesson.html?module=1&lesson=1">Open Module →</a>
+            </div>
+
+            <div class="dashboard-module">
+                <div>
+                    <h3>Module 2: Computer and Networking Fundamentals</h3>
+                    <p id="module2Text">0 of 4 lessons completed</p>
+                </div>
+                <div class="progress-track">
+                    <div id="module2Bar" class="progress-fill"></div>
+                </div>
+                <a href="lesson.html?module=2&lesson=1">Open Module →</a>
+            </div>
+
+            <div class="dashboard-module">
+                <div>
+                    <h3>Module 3: Linux Fundamentals</h3>
+                    <p id="module3Text">0 of 4 lessons completed</p>
+                </div>
+                <div class="progress-track">
+                    <div id="module3Bar" class="progress-fill"></div>
+                </div>
+                <a href="lesson.html?module=3&lesson=1">Open Module →</a>
+            </div>
+        </section>
+
+        <section class="dashboard-action">
+            <h2>Ready to continue?</h2>
+            <p>Keep learning, practise your skills and build your knowledge.</p>
+            <a href="cybersecurity.html" class="primary-button">
+                Continue Learning →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MASTERCLASS — made by Wesamba Innocent from Kenya</p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
