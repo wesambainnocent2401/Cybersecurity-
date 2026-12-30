@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CyberPath: Linux and networking</title>
+<title>CyberPath: learn cybersecurity</title>
 <style>
 :root{color-scheme:dark;--bg:#03150f;--card:#0a271d;--ink:#d8ffe4;--mute:#8fc7a3;--line:#1f5c3f;--accent:#3ee07a;--on:#02150b;--bad:#ff9a92}
 *{box-sizing:border-box}
@@ -67,6 +67,28 @@ const data = {
   Expert: [
    ["ARP spoofing","ARP has no built-in authentication, so a local attacker can claim another device's address. Dynamic ARP Inspection on switches helps.","What helps defend against it?",["A longer hostname","Dynamic ARP Inspection","More RAM"],1],
    ["Segmentation","Splitting a network with VLANs and firewall rules limits how far an attacker can move.","Why segment?",["To limit movement","To remove logs","To share passwords"],0]]
+ },
+ "Web security": {
+  Beginner: [
+   ["How the web works","A browser sends a request to a server, which sends back a response with a status code such as 200 or 404.","What does status 404 mean?",["Success","Not found","Server crashed"],1],
+   ["HTTPS","HTTPS encrypts traffic between browser and server. It does not prove the site is honest.","Does HTTPS guarantee a site is safe?",["Yes","No"],1]],
+  Intermediate: [
+   ["Cross-site scripting","XSS happens when untrusted input runs as script in a page. Encode output and avoid inserting raw HTML.","Which helps prevent XSS?",["Output encoding","A bigger server","Shorter passwords"],0],
+   ["Cookies","HttpOnly stops scripts reading a cookie. Secure sends it only over HTTPS.","Which blocks script access?",["Secure","HttpOnly","Path"],1]],
+  Expert: [
+   ["Broken access control","The server must check on every request that this user may access this item. Hiding a button is not enough.","Where must the check happen?",["In CSS","On the server","In the page title"],1],
+   ["SSRF","Server-side request forgery tricks a server into calling addresses the attacker chooses. Allow only expected destinations.","A good defence is:",["An allowlist of destinations","A longer URL","Disabling HTTPS"],0]]
+ },
+ Cryptography: {
+  Beginner: [
+   ["Encryption","Encryption turns readable data into ciphertext. The correct key turns it back.","What is needed to decrypt?",["The right key","A faster phone","A username"],0],
+   ["Encoding is not encryption","Base64 only changes the format. Anyone can reverse it.","Is Base64 secure for secrets?",["Yes","No"],1]],
+  Intermediate: [
+   ["Symmetric and asymmetric","Symmetric encryption uses one shared key. Asymmetric uses a public and private key pair.","Which key do you keep secret in a pair?",["Public","Private"],1],
+   ["Integrity","A cryptographic hash changes when the data changes, so you can compare it with a trusted value.","A different hash means:",["The data differs","The file is encrypted","The network is slow"],0]],
+  Expert: [
+   ["Digital signatures","The sender signs with a private key and others verify with the public key.","Which key verifies a signature?",["Private","Public"],1],
+   ["Authenticated encryption","AES-GCM protects secrecy and detects tampering. Never reuse a nonce with the same key.","With AES-GCM, nonces must be:",["Reused","Unique for each key","Secret passwords"],1]]
  }
 };
 const done = new Set();
