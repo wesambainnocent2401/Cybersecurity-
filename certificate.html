@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate | MASTERCLASS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="certificate-page">
+
+        <section id="certificateForm" class="certificate-form">
+            <p class="section-label">MASTERCLASS ACHIEVEMENT</p>
+            <h1>Get Your Certificate</h1>
+            <p>You must complete all 12 lessons before generating your certificate.</p>
+
+            <h2 id="certificateProgress">Checking progress...</h2>
+
+            <label for="learnerName">Your full name</label>
+            <input
+                type="text"
+                id="learnerName"
+                placeholder="Enter your full name"
+                maxlength="80"
+                autocomplete="name"
+            >
+
+            <button id="generateCertificate" class="primary-button">
+                Generate Certificate
+            </button>
+
+            <p id="certificateMessage"></p>
+            <a href="dashboard.html">Back to Dashboard</a>
+        </section>
+
+        <section id="certificate" class="certificate" hidden>
+            <p class="certificate-brand">MASTERCLASS</p>
+            <p class="certificate-subtitle">CERTIFICATE OF COMPLETION</p>
+
+            <h1>Certificate of Achievement</h1>
+
+            <p>This certificate is proudly presented to</p>
+
+            <h2 id="recipientName"></h2>
+
+            <p>for successfully completing all 12 lessons of</p>
+
+            <h2>Cybersecurity Fundamentals</h2>
+
+            <p>Learn. Practise. Master Technology.</p>
+
+            <div class="certificate-details">
+                <p>Date: <span id="completionDate"></span></p>
+                <p>Certificate ID: <span id="certificateId"></span></p>
+            </div>
+
+            <p class="certificate-credit">
+                Made by Wesamba Innocent from Kenya
+            </p>
+
+            <button onclick="window.print()" class="primary-button">
+                Print / Save as PDF
+            </button>
+        </section>
+
+    </main>
+
+    <script src="certificate.js"></script>
+</body>
+</html>
