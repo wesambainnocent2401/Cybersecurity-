@@ -23,23 +23,13 @@ summary{cursor:pointer;font-weight:600}
 .opts{display:grid;gap:8px}
 progress{width:100%;accent-color:var(--accent)}
 pre{background:#000;color:var(--accent);padding:12px;border-radius:8px;height:220px;overflow:auto;white-space:pre-wrap;margin:0}
-input{margin-bottom:4px;width:100%;font-family:monospace;margin-top:8px}
+input{width:100%;font-family:monospace;margin-top:8px}
 </style>
 </head>
 <body>
 <main>
 <h1>CyberPath</h1>
 <p>Learn, try the command, then pass the quiz. Only test systems you own or have permission to test.</p>
-<details id="account">
-<summary>Account</summary>
-<div id="guest">
-<input id="email" type="email" aria-label="Email" placeholder="Email" autocomplete="email">
-<input id="pass" type="password" aria-label="Password" placeholder="Password (8+ characters)" autocomplete="current-password">
-<div class="row"><button id="login">Log in</button><button id="signup">Create account</button></div>
-</div>
-<div id="user" hidden><button id="logout">Log out</button></div>
-<p id="msg" aria-live="polite">Log in to save your progress.</p>
-</details>
 <div class="row" id="paths"></div>
 <div class="row" id="levels"></div>
 <p id="count" aria-live="polite"></p>
@@ -53,7 +43,6 @@ input{margin-bottom:4px;width:100%;font-family:monospace;margin-top:8px}
 <pre id="out" aria-live="polite"></pre>
 <input id="cmd" aria-label="Terminal command" placeholder="Type a command and press Enter" autocapitalize="off" autocomplete="off" spellcheck="false">
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Lesson: [title, explanation, question, options, correct index]
 const data = {
@@ -110,7 +99,7 @@ function show() {
         const right = i === answer;
         fb.textContent = right ? "Correct. Lesson passed." : "Not yet. Read again and retry.";
         fb.style.color = right ? "var(--accent)" : "var(--bad)";
-        if (right) { done.add(title); progress(); save([title]); }
+        if (right) { done.add(title); progress(); }
       };
       box.append(b);
     });
@@ -166,52 +155,6 @@ function showTools() {
 el("find").addEventListener("input", showTools);
 showTools();
 show();
-
-// The publishable key is safe in the browser because Row Level Security protects the table.
-const db = window.supabase && window.supabase.createClient(
-  "https://yghgznpfwykkrbamlirr.supabase.co",
-  "sb_publishable_wOFuw6NKVw8LXdZCdkLnFw_lIfRFcBP");
-let userId = null;
-const say = text => el("msg").textContent = text;
-
-async function save(lessons) {
-  if (!db || !userId || !lessons.length) return;
-  const { error } = await db.from("progress").upsert(
-    lessons.map(lesson => ({ user_id: userId, lesson })),
-    { onConflict: "user_id,lesson", ignoreDuplicates: true });
-  if (error) say("Could not save: " + error.message);
-}
-async function load() {
-  await save([...done]); // keep lessons passed before logging in
-  const { data: rows, error } = await db.from("progress").select("lesson");
-  if (error) return say("Could not load progress: " + error.message);
-  rows.forEach(r => done.add(r.lesson));
-  progress();
-}
-async function auth(isNew) {
-  if (!db) return say("Accounts could not load. Check your connection.");
-  const email = el("email").value.trim(), password = el("pass").value;
-  if (!email || password.length < 8) return say("Enter your email and a password of 8 or more characters.");
-  say("Please wait...");
-  const { data: res, error } = isNew
-    ? await db.auth.signUp({ email, password })
-    : await db.auth.signInWithPassword({ email, password });
-  if (error) return say(error.message);
-  el("pass").value = "";
-  if (!res.session) say("Check your email to confirm your account, then log in.");
-}
-el("signup").onclick = () => auth(true);
-el("login").onclick = () => auth(false);
-el("logout").onclick = () => db.auth.signOut();
-if (db) db.auth.onAuthStateChange((event, session) => {
-  const id = session ? session.user.id : null;
-  el("guest").hidden = !!id;
-  el("user").hidden = !id;
-  if (id === userId) return;
-  userId = id;
-  if (id) { say("Logged in as " + session.user.email); setTimeout(load, 0); }
-  else { done.clear(); progress(); say("Logged out."); }
-});
 </script>
 </body>
 </html>
