@@ -3,33 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CyberPath: learn cybersecurity</title>
-<style>
-:root{color-scheme:dark;--bg:#03150f;--card:#0a271d;--ink:#d8ffe4;--mute:#8fc7a3;--line:#1f5c3f;--accent:#3ee07a;--on:#02150b;--bad:#ff9a92}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-main{max-width:680px;margin:auto;padding:24px 16px}
-h2{color:var(--accent);margin-top:32px}
-code{color:var(--accent);overflow-wrap:anywhere}
-h1{color:var(--accent);margin:0;font-size:2.2rem}
-p{color:var(--mute)}
-button,input{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 14px}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--accent)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.row button[aria-pressed=true]{background:var(--accent);color:var(--on)}
-details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}
-.opts{display:grid;gap:8px}
-progress{width:100%;accent-color:var(--accent)}
-pre{background:#000;color:var(--accent);padding:12px;border-radius:8px;height:220px;overflow:auto;white-space:pre-wrap;margin:0}
-input{width:100%;font-family:monospace;margin-top:8px}
-</style>
+<title>CyberPath: the cybersecurity library</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<h1>CyberPath</h1>
+<header>
+<h1>CyberPath Library</h1>
 <p>Learn, try the command, then pass the quiz. Only test systems you own or have permission to test.</p>
+</header>
+<h2>Choose a book</h2>
 <div class="row" id="paths"></div>
 <div class="row" id="levels"></div>
 <p id="count" aria-live="polite"></p>
@@ -43,140 +26,6 @@ input{width:100%;font-family:monospace;margin-top:8px}
 <pre id="out" aria-live="polite"></pre>
 <input id="cmd" aria-label="Terminal command" placeholder="Type a command and press Enter" autocapitalize="off" autocomplete="off" spellcheck="false">
 </main>
-<script>
-// Lesson: [title, explanation, question, options, correct index]
-const data = {
- Linux: {
-  Beginner: [
-   ["Finding your way","pwd shows your folder, ls lists files and cd moves between folders.","Which command lists files?",["pwd","ls","cd"],1],
-   ["Reading files","cat prints a file. less lets you scroll through a long one.","Which prints notes.txt?",["cat notes.txt","cd notes.txt","pwd notes.txt"],0]],
-  Intermediate: [
-   ["Permissions","r, w and x mean read, write and execute. chmod 600 lets only the owner read and write.","Which keeps a key file private?",["chmod 777","chmod 600","chmod 755"],1],
-   ["Searching logs","grep finds matching lines, for example: grep Failed auth.log","What does grep do?",["Deletes lines","Finds matching text","Copies files"],1]],
-  Expert: [
-   ["SUID files","A SUID program runs with its owner's rights. Unexpected root-owned SUID files can allow privilege escalation. Audit them: find / -perm -4000","Why audit SUID files?",["They use disk space","They may give higher privileges","They slow the network"],1],
-   ["Listening services","ss -tulpn shows listening ports and, with enough rights, the programs using them.","Which shows listening ports?",["ss -tulpn","ls -l","chmod +x"],0]]
- },
- Networking: {
-  Beginner: [
-   ["IP addresses","An IP address identifies a device on a network. 192.168.x.x addresses are private.","Which is a private address?",["8.8.8.8","192.168.1.10","1.1.1.1"],1],
-   ["DNS","DNS turns names such as example.com into IP addresses.","What does DNS do?",["Encrypts files","Finds the IP for a name","Charges devices"],1]],
-  Intermediate: [
-   ["TCP and UDP","TCP sets up a connection and resends lost data. UDP skips that for speed.","Which resends lost data?",["UDP","TCP","Neither"],1],
-   ["Ports","Ports point to services: SSH 22, DNS 53, HTTPS 443.","Which port is SSH?",["22","53","443"],0]],
-  Expert: [
-   ["ARP spoofing","ARP has no built-in authentication, so a local attacker can claim another device's address. Dynamic ARP Inspection on switches helps.","What helps defend against it?",["A longer hostname","Dynamic ARP Inspection","More RAM"],1],
-   ["Segmentation","Splitting a network with VLANs and firewall rules limits how far an attacker can move.","Why segment?",["To limit movement","To remove logs","To share passwords"],0]]
- },
- "Web security": {
-  Beginner: [
-   ["How the web works","A browser sends a request to a server, which sends back a response with a status code such as 200 or 404.","What does status 404 mean?",["Success","Not found","Server crashed"],1],
-   ["HTTPS","HTTPS encrypts traffic between browser and server. It does not prove the site is honest.","Does HTTPS guarantee a site is safe?",["Yes","No"],1]],
-  Intermediate: [
-   ["Cross-site scripting","XSS happens when untrusted input runs as script in a page. Encode output and avoid inserting raw HTML.","Which helps prevent XSS?",["Output encoding","A bigger server","Shorter passwords"],0],
-   ["Cookies","HttpOnly stops scripts reading a cookie. Secure sends it only over HTTPS.","Which blocks script access?",["Secure","HttpOnly","Path"],1]],
-  Expert: [
-   ["Broken access control","The server must check on every request that this user may access this item. Hiding a button is not enough.","Where must the check happen?",["In CSS","On the server","In the page title"],1],
-   ["SSRF","Server-side request forgery tricks a server into calling addresses the attacker chooses. Allow only expected destinations.","A good defence is:",["An allowlist of destinations","A longer URL","Disabling HTTPS"],0]]
- },
- Cryptography: {
-  Beginner: [
-   ["Encryption","Encryption turns readable data into ciphertext. The correct key turns it back.","What is needed to decrypt?",["The right key","A faster phone","A username"],0],
-   ["Encoding is not encryption","Base64 only changes the format. Anyone can reverse it.","Is Base64 secure for secrets?",["Yes","No"],1]],
-  Intermediate: [
-   ["Symmetric and asymmetric","Symmetric encryption uses one shared key. Asymmetric uses a public and private key pair.","Which key do you keep secret in a pair?",["Public","Private"],1],
-   ["Integrity","A cryptographic hash changes when the data changes, so you can compare it with a trusted value.","A different hash means:",["The data differs","The file is encrypted","The network is slow"],0]],
-  Expert: [
-   ["Digital signatures","The sender signs with a private key and others verify with the public key.","Which key verifies a signature?",["Private","Public"],1],
-   ["Authenticated encryption","AES-GCM protects secrecy and detects tampering. Never reuse a nonce with the same key.","With AES-GCM, nonces must be:",["Reused","Unique for each key","Secret passwords"],1]]
- }
-};
-const done = new Set();
-let path = "Linux", level = "Beginner";
-const el = id => document.getElementById(id);
-const make = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
-function tabs(id, names, current, pick) {
-  el(id).replaceChildren(...names.map(name => {
-    const b = make("button", name);
-    b.setAttribute("aria-pressed", name === current);
-    b.onclick = () => { pick(name); show(); };
-    return b;
-  }));
-}
-function progress() {
-  const list = data[path][level];
-  const n = list.filter(l => done.has(l[0])).length;
-  el("bar").max = list.length; el("bar").value = n;
-  el("count").textContent = `${path}, ${level}: ${n} of ${list.length} passed`;
-}
-function show() {
-  tabs("paths", Object.keys(data), path, v => path = v);
-  tabs("levels", Object.keys(data[path]), level, v => level = v);
-  el("lessons").replaceChildren(...data[path][level].map(([title, text, q, opts, answer]) => {
-    const d = make("details"), box = make("div"), fb = make("p");
-    box.className = "opts"; fb.setAttribute("aria-live", "polite");
-    opts.forEach((o, i) => {
-      const b = make("button", o);
-      b.onclick = () => {
-        const right = i === answer;
-        fb.textContent = right ? "Correct. Lesson passed." : "Not yet. Read again and retry.";
-        fb.style.color = right ? "var(--accent)" : "var(--bad)";
-        if (right) { done.add(title); progress(); }
-      };
-      box.append(b);
-    });
-    d.append(make("summary", title), make("p", text), make("strong", q), box, fb);
-    return d;
-  }));
-  progress();
-}
-const cmds = {
-  "help": "Try: pwd, ls, whoami, cat notes.txt, grep Failed auth.log, ss -tulpn, ip a, clear",
-  "pwd": "/home/student",
-  "ls": "auth.log  notes.txt",
-  "whoami": "student",
-  "cat notes.txt": "Change default passwords and close unused ports.",
-  "grep Failed auth.log": "Failed password for root from 203.0.113.5\nFailed password for admin from 203.0.113.5",
-  "ss -tulpn": "tcp LISTEN 0.0.0.0:22\ntcp LISTEN 0.0.0.0:443",
-  "ip a": "eth0: inet 192.168.1.10/24"
-};
-el("cmd").addEventListener("keydown", e => {
-  if (e.key !== "Enter") return;
-  const c = e.target.value.trim(); e.target.value = "";
-  if (!c) return;
-  if (c === "clear") { el("out").textContent = ""; return; }
-  const reply = Object.hasOwn(cmds, c) ? cmds[c] : "Not available in this practice terminal. Type help.";
-  el("out").textContent += `$ ${c}\n${reply}\n`;
-  el("out").scrollTop = el("out").scrollHeight;
-});
-// Tool: [name, what it is used for, example]
-const tools = [
- ["Nmap","Finds live hosts, open ports and services","nmap -sV 192.168.1.10"],
- ["Wireshark","Captures and inspects network packets","Filter: dns"],
- ["tcpdump","Captures packets from the terminal","sudo tcpdump -i eth0 port 53"],
- ["Burp Suite","Inspects and tests web app requests","Proxy your own lab app, then review requests"],
- ["grep","Searches text and logs","grep Failed auth.log"],
- ["ss","Shows open sockets and listening ports","ss -tulpn"],
- ["chmod","Changes file permissions","chmod 600 key.pem"],
- ["ssh","Logs in to a remote machine securely","ssh student@192.168.1.10"],
- ["sha256sum","Checks that a file has not changed","sha256sum file.iso"],
- ["John the Ripper","Audits password strength on hashes you are allowed to test","john hashes.txt"],
- ["ping","Checks whether a host answers","ping -c 4 192.168.1.1"],
- ["dig","Looks up DNS records","dig example.com"]
-];
-function showTools() {
-  const q = el("find").value.toLowerCase();
-  const found = tools.filter(t => t.join(" ").toLowerCase().includes(q));
-  el("tools").replaceChildren(...found.map(([name, use, example]) => {
-    const d = make("details");
-    d.append(make("summary", name), make("p", use), make("code", example));
-    return d;
-  }));
-  if (!found.length) el("tools").append(make("p", "No tool matches. Try a shorter word."));
-}
-el("find").addEventListener("input", showTools);
-showTools();
-show();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
