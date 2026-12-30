@@ -1441,4 +1441,62 @@ footer small {
 }
 
 
+/* CYBERSECURITY LESSON SEARCH */
+
+.course-search {
+    width: 86%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.course-search h2 {
+    margin: 10px 0;
+}
+
+#lessonSearch {
+    width: 100%;
+    max-width: 650px;
+    padding: 16px;
+    margin-top: 22px;
+    border: 1px solid rgba(192,132,252,0.35);
+    border-radius: 12px;
+    background: #171426;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+}
+
+#lessonSearch:focus {
+    border-color: #c084fc;
+}
+
+#searchMessage {
+    color: #c084fc;
+    margin: 15px 0;
+}
+
+#searchResults {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.search-result-card {
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.search-result-card p {
+    color: #aaa5bd;
+    margin: 12px 0;
+}
+
+.search-result-card a {
+    color: #c084fc;
+    text-decoration: none;
+}
+
 
