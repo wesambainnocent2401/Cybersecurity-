@@ -1633,4 +1633,44 @@ footer small {
     }
 }
 
+/* HOMEPAGE LEARNING PROGRESS */
+
+.home-progress-item {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.home-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.home-progress-heading span {
+    color: #c084fc;
+}
+
+.home-progress-item a {
+    display: inline-block;
+    color: #c084fc;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.home-learning-summary {
+    margin-bottom: 15px;
+}
+
+.home-learning-summary p,
+.search-status {
+    color: #aaa5bd;
+    margin-top: 8px;
+}
+
+.search-status {
+    padding: 0 5px;
+}
+
+
 
