@@ -1499,4 +1499,138 @@ footer small {
     text-decoration: none;
 }
 
+/* CERTIFICATE PAGE */
+
+.certificate-page {
+    width: 90%;
+    max-width: 950px;
+    margin: 60px auto;
+}
+
+.certificate-form {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+}
+
+.certificate-form h1 {
+    margin: 15px 0;
+}
+
+.certificate-form label {
+    display: block;
+    margin: 25px 0 10px;
+}
+
+.certificate-form input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #57417c;
+    background: #171426;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.certificate-form button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#certificateMessage {
+    margin: 20px 0;
+    color: #c084fc;
+}
+
+.certificate-form a {
+    color: #c084fc;
+    text-decoration: none;
+}
+
+.certificate {
+    padding: 55px 35px;
+    text-align: center;
+    border: 5px double #a855f7;
+    background: linear-gradient(135deg, #171426, #25133b);
+    border-radius: 15px;
+}
+
+.certificate-brand {
+    color: #d8b4fe;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.certificate-subtitle {
+    color: #f0abfc;
+    letter-spacing: 4px;
+    margin-top: 30px;
+}
+
+.certificate h1 {
+    font-size: clamp(25px, 5vw, 42px);
+    margin: 25px 0;
+}
+
+.certificate h2 {
+    color: #d8b4fe;
+    margin: 20px 0;
+}
+
+#recipientName {
+    font-size: clamp(25px, 5vw, 38px);
+    border-bottom: 1px solid #a855f7;
+    display: inline-block;
+    padding: 10px 25px;
+}
+
+.certificate-details {
+    margin: 35px 0;
+    color: #ddd6fe;
+}
+
+.certificate-credit {
+    margin: 30px 0;
+    color: #d8b4fe;
+}
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .certificate-page {
+        width: 100%;
+        margin: 0;
+    }
+
+    .certificate {
+        background: white !important;
+        color: black !important;
+        border: 5px double #6d28d9;
+        min-height: 90vh;
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .certificate h2,
+    .certificate-brand,
+    .certificate-subtitle,
+    .certificate-details,
+    .certificate-credit {
+        color: #54218c !important;
+    }
+
+    .certificate button {
+        display: none;
+    }
+}
+
 
