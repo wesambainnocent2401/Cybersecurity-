@@ -1,0 +1,933 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Ethernet networking, MAC addresses, Ethernet frames, ARP, switches and broadcast domains.">
+    <title>Module 4: Ethernet and MAC Addressing | MASTERCLASS</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .network-lesson {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .lesson-hero {
+            padding: 30px;
+            border: 1px solid rgba(160, 100, 255, 0.3);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(115, 60, 190, 0.2), rgba(220, 40, 150, 0.1));
+        }
+
+        .lesson-hero h1 {
+            font-size: clamp(27px, 5vw, 42px);
+            margin: 15px 0;
+        }
+
+        .lesson-label {
+            color: #c49aff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 12px;
+        }
+
+        .lesson-section {
+            margin-top: 25px;
+            padding: 24px;
+            border-radius: 15px;
+            background: var(--surface, #17221c);
+            border: 1px solid rgba(180, 180, 200, 0.12);
+        }
+
+        .lesson-section h2 {
+            color: #c49aff;
+            margin-bottom: 15px;
+        }
+
+        .lesson-section h3 {
+            margin-top: 22px;
+            margin-bottom: 10px;
+            color: #20c878;
+        }
+
+        .lesson-section p,
+        .lesson-section li {
+            line-height: 1.8;
+        }
+
+        .lesson-section ul,
+        .lesson-section ol {
+            padding-left: 23px;
+        }
+
+        .lesson-note {
+            margin: 18px 0;
+            padding: 15px;
+            border-left: 4px solid #a66cff;
+            border-radius: 8px;
+            background: rgba(160, 100, 255, 0.08);
+            line-height: 1.7;
+        }
+
+        .lesson-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            min-width: 480px;
+        }
+
+        .lesson-table th,
+        .lesson-table td {
+            padding: 12px;
+            border: 1px solid rgba(180, 180, 200, 0.2);
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .lesson-table th {
+            color: #c49aff;
+            background: rgba(160, 100, 255, 0.08);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .network-diagram {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            background: rgba(10, 15, 25, 0.75);
+            border: 1px solid rgba(160, 100, 255, 0.2);
+            text-align: center;
+        }
+
+        .diagram-node {
+            display: inline-block;
+            padding: 13px 16px;
+            margin: 7px;
+            border: 1px solid #9b68ed;
+            border-radius: 10px;
+            background: rgba(130, 75, 210, 0.15);
+            color: #e8ddff;
+            font-weight: 600;
+        }
+
+        .diagram-arrow {
+            color: #20c878;
+            font-size: 22px;
+            margin: 5px;
+        }
+
+        .frame-field {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 90px;
+            min-height: 75px;
+            padding: 10px;
+            margin: 4px;
+            border-radius: 8px;
+            background: rgba(130, 75, 210, 0.18);
+            border: 1px solid #9b68ed;
+            font-size: 12px;
+        }
+
+        .frame-field strong {
+            color: #20c878;
+            margin-bottom: 6px;
+        }
+
+        .lesson-code {
+            display: block;
+            overflow-x: auto;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 9px;
+            background: #090e13;
+            color: #a9eec9;
+            line-height: 1.8;
+        }
+
+        .lesson-objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .objective-item {
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(160, 100, 255, 0.08);
+        }
+
+        .lesson-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .lesson-footer a {
+            color: #20c878;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .assessment-option {
+            display: block;
+            margin: 12px 0;
+            padding: 12px;
+            border: 1px solid rgba(180, 180, 200, 0.2);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .assessment-option input {
+            margin-right: 8px;
+        }
+
+        #assessmentContainer button,
+        #assessmentResult button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #20c878;
+            color: #07130d;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #assessmentContainer button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #answerFeedback {
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .network-lesson {
+                padding: 12px;
+            }
+
+            .lesson-section,
+            .lesson-hero {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">MASTER<span>CLASS</span></div>
+    <a href="network-lab.html" class="nav-link">← Networking Academy</a>
+</header>
+
+<main class="network-lesson">
+
+    <section class="lesson-hero">
+        <span class="lesson-label">NETWORKING ACADEMY · MODULE 04</span>
+
+        <h1>Ethernet and MAC Addressing</h1>
+
+        <p>
+            Understand how computers communicate across local networks,
+            how Ethernet frames carry information, how MAC addresses
+            identify network interfaces and how switches forward data.
+        </p>
+
+        <div class="lesson-objectives">
+            <div class="objective-item">
+                <strong>10 lessons</strong>
+                <p>Detailed theoretical explanations</p>
+            </div>
+
+            <div class="objective-item">
+                <strong>Practical learning</strong>
+                <p>Network diagrams and exercises</p>
+            </div>
+
+            <div class="objective-item">
+                <strong>Assessment</strong>
+                <p>10 questions with explanations</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.1 Introduction to Ethernet</h2>
+
+        <p>
+            Ethernet is a family of networking technologies commonly
+            used to connect computers, servers, printers, switches and
+            other devices in local area networks (LANs).
+        </p>
+
+        <p>
+            It defines important rules for communication, including
+            how devices format data into frames, identify network
+            interfaces and transmit information over a wired network.
+        </p>
+
+        <h3>Where is Ethernet used?</h3>
+
+        <ul>
+            <li>Computer laboratories.</li>
+            <li>University and school networks.</li>
+            <li>Office networks.</li>
+            <li>Data centres.</li>
+            <li>Home wired networks.</li>
+            <li>Enterprise network infrastructure.</li>
+        </ul>
+
+        <h3>Ethernet and IEEE 802.3</h3>
+
+        <p>
+            Ethernet standards are maintained through the IEEE 802.3
+            family of standards. These standards describe Ethernet
+            operation, including frame formats and physical
+            transmission characteristics.
+        </p>
+
+        <div class="lesson-note">
+            <strong>Remember:</strong> Ethernet is primarily associated
+            with the data link and physical layers of the OSI model.
+            IP normally operates above Ethernet on a typical LAN.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.2 Understanding MAC Addresses</h2>
+
+        <p>
+            MAC stands for Media Access Control. A MAC address is an
+            identifier used by a network interface to participate in
+            communication on a local network.
+        </p>
+
+        <p>
+            Network interfaces such as Ethernet adapters and Wi-Fi
+            adapters have MAC addresses. A device with multiple
+            network interfaces may therefore have multiple MAC
+            addresses.
+        </p>
+
+        <h3>MAC address format</h3>
+
+        <p>
+            A traditional 48-bit MAC address is written using six
+            hexadecimal pairs separated by colons or hyphens.
+        </p>
+
+        <code class="lesson-code">00:1A:2B:3C:4D:5E</code>
+
+        <p>
+            Each hexadecimal pair represents 8 bits. Six pairs
+            therefore give a total of 48 bits.
+        </p>
+
+        <h3>Understanding hexadecimal</h3>
+
+        <p>
+            Hexadecimal is a base-16 numbering system. It uses the
+            digits 0 to 9 and letters A to F.
+        </p>
+
+        <div class="table-scroll">
+            <table class="lesson-table">
+                <tr><th>Hexadecimal</th><th>Decimal</th><th>Binary</th></tr>
+                <tr><td>0</td><td>0</td><td>0000</td></tr>
+                <tr><td>1</td><td>1</td><td>0001</td></tr>
+                <tr><td>9</td><td>9</td><td>1001</td></tr>
+                <tr><td>A</td><td>10</td><td>1010</td></tr>
+                <tr><td>B</td><td>11</td><td>1011</td></tr>
+                <tr><td>F</td><td>15</td><td>1111</td></tr>
+            </table>
+        </div>
+
+        <h3>Structure of a traditional MAC address</h3>
+
+        <div class="network-diagram">
+            <div class="frame-field">
+                <strong>First 24 bits</strong>
+                Organizational identifier (OUI)
+            </div>
+
+            <div class="frame-field">
+                <strong>Last 24 bits</strong>
+                Interface-specific portion
+            </div>
+        </div>
+
+        <p>
+            In the traditional globally administered address format,
+            the first 24 bits identify an assigned organizational
+            block. The remaining bits identify an interface within
+            that block.
+        </p>
+
+        <p>
+            Modern devices may also use locally administered MAC
+            addresses. Some operating systems use randomized MAC
+            addresses for privacy, particularly on Wi-Fi networks.
+        </p>
+
+        <div class="lesson-note">
+            A MAC address is not the same as an IP address. MAC
+            addresses are used for local-link delivery, while IP
+            addresses support communication across interconnected
+            networks.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.3 Unicast, Multicast and Broadcast MAC Addresses</h2>
+
+        <p>
+            Ethernet communication can use different destination
+            addressing types depending on which devices should receive
+            a frame.
+        </p>
+
+        <h3>1. Unicast</h3>
+        <p>
+            Unicast communication is intended for one destination
+            network interface. A computer sending data to a specific
+            computer on the same LAN normally uses a unicast
+            destination MAC address.
+        </p>
+
+        <h3>2. Multicast</h3>
+        <p>
+            Multicast communication delivers information to a
+            defined group of interested network interfaces rather
+            than every device on the LAN.
+        </p>
+
+        <h3>3. Broadcast</h3>
+        <p>
+            Broadcast communication is intended for all devices
+            within the relevant Layer 2 broadcast domain.
+        </p>
+
+        <p>
+            The standard Ethernet broadcast destination MAC address is:
+        </p>
+
+        <code class="lesson-code">FF:FF:FF:FF:FF:FF</code>
+
+        <div class="table-scroll">
+            <table class="lesson-table">
+                <tr><th>Type</th><th>Destination</th><th>Example</th></tr>
+                <tr><td>Unicast</td><td>One interface</td><td>Computer A to Computer B</td></tr>
+                <tr><td>Multicast</td><td>A defined group</td><td>Group communication</td></tr>
+                <tr><td>Broadcast</td><td>All devices in a broadcast domain</td><td>ARP request on a LAN</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.4 Ethernet Frames</h2>
+
+        <p>
+            Ethernet organizes data into units called frames.
+            An Ethernet frame contains addressing information,
+            control information, payload data and an error-checking
+            field.
+        </p>
+
+        <h3>Basic Ethernet frame structure</h3>
+
+        <div class="network-diagram">
+            <div class="frame-field">
+                <strong>Destination</strong>
+                MAC address<br>6 bytes
+            </div>
+
+            <div class="frame-field">
+                <strong>Source</strong>
+                MAC address<br>6 bytes
+            </div>
+
+            <div class="frame-field">
+                <strong>Type / Length</strong>
+                2 bytes
+            </div>
+
+            <div class="frame-field">
+                <strong>Payload</strong>
+                Data<br>46–1500 bytes (classic Ethernet)
+            </div>
+
+            <div class="frame-field">
+                <strong>FCS</strong>
+                Error check<br>4 bytes
+            </div>
+        </div>
+
+        <p>
+            A preamble and start-frame delimiter are also transmitted
+            before the frame fields shown above. They help the
+            receiver synchronize and identify the start of a frame.
+        </p>
+
+        <h3>Explanation of each field</h3>
+
+        <ul>
+            <li><strong>Destination MAC:</strong> Identifies the intended receiving interface or group.</li>
+            <li><strong>Source MAC:</strong> Identifies the sending interface.</li>
+            <li><strong>Type/Length:</strong> Indicates the upper-layer protocol type or payload length, depending on the frame format.</li>
+            <li><strong>Payload:</strong> Carries data from a higher layer, such as an IP packet.</li>
+            <li><strong>Frame Check Sequence (FCS):</strong> Uses a cyclic redundancy check (CRC) to help detect transmission errors.</li>
+        </ul>
+
+        <div class="lesson-note">
+            The FCS helps detect corrupted frames. It does not
+            provide encryption or guarantee that the frame is
+            trustworthy.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.5 Ethernet Switches</h2>
+
+        <p>
+            A network switch connects devices within a local area
+            network. It receives Ethernet frames and forwards them
+            through appropriate ports.
+        </p>
+
+        <p>
+            A learning Ethernet switch uses MAC address information
+            to make forwarding decisions.
+        </p>
+
+        <h3>How a switch learns MAC addresses</h3>
+
+        <ol>
+            <li>A frame arrives at a switch port.</li>
+            <li>The switch examines the source MAC address.</li>
+            <li>It records the source MAC address and the incoming port in its MAC address table.</li>
+            <li>It checks the destination MAC address.</li>
+            <li>It forwards the frame according to its forwarding table and the frame's destination type.</li>
+        </ol>
+
+        <h3>Example network</h3>
+
+        <div class="network-diagram">
+            <div class="diagram-node">Computer A</div>
+            <div class="diagram-node">Computer B</div>
+            <div class="diagram-node">Computer C</div>
+
+            <div class="diagram-arrow">↓ &nbsp; ↓ &nbsp; ↓</div>
+
+            <div class="diagram-node">Ethernet Switch</div>
+
+            <div class="diagram-arrow">↓</div>
+
+            <div class="diagram-node">Router</div>
+        </div>
+
+        <p>
+            In this example, the switch connects the three computers.
+            The router provides connectivity to other IP networks
+            when required.
+        </p>
+
+        <h3>MAC address table</h3>
+
+        <p>
+            A switch maintains a table associating learned MAC
+            addresses with the ports through which those addresses
+            were observed.
+        </p>
+
+        <div class="table-scroll">
+            <table class="lesson-table">
+                <tr><th>MAC address</th><th>Switch port</th></tr>
+                <tr><td>00:11:22:33:44:55</td><td>Port 1</td></tr>
+                <tr><td>00:AA:BB:CC:DD:EE</td><td>Port 2</td></tr>
+                <tr><td>00:12:34:56:78:90</td><td>Port 3</td></tr>
+            </table>
+        </div>
+
+        <p>
+            These addresses are fictional examples. Real switch
+            tables are learned from network traffic and may change
+            over time.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.6 How Switches Forward Ethernet Frames</h2>
+
+        <p>
+            A switch uses its MAC address table to determine where
+            to send frames.
+        </p>
+
+        <h3>Known unicast destination</h3>
+        <p>
+            If the destination MAC address is already in the
+            forwarding table, the switch normally sends the frame
+            through the associated port, provided the destination
+            is on the same VLAN.
+        </p>
+
+        <h3>Unknown unicast destination</h3>
+        <p>
+            If the switch does not know the destination MAC address,
+            it normally floods the frame through the other eligible
+            ports in the same VLAN, excluding the incoming port.
+        </p>
+
+        <h3>Broadcast destination</h3>
+        <p>
+            Broadcast frames are forwarded to eligible ports within
+            the same VLAN, excluding the incoming port.
+        </p>
+
+        <h3>Filtering</h3>
+        <p>
+            When a frame's destination is reachable through the same
+            port on which it arrived, a switch can filter it instead
+            of sending it back through that port.
+        </p>
+
+        <div class="lesson-note">
+            Switch forwarding decisions depend on the MAC address
+            table, VLAN membership and other switching rules.
+            A switch does not simply send every frame to every port.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.7 Address Resolution Protocol (ARP)</h2>
+
+        <p>
+            Computers use IP addresses to identify network-layer
+            destinations. However, on a typical IPv4 Ethernet LAN,
+            a device also needs a destination MAC address to deliver
+            an Ethernet frame locally.
+        </p>
+
+        <p>
+            Address Resolution Protocol (ARP) helps discover the
+            MAC address associated with an IPv4 address on the
+            local network.
+        </p>
+
+        <h3>How ARP works</h3>
+
+        <ol>
+            <li>A computer determines that it needs to send an IPv4 packet to a local destination.</li>
+            <li>It checks its ARP cache for a known IP-to-MAC mapping.</li>
+            <li>If no suitable mapping exists, it sends an ARP request on the local network.</li>
+            <li>The device using the requested IPv4 address can respond with its MAC address.</li>
+            <li>The sender can use that mapping to build the Ethernet frame.</li>
+        </ol>
+
+        <h3>Example</h3>
+
+        <p>Computer A wants to communicate with Computer B.</p>
+
+        <div class="network-diagram">
+            <div class="diagram-node">
+                Computer A<br>
+                IP: 192.168.1.10
+            </div>
+
+            <div class="diagram-arrow">↓ ARP request</div>
+
+            <div class="diagram-node">Local network</div>
+
+            <div class="diagram-arrow">↓ ARP reply</div>
+
+            <div class="diagram-node">
+                Computer B<br>
+                IP: 192.168.1.20
+            </div>
+        </div>
+
+        <p>
+            If Computer A does not know Computer B's MAC address,
+            it can ask the local network which device owns
+            192.168.1.20.
+        </p>
+
+        <h3>ARP cache</h3>
+
+        <p>
+            Devices temporarily store IP-to-MAC mappings in an
+            ARP cache. This reduces the need to repeat address
+            resolution for every packet.
+        </p>
+
+        <h3>ARP commands</h3>
+
+        <p>On Windows:</p>
+        <code class="lesson-code">arp -a</code>
+
+        <p>On Linux:</p>
+        <code class="lesson-code">ip neigh</code>
+
+        <div class="lesson-note">
+            ARP is used with IPv4. IPv6 uses Neighbor Discovery
+            Protocol (NDP), which is part of ICMPv6, for related
+            neighbor and address-resolution functions.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.8 Broadcast Domains and Collision Domains</h2>
+
+        <h3>Broadcast domain</h3>
+
+        <p>
+            A broadcast domain is the part of a network in which
+            Layer 2 broadcast frames are delivered.
+        </p>
+
+        <p>
+            A VLAN normally creates a separate broadcast domain.
+            Routers separate broadcast domains because they do
+            not normally forward Layer 2 broadcasts between
+            different networks.
+        </p>
+
+        <h3>Collision domain</h3>
+
+        <p>
+            A collision domain describes a network segment where
+            simultaneous transmissions could interfere with one
+            another under shared-medium Ethernet operation.
+        </p>
+
+        <p>
+            Traditional hubs share a collision domain. Modern
+            switched full-duplex Ethernet links generally avoid
+            Ethernet collisions.
+        </p>
+
+        <div class="table-scroll">
+            <table class="lesson-table">
+                <tr><th>Feature</th><th>Broadcast domain</th><th>Collision domain</th></tr>
+                <tr><td>Meaning</td><td>Area receiving Layer 2 broadcasts</td><td>Shared-medium collision area</td></tr>
+                <tr><td>Associated concept</td><td>VLANs and routers</td><td>Shared Ethernet media</td></tr>
+                <tr><td>Modern switched network</td><td>Usually one per VLAN</td><td>Normally one per switch link</td></tr>
+            </table>
+        </div>
+
+        <div class="lesson-note">
+            Do not confuse a broadcast domain with a collision
+            domain. They describe two different networking concepts.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.9 Ethernet Standards and Speeds</h2>
+
+        <p>
+            Ethernet technology has developed over time to support
+            faster data transmission and different physical media.
+        </p>
+
+        <div class="table-scroll">
+            <table class="lesson-table">
+                <tr><th>Ethernet type</th><th>Typical speed</th><th>Common application</th></tr>
+                <tr><td>10BASE-T</td><td>10 Mbps</td><td>Legacy Ethernet</td></tr>
+                <tr><td>100BASE-TX</td><td>100 Mbps</td><td>Fast Ethernet</td></tr>
+                <tr><td>1000BASE-T</td><td>1 Gbps</td><td>Gigabit Ethernet</td></tr>
+                <tr><td>10GBASE-T</td><td>10 Gbps</td><td>High-speed copper Ethernet</td></tr>
+                <tr><td>40 Gigabit Ethernet</td><td>40 Gbps</td><td>Data centre connections</td></tr>
+                <tr><td>100 Gigabit Ethernet</td><td>100 Gbps</td><td>High-capacity infrastructure</td></tr>
+            </table>
+        </div>
+
+        <p>
+            The actual speed supported by a link depends on the
+            network interfaces, switches, cable or fibre type,
+            distance and negotiated link configuration.
+        </p>
+
+        <h3>Full-duplex Ethernet</h3>
+
+        <p>
+            Full-duplex Ethernet allows a device to transmit and
+            receive at the same time on a suitable link.
+        </p>
+
+        <p>
+            This is the normal operating mode for modern switched
+            Ethernet connections.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4.10 Practical Ethernet Learning</h2>
+
+        <p>
+            Theory becomes easier to understand when you examine
+            the network information available on your own device.
+        </p>
+
+        <h3>Activity 1: Find your MAC address on Windows</h3>
+
+        <p>Open Command Prompt and enter:</p>
+        <code class="lesson-code">ipconfig /all</code>
+
+        <p>
+            Find your active network adapter and look for
+            Physical Address. This is the MAC address reported
+            by that adapter.
+        </p>
+
+        <h3>Activity 2: Find your network interface on Linux</h3>
+
+        <p>Open a terminal and enter:</p>
+        <code class="lesson-code">ip link</code>
+
+        <p>
+            Look for the interface information and its
+            <strong>link/ether</strong> value where available.
+        </p>
+
+        <h3>Activity 3: View the ARP or neighbor table</h3>
+
+        <p>On Windows:</p>
+        <code class="lesson-code">arp -a</code>
+
+        <p>On Linux:</p>
+        <code class="lesson-code">ip neigh</code>
+
+        <p>
+            Observe the IP addresses and associated link-layer
+            addresses that your device has learned.
+        </p>
+
+        <h3>Activity 4: Explore Ethernet in Packet Tracer</h3>
+
+        <ol>
+            <li>Open Cisco Packet Tracer.</li>
+            <li>Create a small network with two computers and one switch.</li>
+            <li>Connect the computers to the switch using suitable Ethernet connections.</li>
+            <li>Configure IPv4 addresses in the same subnet.</li>
+            <li>Test communication using the ping command.</li>
+            <li>Use Simulation Mode to observe how network communication occurs.</li>
+        </ol>
+
+        <h3>Activity 5: Understand the communication process</h3>
+
+        <p>
+            Explain what happens when one computer sends information
+            to another computer on the same LAN. Include:
+        </p>
+
+        <ul>
+            <li>IP addressing.</li>
+            <li>ARP resolution when needed.</li>
+            <li>Ethernet source and destination MAC addresses.</li>
+            <li>Switch forwarding.</li>
+            <li>Frame delivery.</li>
+        </ul>
+
+        <div class="lesson-note">
+            Perform practical activities only on your own devices,
+            your own lab network or systems for which you have
+            permission.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>Module 4 Summary</h2>
+
+        <p>In this module, you have studied:</p>
+
+        <ul>
+            <li>Ethernet and the IEEE 802.3 standards.</li>
+            <li>MAC addresses and hexadecimal notation.</li>
+            <li>Unicast, multicast and broadcast communication.</li>
+            <li>Ethernet frame structure and its fields.</li>
+            <li>How switches learn and forward MAC addresses.</li>
+            <li>Address Resolution Protocol (ARP).</li>
+            <li>Broadcast domains and collision domains.</li>
+            <li>Ethernet speeds and full-duplex operation.</li>
+            <li>Practical network commands and Packet Tracer exercises.</li>
+        </ul>
+
+        <div class="lesson-note">
+            <strong>Key idea:</strong> Ethernet frames use MAC
+            addresses for local network delivery. Switches use
+            MAC address information to forward frames, while
+            ARP helps IPv4 devices discover local MAC addresses.
+        </div>
+    </section>
+
+    <section class="lesson-section" id="assessment">
+        <h2>Module 4 Assessment</h2>
+
+        <p>
+            Test your understanding of Ethernet and MAC addressing.
+            The assessment contains 10 questions. You need at least
+            7 correct answers to pass.
+        </p>
+
+        <div id="assessmentContainer">
+            <p id="questionCounter">Question 1 of 10</p>
+
+            <div id="assessmentProgressBar"
+                 style="height:7px;background:#333;border-radius:10px;overflow:hidden;margin:15px 0;">
+                <div id="assessmentProgress"
+                     style="height:100%;width:10%;background:#20c878;">
+                </div>
+            </div>
+
+            <h3 id="questionText">Loading question...</h3>
+
+            <div id="answerOptions"></div>
+
+            <p id="answerFeedback" aria-live="polite"></p>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+                <button id="submitAnswer" type="button">Check Answer</button>
+                <button id="nextQuestion" type="button" hidden>Next Question</button>
+            </div>
+        </div>
+
+        <div id="assessmentResult" hidden>
+            <h3 id="resultHeading">Assessment Result</h3>
+            <p id="resultScore"></p>
+            <p id="resultMessage"></p>
+            <div id="answerReview"></div>
+
+            <button id="retakeAssessment" type="button">
+                Retake Assessment
+            </button>
+        </div>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="network-module-3.html">← Previous Module</a>
+        <a href="network-lab.html">Networking Academy</a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>MASTERCLASS — Learn. Practise. Master Technology.</p>
+    <p>Made by Wesamba Innocent from Kenya.</p>
+</footer>
+
+<script src="network-module-4.js"></script>
+
+</body>
+</html>
