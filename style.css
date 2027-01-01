@@ -1,4 +1,39 @@
+.network-module-card.available {
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    background: linear-gradient(
+        135deg,
+        rgba(91, 33, 182, 0.13),
+        rgba(219, 39, 119, 0.08)
+    );
+}
 
+.network-module-card.available .module-status {
+    display: inline-block;
+    color: #d8b4fe;
+    background: rgba(147, 51, 234, 0.18);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.module-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 17px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #9333ea, #db2777);
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.module-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(168, 85, 247, 0.3);
+}
 /* Available networking module */
 
 .network-module-card.available {
