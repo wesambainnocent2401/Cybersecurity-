@@ -1,4 +1,42 @@
 
+/* AVAILABLE NETWORK MODULE CARDS */
+
+.network-module-card.available {
+    border: 1px solid #7546a5;
+    background: linear-gradient(
+        145deg,
+        #1b1931,
+        #261a3b
+    );
+}
+
+.network-module-card.available:hover {
+    border-color: #c16cff;
+    transform: translateY(-4px);
+    transition: .25s ease;
+}
+
+.module-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.module-card-details span {
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #33234b;
+    color: #e4c7ff;
+    font-size: .78rem;
+}
+
+.network-module-card.available .primary-button {
+    display: inline-block;
+    margin-top: 12px;
+    text-decoration: none;
+}
+
 /* MODULE 2 ASSESSMENT */
 
 .network-assessment {
