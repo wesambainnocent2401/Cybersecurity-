@@ -917,6 +917,113 @@
             </article>
 
         </section>
+        
+<!-- MODULE 1 ASSESSMENT -->
+<section class="network-assessment" id="module-assessment">
+
+    <p class="section-label">MODULE 01 ASSESSMENT</p>
+
+    <h2>Test Your Networking Knowledge</h2>
+
+    <p class="assessment-intro">
+        Answer these questions based on the lessons in Module 1.
+        Read each question carefully before selecting your answer.
+    </p>
+
+    <div class="assessment-information">
+        <div>
+            <strong>10</strong>
+            <span>Questions</span>
+        </div>
+
+        <div>
+            <strong>70%</strong>
+            <span>Pass mark</span>
+        </div>
+
+        <div>
+            <strong>10</strong>
+            <span>Maximum points</span>
+        </div>
+    </div>
+
+    <div class="assessment-progress">
+        <div class="assessment-progress-heading">
+            <span id="questionCounter">Question 1 of 10</span>
+            <span id="assessmentPercentage">10%</span>
+        </div>
+
+        <div class="assessment-track">
+            <div id="assessmentProgressBar"></div>
+        </div>
+    </div>
+
+    <form id="networkAssessment">
+
+        <div id="assessmentQuestions"></div>
+
+        <div class="assessment-navigation">
+
+            <button type="button"
+                    id="previousQuestion"
+                    class="secondary-button"
+                    disabled>
+                ← Previous
+            </button>
+
+            <button type="button"
+                    id="nextQuestion"
+                    class="primary-button">
+                Next Question →
+            </button>
+
+            <button type="submit"
+                    id="submitAssessment"
+                    class="primary-button"
+                    hidden>
+                Submit Assessment
+            </button>
+
+        </div>
+
+    </form>
+
+    <div id="assessmentResults"
+         class="assessment-results"
+         aria-live="polite"
+         hidden>
+
+        <h3>Assessment Results</h3>
+
+        <div class="assessment-score">
+            <strong id="finalScore">0/10</strong>
+            <span id="finalPercentage">0%</span>
+        </div>
+
+        <h4 id="assessmentStatus"></h4>
+
+        <p id="assessmentMessage"></p>
+
+        <div id="answerReview"></div>
+
+        <button type="button"
+                id="retakeAssessment"
+                class="primary-button">
+            Retake Assessment
+        </button>
+
+    </div>
+
+    <div class="assessment-completion" id="moduleCompletion">
+
+        <p id="completionMessage">
+            Complete the assessment with at least 70% to pass Module 1.
+        </p>
+
+    </div>
+
+</section>
+
 
 
         <!-- FINAL FOOTER -->
