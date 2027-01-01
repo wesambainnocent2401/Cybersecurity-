@@ -48,8 +48,7 @@ module.exports = async function handler(req, res) {
     });
     const data = await reply.json();
     if (!reply.ok) {
-      console.error(reply.status, data.error && data.error.message);
-      return res.status(reply.status === 429 ? 429 : 502).json({ error: "The tutor is busy. Try again shortly." });
+      console.error(reply.status, data.error && data.error.message);return res.status(502).json({ error: `Google error ${reply.status}: ${data.error?.message || "unknown"}`.slice(0, 250) });
     }
     const parts = data.candidates?.[0]?.content?.parts || [];
     const text = parts.filter(p => !p.thought).map(p => p.text || "").join("").trim();
