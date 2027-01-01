@@ -1,4 +1,166 @@
 
+/* MODULE 2 ASSESSMENT */
+
+.network-assessment {
+    margin: 40px 0;
+    padding: 25px;
+    background: #17172a;
+    border: 1px solid #49315f;
+    border-radius: 16px;
+}
+
+.assessment-information {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.assessment-information span {
+    padding: 9px 13px;
+    border-radius: 20px;
+    background: #302044;
+    color: #e7c9ff;
+    font-size: .85rem;
+}
+
+.assessment-progress {
+    margin: 25px 0;
+}
+
+.assessment-progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+.assessment-track {
+    height: 9px;
+    background: #303044;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#assessmentProgressBar {
+    width: 10%;
+    height: 100%;
+    background: linear-gradient(90deg, #8839c5, #df43ad);
+    transition: width .3s ease;
+}
+
+.assessment-question-card {
+    padding: 22px;
+    background: #202039;
+    border: 1px solid #49315f;
+    border-radius: 13px;
+}
+
+.question-number {
+    color: #d18cff;
+    font-size: .8rem;
+    font-weight: bold;
+}
+
+.assessment-options {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.assessment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #45405a;
+    border-radius: 9px;
+    background: #19192c;
+    color: #eee;
+    cursor: pointer;
+}
+
+.assessment-option:has(input:checked) {
+    border-color: #bc67f0;
+    background: #34214c;
+}
+
+.assessment-option input {
+    accent-color: #bc67f0;
+}
+
+.assessment-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.assessment-navigation button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.assessment-results {
+    margin-top: 25px;
+}
+
+.assessment-score {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.assessment-score strong {
+    font-size: 2.5rem;
+    color: #d18cff;
+}
+
+.answer-review-item {
+    margin: 14px 0;
+    padding: 17px;
+    border-radius: 10px;
+    background: #202039;
+    border: 1px solid #49315f;
+}
+
+.answer-review-item p {
+    line-height: 1.7;
+}
+
+.answer-correct {
+    border-color: #2da878;
+}
+
+.answer-incorrect {
+    border-color: #d36a75;
+}
+
+.assessment-completion {
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #25203a;
+    color: #e7c9ff;
+}
+
+@media (max-width: 600px) {
+    .network-assessment {
+        padding: 16px;
+    }
+
+    .assessment-question-card {
+        padding: 16px;
+    }
+
+    .assessment-navigation button {
+        flex: 1;
+    }
+}
+
 /* =================================
    NETWORK MODULE 2
 ================================= */
