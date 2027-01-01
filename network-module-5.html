@@ -1,0 +1,1488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MASTERCLASS networking course: detailed lessons on IPv4, IPv6, subnet masks, CIDR, binary addressing and network configuration.">
+    <title>Module 5: IP Addressing | MASTERCLASS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --ip-bg: #0b0d19;
+            --ip-card: #15182b;
+            --ip-card-light: #1c2038;
+            --ip-purple: #a855f7;
+            --ip-pink: #ec4899;
+            --ip-text: #f1f0fa;
+            --ip-muted: #b4b4c8;
+            --ip-border: rgba(168, 85, 247, .25);
+            --ip-green: #34d399;
+        }
+
+        body {
+            background: var(--ip-bg);
+            color: var(--ip-text);
+        }
+
+        .ip-page {
+            width: min(1100px, 92%);
+            margin: 35px auto;
+            line-height: 1.8;
+        }
+
+        .ip-hero {
+            padding: 45px 30px;
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at top right, #6424a0 0, transparent 42%),
+                linear-gradient(125deg, #15142e, #24113a, #35122f);
+            border: 1px solid var(--ip-border);
+            margin-bottom: 30px;
+        }
+
+        .ip-hero .eyebrow {
+            color: #e9b8ff;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .ip-hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .ip-hero h1 span {
+            background: linear-gradient(90deg, #c084fc, #f472b6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .ip-hero p {
+            max-width: 780px;
+            color: #d1cce5;
+        }
+
+        .ip-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 22px;
+        }
+
+        .ip-tags span {
+            padding: 6px 12px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: rgba(255,255,255,.06);
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .ip-section {
+            background: var(--ip-card);
+            border: 1px solid var(--ip-border);
+            border-radius: 17px;
+            padding: 26px;
+            margin: 22px 0;
+            scroll-margin-top: 20px;
+        }
+
+        .ip-section h2 {
+            color: #d8b4fe;
+            font-size: 23px;
+            margin: 0 0 17px;
+        }
+
+        .ip-section h3 {
+            color: #f0abfc;
+            margin-top: 23px;
+        }
+
+        .ip-section p,
+        .ip-section li {
+            color: var(--ip-muted);
+        }
+
+        .ip-section strong {
+            color: #fff;
+        }
+
+        .ip-note {
+            padding: 17px;
+            margin: 18px 0;
+            background: rgba(168,85,247,.09);
+            border-left: 4px solid var(--ip-purple);
+            border-radius: 8px;
+            color: #e5d9f8;
+        }
+
+        .ip-warning {
+            border-left-color: var(--ip-pink);
+            background: rgba(236,72,153,.08);
+        }
+
+        .ip-diagram {
+            background: #0e1120;
+            border: 1px solid rgba(168,85,247,.2);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 13px;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        .ip-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ip-node {
+            background: linear-gradient(135deg, #51228a, #8b287e);
+            padding: 13px 17px;
+            border-radius: 10px;
+            min-width: 110px;
+            font-weight: 700;
+        }
+
+        .ip-arrow {
+            color: #e879f9;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .ip-binary {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(30px, 1fr));
+            gap: 5px;
+            margin: 18px 0;
+        }
+
+        .ip-bit {
+            background: #25213f;
+            padding: 12px 2px;
+            text-align: center;
+            border-radius: 6px;
+            color: #e9d5ff;
+            font-weight: 800;
+        }
+
+        .ip-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .ip-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+        }
+
+        .ip-table th,
+        .ip-table td {
+            border: 1px solid rgba(168,85,247,.2);
+            padding: 12px;
+            text-align: left;
+            color: var(--ip-muted);
+        }
+
+        .ip-table th {
+            color: #e9d5ff;
+            background: #282044;
+        }
+
+        .ip-table tr:nth-child(even) {
+            background: rgba(255,255,255,.025);
+        }
+
+        .ip-code {
+            display: block;
+            padding: 15px;
+            background: #080b15;
+            border: 1px solid rgba(168,85,247,.2);
+            border-radius: 9px;
+            color: #86efac;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 14px 0;
+            white-space: pre-wrap;
+        }
+
+        .ip-address {
+            color: #f0abfc;
+            font-family: monospace;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .ip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .ip-mini-card {
+            padding: 17px;
+            border-radius: 12px;
+            background: var(--ip-card-light);
+            border: 1px solid rgba(168,85,247,.18);
+        }
+
+        .ip-mini-card h4 {
+            color: #e9b8ff;
+            margin: 0 0 8px;
+        }
+
+        .ip-mini-card p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .ip-objectives {
+            padding-left: 22px;
+        }
+
+        .ip-objectives li {
+            margin: 8px 0;
+        }
+
+        .ip-footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--ip-muted);
+        }
+
+        .ip-footer strong {
+            color: #d8b4fe;
+        }
+
+        .ip-toc a {
+            color: #d8b4fe;
+            text-decoration: none;
+        }
+
+        .ip-toc a:hover {
+            color: #f472b6;
+        }
+
+        @media (max-width: 600px) {
+            .ip-page {
+                width: 94%;
+                margin: 18px auto;
+            }
+
+            .ip-hero {
+                padding: 29px 20px;
+            }
+
+            .ip-section {
+                padding: 19px;
+            }
+
+            .ip-section h2 {
+                font-size: 20px;
+            }
+
+            .ip-binary {
+                gap: 3px;
+            }
+
+            .ip-bit {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="ip-page">
+
+    <!-- HERO -->
+    <header class="ip-hero">
+        <div class="eyebrow">MASTERCLASS • Networking Academy</div>
+
+        <h1>Module 05: <span>IP Addressing</span></h1>
+
+        <p>
+            Understand how computers identify themselves, locate other
+            devices and communicate across local and global networks.
+            Explore IPv4, IPv6, binary addressing, subnet masks,
+            CIDR and network configuration.
+        </p>
+
+        <div class="ip-tags">
+            <span>Intermediate</span>
+            <span>16 Topics</span>
+            <span>IPv4 & IPv6</span>
+            <span>Practical Learning</span>
+        </div>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="ip-section">
+        <h2>5.1 Introduction to IP Addressing</h2>
+
+        <p>
+            An <strong>IP address</strong> is a logical address assigned
+            to a network interface. It helps devices identify the source
+            and destination of data when communicating through an
+            Internet Protocol network.
+        </p>
+
+        <p>
+            IP stands for <strong>Internet Protocol</strong>. It defines
+            addressing and packet-forwarding rules used to move data
+            between networks.
+        </p>
+
+        <h3>Why do networks need IP addresses?</h3>
+
+        <p>
+            Imagine sending a letter to someone. You need a destination
+            address so the postal system knows where to deliver it.
+            Network communication works in a similar way.
+        </p>
+
+        <div class="ip-diagram">
+            <div class="ip-flow">
+                <div class="ip-node">
+                    Computer A<br>
+                    <small>192.168.1.10</small>
+                </div>
+
+                <div class="ip-arrow">→</div>
+
+                <div class="ip-node">
+                    Router<br>
+                    <small>Network gateway</small>
+                </div>
+
+                <div class="ip-arrow">→</div>
+
+                <div class="ip-node">
+                    Server B<br>
+                    <small>203.0.113.20</small>
+                </div>
+            </div>
+            <p>Illustration of IP-based communication.</p>
+        </div>
+
+        <h3>What does an IP address help a device do?</h3>
+
+        <ul>
+            <li>Identify a network interface logically.</li>
+            <li>Communicate with other devices.</li>
+            <li>Send packets toward destinations.</li>
+            <li>Identify which network a destination belongs to.</li>
+            <li>Support communication between different networks.</li>
+        </ul>
+
+        <div class="ip-note">
+            <strong>Important:</strong> An IP address identifies a network
+            interface, not necessarily a person or a permanent physical
+            device. Addresses may change depending on network configuration.
+        </div>
+    </section>
+
+    <!-- VERSIONS -->
+    <section class="ip-section">
+        <h2>5.2 Versions of Internet Protocol</h2>
+
+        <p>
+            Two major Internet Protocol versions are used today:
+            IPv4 and IPv6.
+        </p>
+
+        <div class="ip-grid">
+            <div class="ip-mini-card">
+                <h4>IPv4</h4>
+                <p>
+                    Internet Protocol version 4 uses 32-bit addresses
+                    written in dotted-decimal notation.
+                </p>
+                <p class="ip-address">192.168.1.10</p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>IPv6</h4>
+                <p>
+                    Internet Protocol version 6 uses 128-bit addresses
+                    written in hexadecimal notation.
+                </p>
+                <p class="ip-address">2001:db8::10</p>
+            </div>
+        </div>
+
+        <h3>Why was IPv6 introduced?</h3>
+
+        <p>
+            IPv4 provides approximately 4.3 billion possible address
+            values. The rapid growth of the Internet, smartphones,
+            computers, servers and connected devices created pressure
+            on the available IPv4 address space.
+        </p>
+
+        <p>
+            IPv6 was developed to provide a vastly larger address space
+            and support the continued growth of Internet connectivity.
+        </p>
+    </section>
+
+    <!-- IPV4 -->
+    <section class="ip-section">
+        <h2>5.3 Understanding IPv4 Address Structure</h2>
+
+        <p>
+            IPv4 addresses contain <strong>32 binary bits</strong>.
+            These bits are divided into four groups of eight bits.
+            Each group is called an <strong>octet</strong>.
+        </p>
+
+        <h3>Example IPv4 address</h3>
+
+        <p class="ip-address">192.168.1.10</p>
+
+        <div class="ip-diagram">
+            <div class="ip-grid">
+                <div class="ip-mini-card">
+                    <h4>Octet 1</h4>
+                    <p>192</p>
+                </div>
+                <div class="ip-mini-card">
+                    <h4>Octet 2</h4>
+                    <p>168</p>
+                </div>
+                <div class="ip-mini-card">
+                    <h4>Octet 3</h4>
+                    <p>1</p>
+                </div>
+                <div class="ip-mini-card">
+                    <h4>Octet 4</h4>
+                    <p>10</p>
+                </div>
+            </div>
+
+            <p>Four octets × eight bits = 32 bits.</p>
+        </div>
+
+        <h3>What is an octet?</h3>
+
+        <p>
+            An octet is a group of eight bits. A bit is a binary digit
+            that can have a value of either 0 or 1.
+        </p>
+
+        <p>
+            Every IPv4 octet can represent a decimal value from
+            <strong>0 to 255</strong>.
+        </p>
+
+        <div class="ip-note">
+            This explains why a valid dotted-decimal IPv4 address
+            contains four numbers, each between 0 and 255, subject
+            to additional address and configuration rules.
+        </div>
+    </section>
+
+    <!-- BINARY -->
+    <section class="ip-section">
+        <h2>5.4 Binary and Decimal Number Systems</h2>
+
+        <p>
+            Computers process information using binary values.
+            Binary is a base-2 number system containing only 0 and 1.
+            Decimal is the base-10 number system commonly used by people.
+        </p>
+
+        <h3>Binary place values</h3>
+
+        <p>
+            The eight positions in an IPv4 octet have these values,
+            from left to right:
+        </p>
+
+        <div class="ip-binary">
+            <div class="ip-bit">128</div>
+            <div class="ip-bit">64</div>
+            <div class="ip-bit">32</div>
+            <div class="ip-bit">16</div>
+            <div class="ip-bit">8</div>
+            <div class="ip-bit">4</div>
+            <div class="ip-bit">2</div>
+            <div class="ip-bit">1</div>
+        </div>
+
+        <h3>Example: Convert binary to decimal</h3>
+
+        <p>Consider this binary number:</p>
+
+        <p class="ip-address">11000000</p>
+
+        <p>
+            The positions containing 1 are 128 and 64.
+            Add those values:
+        </p>
+
+        <span class="ip-code">128 + 64 = 192</span>
+
+        <p>
+            Therefore, binary 11000000 equals decimal 192.
+        </p>
+
+        <h3>Example: Convert decimal to binary</h3>
+
+        <p>
+            Convert decimal 10 into binary. The place values 8 and 2
+            are needed:
+        </p>
+
+        <span class="ip-code">8 + 2 = 10
+
+128  64  32  16  8  4  2  1
+ 0   0   0   0  1  0  1  0
+
+Binary: 00001010</span>
+
+        <h3>Complete IPv4 binary example</h3>
+
+        <p>
+            The address 192.168.1.10 can be represented in binary
+            as follows:
+        </p>
+
+        <span class="ip-code">192 = 11000000
+168 = 10101000
+  1 = 00000001
+ 10 = 00001010
+
+Complete address:
+11000000.10101000.00000001.00001010</span>
+
+        <div class="ip-note">
+            <strong>Study tip:</strong> Learn the eight binary place
+            values. They are essential for subnetting, network masks
+            and understanding IPv4 addresses.
+        </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section class="ip-section">
+        <h2>5.5 Historical IPv4 Address Classes</h2>
+
+        <p>
+            Originally, IPv4 used a classful addressing system.
+            Addresses were divided into Classes A, B, C, D and E.
+            This historical system helped determine network and host
+            portions using default boundaries.
+        </p>
+
+        <div class="ip-table-wrap">
+            <table class="ip-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>First octet range</th>
+                        <th>Historical purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>1–126</td>
+                        <td>Large networks</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>128–191</td>
+                        <td>Medium networks</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>192–223</td>
+                        <td>Smaller networks</td>
+                    </tr>
+                    <tr>
+                        <td>D</td>
+                        <td>224–239</td>
+                        <td>Multicast</td>
+                    </tr>
+                    <tr>
+                        <td>E</td>
+                        <td>240–255</td>
+                        <td>Reserved and experimental use</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            The range 127 is reserved for loopback purposes.
+            The address range 0 has special meaning and is not
+            an ordinary public host range.
+        </p>
+
+        <h3>Historical default subnet masks</h3>
+
+        <div class="ip-table-wrap">
+            <table class="ip-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Default mask</th>
+                        <th>Prefix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>255.0.0.0</td>
+                        <td>/8</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>255.255.0.0</td>
+                        <td>/16</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>255.255.255.0</td>
+                        <td>/24</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ip-note">
+            <strong>Modern networking:</strong> Classless Inter-Domain
+            Routing (CIDR) is now used instead of relying on historical
+            address classes. We will explore CIDR later in this module.
+        </div>
+    </section>
+
+    <!-- PUBLIC PRIVATE -->
+    <section class="ip-section">
+        <h2>5.6 Public and Private IPv4 Addresses</h2>
+
+        <p>
+            IPv4 addresses can be used in different contexts.
+            Public addresses are globally routable on the Internet.
+            Private addresses are intended for internal networks and
+            are not directly routed across the public Internet.
+        </p>
+
+        <h3>Private IPv4 ranges</h3>
+
+        <div class="ip-table-wrap">
+            <table class="ip-table">
+                <thead>
+                    <tr>
+                        <th>Private range</th>
+                        <th>CIDR</th>
+                        <th>Address count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10.0.0.0 – 10.255.255.255</td>
+                        <td>10.0.0.0/8</td>
+                        <td>16,777,216</td>
+                    </tr>
+                    <tr>
+                        <td>172.16.0.0 – 172.31.255.255</td>
+                        <td>172.16.0.0/12</td>
+                        <td>1,048,576</td>
+                    </tr>
+                    <tr>
+                        <td>192.168.0.0 – 192.168.255.255</td>
+                        <td>192.168.0.0/16</td>
+                        <td>65,536</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Examples</h3>
+
+        <div class="ip-grid">
+            <div class="ip-mini-card">
+                <h4>Private address</h4>
+                <p class="ip-address">192.168.1.20</p>
+                <p>Commonly used inside a home or office network.</p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>Documentation address</h4>
+                <p class="ip-address">203.0.113.20</p>
+                <p>Reserved for examples and documentation, not an ordinary public host.</p>
+            </div>
+        </div>
+
+        <h3>What is NAT?</h3>
+
+        <p>
+            Network Address Translation (NAT) allows a router or other
+            network device to translate addresses between networks.
+            A common home-network arrangement lets multiple private
+            devices share a public IPv4 address.
+        </p>
+
+        <div class="ip-diagram">
+            <div class="ip-flow">
+                <div class="ip-node">Phone<br>192.168.1.10</div>
+                <div class="ip-node">Laptop<br>192.168.1.11</div>
+                <div class="ip-node">Tablet<br>192.168.1.12</div>
+            </div>
+
+            <div class="ip-arrow">↓</div>
+            <div class="ip-node">Router performing NAT</div>
+            <div class="ip-arrow">↓</div>
+            <div class="ip-node">Internet connection</div>
+        </div>
+
+        <p>
+            NAT is widely used in IPv4 networks, although it is not
+            the same thing as a firewall and does not replace proper
+            security controls.
+        </p>
+    </section>
+
+    <!-- NETWORK HOST -->
+    <section class="ip-section">
+        <h2>5.7 Network Portion and Host Portion</h2>
+
+        <p>
+            An IPv4 address and its subnet mask work together to identify
+            the network portion and the host portion of an address.
+        </p>
+
+        <p>
+            The <strong>network portion</strong> identifies the IP subnet.
+            The <strong>host portion</strong> identifies an interface
+            within that subnet.
+        </p>
+
+        <h3>Example</h3>
+
+        <span class="ip-code">IP address:   192.168.1.10
+Subnet mask:  255.255.255.0
+Prefix:       /24</span>
+
+        <p>
+            In this example, the first 24 bits identify the network.
+            The remaining eight bits identify the host portion.
+        </p>
+
+        <div class="ip-diagram">
+            <div class="ip-grid">
+                <div class="ip-mini-card">
+                    <h4>Network portion</h4>
+                    <p class="ip-address">192.168.1</p>
+                    <p>First 24 bits</p>
+                </div>
+
+                <div class="ip-mini-card">
+                    <h4>Host portion</h4>
+                    <p class="ip-address">10</p>
+                    <p>Remaining 8 bits</p>
+                </div>
+            </div>
+        </div>
+
+        <p>
+            Devices configured in the same subnet can generally
+            communicate directly at the IP layer through the local
+            network, subject to their network configuration and
+            security policies.
+        </p>
+    </section>
+
+    <!-- SUBNET MASK -->
+    <section class="ip-section">
+        <h2>5.8 Understanding Subnet Masks</h2>
+
+        <p>
+            A subnet mask is a 32-bit value used with IPv4 to distinguish
+            network bits from host bits.
+        </p>
+
+        <h3>Common subnet masks</h3>
+
+        <div class="ip-table-wrap">
+            <table class="ip-table">
+                <thead>
+                    <tr>
+                        <th>Subnet mask</th>
+                        <th>CIDR prefix</th>
+                        <th>Host bits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>255.0.0.0</td>
+                        <td>/8</td>
+                        <td>24</td>
+                    </tr>
+                    <tr>
+                        <td>255.255.0.0</td>
+                        <td>/16</td>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>255.255.255.0</td>
+                        <td>/24</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>255.255.255.128</td>
+                        <td>/25</td>
+                        <td>7</td>
+                    </tr>
+                    <tr>
+                        <td>255.255.255.192</td>
+                        <td>/26</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>255.255.255.224</td>
+                        <td>/27</td>
+                        <td>5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>How does a subnet mask work?</h3>
+
+        <p>
+            In binary, a subnet mask uses 1s for network bits and 0s
+            for host bits.
+        </p>
+
+        <span class="ip-code">IP address:
+11000000.10101000.00000001.00001010
+
+Subnet mask /24:
+11111111.11111111.11111111.00000000</span>
+
+        <p>
+            A device uses the IP address and subnet mask to determine
+            the local network address.
+        </p>
+
+        <div class="ip-note">
+            The subnet mask is not a security boundary by itself.
+            Routers, firewalls, VLANs and access-control policies
+            help enforce network separation.
+        </div>
+    </section>
+
+    <!-- CIDR -->
+    <section class="ip-section">
+        <h2>5.9 CIDR Notation</h2>
+
+        <p>
+            CIDR means <strong>Classless Inter-Domain Routing</strong>.
+            It provides a flexible way of describing IP network prefixes.
+        </p>
+
+        <p>
+            CIDR notation adds a slash followed by the number of
+            network bits.
+        </p>
+
+        <h3>Examples</h3>
+
+        <span class="ip-code">192.168.1.0/24
+10.0.0.0/8
+172.16.0.0/16
+192.168.1.64/26</span>
+
+        <p>
+            In 192.168.1.0/24, the number 24 indicates that the first
+            24 bits are network bits.
+        </p>
+
+        <h3>Calculating the number of IPv4 addresses</h3>
+
+        <p>
+            For a conventional IPv4 subnet, the number of addresses
+            is calculated using:
+        </p>
+
+        <span class="ip-code">Total addresses = 2^(number of host bits)</span>
+
+        <p>
+            For many ordinary IPv4 subnets, two addresses are reserved:
+            the network address and broadcast address.
+        </p>
+
+        <h3>Example: /24</h3>
+
+        <span class="ip-code">IPv4 address length = 32 bits
+Network bits = 24
+Host bits = 32 - 24 = 8
+
+Total addresses = 2^8 = 256
+Traditional usable host addresses = 256 - 2 = 254</span>
+
+        <h3>Example: /26</h3>
+
+        <span class="ip-code">Host bits = 32 - 26 = 6
+Total addresses = 2^6 = 64
+Traditional usable host addresses = 64 - 2 = 62</span>
+
+        <div class="ip-note">
+            These traditional usable-host calculations have exceptions,
+            including /31 point-to-point links and /32 host routes.
+            IPv6 also follows different address-assignment conventions.
+        </div>
+    </section>
+
+    <!-- SPECIAL ADDRESSES -->
+    <section class="ip-section">
+        <h2>5.10 Special IPv4 Addresses</h2>
+
+        <p>
+            Not every IPv4 address is used as an ordinary host address.
+            Some ranges have special functions.
+        </p>
+
+        <div class="ip-table-wrap">
+            <table class="ip-table">
+                <thead>
+                    <tr>
+                        <th>Address or range</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>127.0.0.1</td>
+                        <td>Common IPv4 loopback address</td>
+                    </tr>
+                    <tr>
+                        <td>0.0.0.0</td>
+                        <td>Unspecified address</td>
+                    </tr>
+                    <tr>
+                        <td>255.255.255.255</td>
+                        <td>Limited broadcast address</td>
+                    </tr>
+                    <tr>
+                        <td>169.254.0.0/16</td>
+                        <td>IPv4 link-local address range</td>
+                    </tr>
+                    <tr>
+                        <td>224.0.0.0/4</td>
+                        <td>IPv4 multicast range</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Loopback address</h3>
+
+        <p>
+            The loopback address allows a device to communicate with
+            its own networking stack without sending packets to another
+            physical device.
+        </p>
+
+        <span class="ip-code">ping 127.0.0.1</span>
+
+        <h3>APIPA and link-local addressing</h3>
+
+        <p>
+            Automatic Private IP Addressing (APIPA) is commonly used
+            by Windows when a device cannot obtain an IPv4 address
+            through DHCP and assigns itself an address in
+            169.254.0.0/16.
+        </p>
+
+        <p>
+            A link-local address is generally intended for communication
+            on the local network segment, not ordinary Internet routing.
+        </p>
+
+        <div class="ip-note ip-warning">
+            An APIPA address can indicate that DHCP configuration
+            or connectivity needs investigation. It does not always
+            mean that the router itself is broken.
+        </div>
+    </section>
+
+    <!-- IPV6 -->
+    <section class="ip-section">
+        <h2>5.11 Understanding IPv6</h2>
+
+        <p>
+            IPv6 uses 128-bit addresses. They are represented as
+            eight groups of hexadecimal values separated by colons.
+        </p>
+
+        <h3>Example IPv6 address</h3>
+
+        <p class="ip-address">
+            2001:0db8:0000:0000:0000:ff00:0042:8329
+        </p>
+
+        <p>
+            Each group contains up to four hexadecimal digits,
+            representing 16 bits.
+        </p>
+
+        <div class="ip-diagram">
+            <div class="ip-grid">
+                <div class="ip-mini-card"><h4>Group 1</h4><p>2001</p></div>
+                <div class="ip-mini-card"><h4>Group 2</h4><p>0db8</p></div>
+                <div class="ip-mini-card"><h4>Group 3</h4><p>0000</p></div>
+                <div class="ip-mini-card"><h4>Group 4</h4><p>0000</p></div>
+                <div class="ip-mini-card"><h4>Group 5</h4><p>0000</p></div>
+                <div class="ip-mini-card"><h4>Group 6</h4><p>ff00</p></div>
+                <div class="ip-mini-card"><h4>Group 7</h4><p>0042</p></div>
+                <div class="ip-mini-card"><h4>Group 8</h4><p>8329</p></div>
+            </div>
+            <p>8 groups × 16 bits = 128 bits.</p>
+        </div>
+
+        <h3>What is hexadecimal?</h3>
+
+        <p>
+            Hexadecimal is a base-16 number system. It uses the
+            following symbols:
+        </p>
+
+        <span class="ip-code">0 1 2 3 4 5 6 7 8 9 A B C D E F</span>
+
+        <p>
+            The letters A through F represent decimal values
+            10 through 15.
+        </p>
+    </section>
+
+    <!-- IPV6 SHORTENING -->
+    <section class="ip-section">
+        <h2>5.12 IPv6 Address Shortening</h2>
+
+        <p>
+            IPv6 addresses can contain many leading zeros.
+            Two rules make them easier to read.
+        </p>
+
+        <h3>Rule 1: Remove leading zeros in a group</h3>
+
+        <span class="ip-code">Original:  2001:0db8:0000:0001:0000:0000:0000:0001
+
+After removing leading zeros:
+2001:db8:0:1:0:0:0:1</span>
+
+        <h3>Rule 2: Replace one continuous sequence of zero groups with ::</h3>
+
+        <span class="ip-code">2001:db8:0:1:0:0:0:1
+
+Shortened:
+2001:db8:0:1::1</span>
+
+        <p>
+            The double colon can be used only once in an IPv6 address.
+            This ensures the original number of groups can be determined
+            when the address is expanded.
+        </p>
+    </section>
+
+    <!-- IPV6 TYPES -->
+    <section class="ip-section">
+        <h2>5.13 IPv6 Address Types</h2>
+
+        <p>
+            IPv6 supports several address types, each serving a
+            particular networking purpose.
+        </p>
+
+        <div class="ip-grid">
+            <div class="ip-mini-card">
+                <h4>Global unicast</h4>
+                <p>
+                    Globally routable IPv6 addresses, commonly allocated
+                    from 2000::/3.
+                </p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>Link-local</h4>
+                <p>
+                    Used for communication on a local link.
+                    Common prefix: fe80::/10.
+                </p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>Unique local</h4>
+                <p>
+                    Intended for private internal communication.
+                    Prefix: fc00::/7.
+                </p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>Multicast</h4>
+                <p>
+                    Sends packets to a group of interested interfaces.
+                    Prefix: ff00::/8.
+                </p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>Loopback</h4>
+                <p>
+                    ::1 identifies the local device's IPv6 loopback
+                    interface.
+                </p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>Unspecified</h4>
+                <p>
+                    :: represents the IPv6 unspecified address.
+                </p>
+            </div>
+        </div>
+
+        <div class="ip-note">
+            IPv6 does not use broadcast addresses. Multicast and
+            other IPv6 mechanisms provide the required group
+            communication functions.
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="ip-section">
+        <h2>5.14 IPv4 vs IPv6 Comparison</h2>
+
+        <div class="ip-table-wrap">
+            <table class="ip-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>IPv4</th>
+                        <th>IPv6</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Address length</td>
+                        <td>32 bits</td>
+                        <td>128 bits</td>
+                    </tr>
+                    <tr>
+                        <td>Notation</td>
+                        <td>Decimal</td>
+                        <td>Hexadecimal</td>
+                    </tr>
+                    <tr>
+                        <td>Separator</td>
+                        <td>Dots</td>
+                        <td>Colons</td>
+                    </tr>
+                    <tr>
+                        <td>Example</td>
+                        <td>192.168.1.10</td>
+                        <td>2001:db8::10</td>
+                    </tr>
+                    <tr>
+                        <td>Broadcast</td>
+                        <td>Supported</td>
+                        <td>Not used</td>
+                    </tr>
+                    <tr>
+                        <td>Address resolution</td>
+                        <td>ARP commonly used</td>
+                        <td>NDP</td>
+                    </tr>
+                    <tr>
+                        <td>Header checksum</td>
+                        <td>Present</td>
+                        <td>Not present</td>
+                    </tr>
+                    <tr>
+                        <td>Address configuration</td>
+                        <td>Static or DHCP</td>
+                        <td>SLAAC, DHCPv6 or static</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            IPv4 and IPv6 can operate together in dual-stack networks.
+            Many networks are transitioning gradually rather than
+            switching every system at once.
+        </p>
+    </section>
+
+    <!-- DHCP -->
+    <section class="ip-section">
+        <h2>5.15 DHCP and Automatic IP Configuration</h2>
+
+        <p>
+            DHCP stands for Dynamic Host Configuration Protocol.
+            It automatically provides network configuration to
+            devices when they join a network.
+        </p>
+
+        <h3>What can DHCP provide?</h3>
+
+        <ul>
+            <li>IP address.</li>
+            <li>Subnet mask or prefix information.</li>
+            <li>Default gateway.</li>
+            <li>DNS server information.</li>
+            <li>Lease duration.</li>
+        </ul>
+
+        <h3>The DHCP DORA process</h3>
+
+        <p>
+            A common DHCPv4 address-assignment process uses four stages,
+            remembered as DORA.
+        </p>
+
+        <div class="ip-diagram">
+            <div class="ip-flow">
+                <div class="ip-node">Discover</div>
+                <div class="ip-arrow">→</div>
+                <div class="ip-node">Offer</div>
+                <div class="ip-arrow">→</div>
+                <div class="ip-node">Request</div>
+                <div class="ip-arrow">→</div>
+                <div class="ip-node">Acknowledge</div>
+            </div>
+        </div>
+
+        <h3>Explanation</h3>
+
+        <div class="ip-grid">
+            <div class="ip-mini-card">
+                <h4>1. Discover</h4>
+                <p>The client looks for available DHCP servers.</p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>2. Offer</h4>
+                <p>A DHCP server offers network configuration.</p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>3. Request</h4>
+                <p>The client requests the offered configuration.</p>
+            </div>
+
+            <div class="ip-mini-card">
+                <h4>4. Acknowledge</h4>
+                <p>The server confirms the lease.</p>
+            </div>
+        </div>
+
+        <div class="ip-note">
+            DHCP makes network administration easier because an
+            administrator does not have to manually configure every
+            device. DHCPv6 uses a different process and is not
+            described by the DHCPv4 DORA sequence in exactly the same way.
+        </div>
+    </section>
+
+    <!-- GATEWAY -->
+    <section class="ip-section">
+        <h2>5.16 Default Gateway and DNS</h2>
+
+        <h3>Default gateway</h3>
+
+        <p>
+            A default gateway is the router or Layer 3 device a host
+            uses when it needs to send traffic outside its local subnet.
+        </p>
+
+        <span class="ip-code">Device IP:       192.168.1.20
+Subnet mask:     255.255.255.0
+Default gateway: 192.168.1.1</span>
+
+        <p>
+            If the device needs to communicate with an IP address
+            outside its local subnet, it normally sends the packet
+            to its configured default gateway.
+        </p>
+
+        <h3>DNS</h3>
+
+        <p>
+            Domain Name System (DNS) translates domain names into
+            information such as IP addresses. It helps users access
+            network services using names rather than remembering
+            numerical addresses.
+        </p>
+
+        <span class="ip-code">Example:
+
+Domain: example.com
+DNS lookup → IP address information</span>
+
+        <p>
+            DNS and IP addressing work together, but they perform
+            different functions. DNS resolves names; IP handles
+            logical addressing and packet delivery.
+        </p>
+    </section>
+
+    <!-- PRACTICAL -->
+    <section class="ip-section">
+        <h2>5.17 Practical Networking Activities</h2>
+
+        <p>
+            These activities help you understand the IP configuration
+            of your own computer or an authorised practice environment.
+        </p>
+
+        <h3>Activity 1: Check IPv4 configuration on Windows</h3>
+
+        <span class="ip-code">ipconfig</span>
+
+        <p>For more information:</p>
+
+        <span class="ip-code">ipconfig /all</span>
+
+        <p>Look for:</p>
+
+        <ul>
+            <li>IPv4 address.</li>
+            <li>Subnet mask.</li>
+            <li>Default gateway.</li>
+            <li>DNS servers.</li>
+            <li>DHCP status.</li>
+        </ul>
+
+        <h3>Activity 2: Check network interfaces on Linux</h3>
+
+        <span class="ip-code">ip addr</span>
+
+        <p>Display the routing table:</p>
+
+        <span class="ip-code">ip route</span>
+
+        <h3>Activity 3: Test loopback connectivity</h3>
+
+        <span class="ip-code">ping 127.0.0.1</span>
+
+        <p>
+            This checks whether the local IPv4 networking stack
+            responds to loopback traffic.
+        </p>
+
+        <h3>Activity 4: Test a known gateway</h3>
+
+        <p>
+            First inspect your own network configuration. Then,
+            if ICMP is permitted, test your configured gateway:
+        </p>
+
+        <span class="ip-code">ping 192.168.1.1</span>
+
+        <p>
+            Replace the example address with your actual gateway.
+            Some routers block ping, so a failed response does not
+            automatically prove that the gateway is unavailable.
+        </p>
+
+        <h3>Activity 5: Explore IPv6</h3>
+
+        <p>On Windows:</p>
+
+        <span class="ip-code">ipconfig /all</span>
+
+        <p>On Linux:</p>
+
+        <span class="ip-code">ip -6 addr
+ip -6 route</span>
+
+        <h3>Activity 6: Use Cisco Packet Tracer</h3>
+
+        <ol class="ip-objectives">
+            <li>Create a small network with two computers and a switch.</li>
+            <li>Assign each computer an IPv4 address in the same subnet.</li>
+            <li>Configure an appropriate subnet mask.</li>
+            <li>Test communication using the simulation's ping tools.</li>
+            <li>Change one device to a different subnet and observe the result.</li>
+            <li>Explore how a router can connect the two networks.</li>
+        </ol>
+
+        <div class="ip-note ip-warning">
+            Only practise on your own equipment, your own virtual lab,
+            or systems for which you have explicit permission.
+        </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="ip-section">
+        <h2>Module 5 Summary</h2>
+
+        <p>
+            IP addressing is one of the foundations of computer networking.
+            It allows devices to identify network interfaces and exchange
+            packets across local and remote networks.
+        </p>
+
+        <ul class="ip-objectives">
+            <li>IPv4 uses 32-bit addresses.</li>
+            <li>IPv6 uses 128-bit addresses.</li>
+            <li>IPv4 contains four 8-bit octets.</li>
+            <li>Binary uses only 0 and 1.</li>
+            <li>Subnet masks distinguish network and host bits.</li>
+            <li>CIDR describes network prefix lengths.</li>
+            <li>Private IPv4 addresses are used in internal networks.</li>
+            <li>NAT translates addresses between networks.</li>
+            <li>IPv6 supports a much larger address space.</li>
+            <li>DHCP can automatically configure network devices.</li>
+            <li>Gateways connect hosts to other networks.</li>
+            <li>DNS helps resolve domain names.</li>
+        </ul>
+    </section>
+
+    <!-- ASSESSMENT PLACEHOLDER -->
+    <section class="ip-section" id="assessment">
+        <h2>Module 5 Knowledge Assessment</h2>
+
+        <p>
+            Complete the lessons and practical activities before
+            attempting the assessment.
+        </p>
+
+        <div id="networkAssessment">
+            <div class="ip-note">
+                The assessment interface will load from
+                <strong>network-module-5.js</strong> once you create
+                the JavaScript file in the next step.
+            </div>
+        </div>
+    </section>
+
+    <footer class="ip-footer">
+        <p><strong>MASTERCLASS</strong> — Learn. Practise. Master Technology.</p>
+        <p>Made by Wesamba Innocent from Kenya.</p>
+        <p>Built in Kenya, for learners everywhere.</p>
+    </footer>
+
+</main>
+
+<script src="network-module-5.js"></script>
+
+</body>
+</html>
