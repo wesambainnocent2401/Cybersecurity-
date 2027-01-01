@@ -382,21 +382,92 @@
         </section>
 
         <!-- AI ASSISTANT -->
+<!-- AI ASSISTANT -->
+<section class="extra-section" id="assistant">
+<style>
+#assistant .chat{background:#15132a;color:#f1efff;border:1px solid #8b7cf6;border-radius:16px;padding:18px}
+#assistant h2{margin:0 0 6px}
+#assistant .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#assistant .chips button{background:transparent;color:#cfc8ff;border:1px solid #8b7cf6;border-radius:20px;padding:8px 14px;font:inherit;cursor:pointer}
+#assistant .log{max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+#assistant .log div{background:#26224a;border-radius:12px;padding:10px 12px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+#assistant .log .you{align-self:flex-end;background:#4c3fb5}
+#assistant form{display:flex;gap:8px}
+#assistant input{flex:1;min-width:0;background:#0b0a16;color:#fff;border:1px solid #8b7cf6;border-radius:10px;padding:12px;font:inherit;font-size:16px}
+#assistant form button{background:#8b7cf6;color:#0b0a16;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+#assistant button:disabled{opacity:.5}
+</style>
 
-        <section class="extra-section" id="assistant">
+<div class="chat">
+    <h2>AI Learning Assistant</h2>
+    <p>Tap a question or type your own. AI can be wrong, so don't share private information.</p>
+    <div class="chips">
+        <button type="button">What is the CIA triad?</button>
+        <button type="button">How does phishing work?</button>
+        <button type="button">Teach me basic Linux commands</button>
+    </div>
+    <div class="log" aria-live="polite"></div>
+    <form>
+        <input aria-label="Your question" placeholder="Ask about cybersecurity..." maxlength="4000" required>
+        <button type="submit">Ask</button>
+    </form>
+</div>
 
-            <div class="assistant-banner">
-                <p class="eyebrow">SMARTER LEARNING</p>
-                <h2>AI Learning Assistant</h2>
-                <p>
-                    An AI tutor is planned to help learners understand
-                    cybersecurity concepts, clarify difficult topics
-                    and practise their knowledge.
-                </p>
-                <span class="course-level">UNDER DEVELOPMENT</span>
-            </div>
+<script>
+(() => {
+    const root = document.getElementById("assistant");
+    const log = root.querySelector(".log");
+    const form = root.querySelector("form");
+    const input = root.querySelector("input");
+    const send = form.querySelector("button");
+    const history = [];
 
-        </section>
+    function show(text, who) {
+        const bubble = document.createElement("div");
+        bubble.textContent = text;
+        if (who) bubble.className = who;
+        log.appendChild(bubble);
+        log.scrollTop = log.scrollHeight;
+        return bubble;
+    }
+
+    async function ask(question) {
+        if (!question || send.disabled) return;
+        send.disabled = true;
+        show(question, "you");
+        history.push({ role: "user", text: question });
+        input.value = "";
+        const answer = show("Thinking...");
+        try {
+            const res = await fetch("/api/tutor", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ messages: history.slice(-8) })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.text) throw new Error(data.error || "Tutor error " + res.status);
+            answer.textContent = data.text;
+            history.push({ role: "model", text: data.text });
+        } catch (error) {
+            answer.textContent = error.message;
+            history.pop();
+            input.value = question;
+        } finally {
+            send.disabled = false;
+        }
+    }
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        ask(input.value.trim());
+    });
+    root.querySelectorAll(".chips button").forEach(chip =>
+        chip.addEventListener("click", () => ask(chip.textContent))
+    );
+})();
+</script>
+</section>
+
 
         <!-- CERTIFICATES -->
 
