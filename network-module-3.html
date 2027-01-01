@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn physical networking, Ethernet cables, fibre optics, wireless transmission and network signal characteristics.">
+
+    <title>Module 3: Physical Networking | MASTERCLASS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="network-module-header">
+
+    <a href="network-lab.html" class="back-link">
+        ← Networking Academy
+    </a>
+
+    <p class="section-label">COMPUTER NETWORKING ACADEMY</p>
+
+    <h1>Module 03: Physical Networking and Transmission Media</h1>
+
+    <p>
+        Discover how information travels through cables, fibre-optic
+        systems and wireless communication technologies.
+    </p>
+
+</header>
+
+
+<main class="network-module-container">
+
+    <!-- LESSON 3.1 -->
+
+    <section class="network-lesson">
+
+        <h2>3.1 Introduction to Physical Networking</h2>
+
+        <p>
+            Physical networking is the part of computer networking
+            concerned with the hardware, transmission media and
+            signals used to move information between devices.
+        </p>
+
+        <p>
+            Computers cannot exchange information simply because
+            they are connected to the same network. They need a
+            communication medium through which signals can travel.
+        </p>
+
+        <p>
+            Depending on the network technology, information may
+            travel through electrical signals, light pulses or
+            electromagnetic radio waves.
+        </p>
+
+        <h3>Main physical networking components</h3>
+
+        <ul>
+            <li>Network cables.</li>
+            <li>Fibre-optic cables.</li>
+            <li>Wireless access points.</li>
+            <li>Network interface cards (NICs).</li>
+            <li>Connectors and transceivers.</li>
+            <li>Switches and routers.</li>
+            <li>Antennas and communication equipment.</li>
+        </ul>
+
+        <div class="network-info-box">
+            <strong>Key idea:</strong>
+            Physical networking provides the transmission path
+            over which network communication takes place.
+        </div>
+
+    </section>
+
+
+    <!-- LESSON 3.2 -->
+
+    <section class="network-lesson">
+
+        <h2>3.2 Types of Transmission Media</h2>
+
+        <p>
+            Transmission media are the paths used to carry signals
+            from one network device to another.
+        </p>
+
+        <p>
+            They are generally divided into two major categories:
+            guided media and unguided media.
+        </p>
+
+        <div class="transmission-diagram">
+
+            <h3>Classification of Transmission Media</h3>
+
+            <div class="transmission-root">
+                TRANSMISSION MEDIA
+            </div>
+
+            <div class="transmission-branches">
+
+                <div class="transmission-branch">
+                    <h4>Guided Media</h4>
+
+                    <p>Signals travel through a physical medium.</p>
+
+                    <ul>
+                        <li>Twisted-pair cables</li>
+                        <li>Coaxial cables</li>
+                        <li>Fibre-optic cables</li>
+                    </ul>
+                </div>
+
+                <div class="transmission-branch">
+                    <h4>Unguided Media</h4>
+
+                    <p>Signals travel through open space.</p>
+
+                    <ul>
+                        <li>Radio waves</li>
+                        <li>Microwaves</li>
+                        <li>Infrared communication</li>
+                        <li>Satellite links</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+        <h3>Guided transmission media</h3>
+
+        <p>
+            Guided media use a physical path to carry signals.
+            For example, Ethernet cables connect computers to
+            switches, while fibre-optic cables carry light signals
+            across longer distances.
+        </p>
+
+        <h3>Unguided transmission media</h3>
+
+        <p>
+            Unguided media transmit signals without a physical
+            cable connecting the communicating devices.
+            Wi-Fi and many cellular communication technologies
+            use radio waves.
+        </p>
+
+    </section>
+
+
+    <!-- LESSON 3.3 -->
+
+    <section class="network-lesson">
+
+        <h2>3.3 Twisted-Pair Ethernet Cables</h2>
+
+        <p>
+            Twisted-pair cable is one of the most common media
+            used in local area networks.
+        </p>
+
+        <p>
+            It contains pairs of insulated copper wires twisted
+            around each other. The twisting helps reduce
+            electromagnetic interference and unwanted signals
+            between pairs.
+        </p>
+
+        <h3>How twisted-pair cables work</h3>
+
+        <p>
+            Network devices encode information into electrical
+            signals. These signals travel through the copper
+            conductors to the receiving network interface.
+        </p>
+
+        <h3>Types of twisted-pair cables</h3>
+
+        <div class="network-concept-grid">
+
+            <article class="network-concept">
+                <h4>UTP</h4>
+
+                <p>
+                    Unshielded Twisted Pair. It does not have
+                    additional metallic shielding around the
+                    cable pairs.
+                </p>
+
+                <p>
+                    Commonly used in offices, homes and
+                    structured Ethernet installations.
+                </p>
+            </article>
+
+            <article class="network-concept">
+                <h4>STP</h4>
+
+                <p>
+                    Shielded Twisted Pair. It uses shielding
+                    to provide additional protection against
+                    electromagnetic interference.
+                </p>
+
+                <p>
+                    Useful in environments where interference
+                    is an important installation consideration.
+                </p>
+            </article>
+
+        </div>
+
+        <h3>Understanding cable categories</h3>
+
+        <p>
+            Ethernet twisted-pair cables are classified into
+            categories that specify their performance
+            characteristics.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table class="network-comparison">
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Typical application</th>
+                        <th>Frequency rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Cat5e</td>
+                        <td>Gigabit Ethernet</td>
+                        <td>100 MHz</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cat6</td>
+                        <td>Gigabit and some 10 Gigabit links</td>
+                        <td>250 MHz</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cat6a</td>
+                        <td>10 Gigabit Ethernet</td>
+                        <td>500 MHz</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cat8</td>
+                        <td>High-speed data centre links</td>
+                        <td>2000 MHz</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="network-info-box">
+            These are category frequency ratings, not guaranteed
+            Internet speeds. Actual network performance also
+            depends on cable length, equipment, installation
+            quality and the Ethernet standard being used.
+        </div>
+
+    </section>
+
+
+    <!-- LESSON 3.4 -->
+
+    <section class="network-lesson">
+
+        <h2>3.4 Ethernet Cables and Connectors</h2>
+
+        <p>
+            Ethernet is a family of networking technologies
+            commonly used in wired local area networks.
+        </p>
+
+        <p>
+            Ethernet commonly operates over twisted-pair copper
+            cables and fibre-optic links.
+        </p>
+
+        <h3>RJ45 connector</h3>
+
+        <p>
+            The connector commonly seen on twisted-pair Ethernet
+            cables is an 8-position modular connector often
+            called RJ45 in everyday networking discussions.
+        </p>
+
+        <p>
+            It connects the cable to equipment such as computers,
+            routers and switches.
+        </p>
+
+        <h3>Network cable pinouts</h3>
+
+        <p>
+            T568A and T568B are two standard wiring arrangements
+            used for terminating balanced twisted-pair cables.
+        </p>
+
+        <p>
+            Both arrangements define how the eight conductors
+            are assigned to the connector positions.
+        </p>
+
+        <h3>Ethernet cable wiring standards</h3>
+
+        <div class="table-wrapper">
+
+            <table class="network-comparison">
+
+                <thead>
+                    <tr>
+                        <th>Standard</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>T568A</td>
+                        <td>Defines one standard conductor arrangement.</td>
+                    </tr>
+
+                    <tr>
+                        <td>T568B</td>
+                        <td>Defines an alternative standard conductor arrangement.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="network-info-box">
+            Professional structured cabling should follow the
+            applicable cabling standard and use consistent
+            termination arrangements at both ends of a link.
+        </div>
+
+    </section>
+
+
+    <!-- LESSON 3.5 -->
+
+    <section class="network-lesson">
+
+        <h2>3.5 Fibre-Optic Networking</h2>
+
+        <p>
+            Fibre-optic cables transmit information using
+            pulses of light instead of electrical signals
+            travelling through copper conductors.
+        </p>
+
+        <p>
+            They are widely used in telecommunications,
+            Internet backbone connections, data centres
+            and enterprise networks.
+        </p>
+
+        <h3>Structure of a fibre-optic cable</h3>
+
+        <ul>
+            <li>
+                <strong>Core:</strong>
+                The central region through which light travels.
+            </li>
+
+            <li>
+                <strong>Cladding:</strong>
+                Surrounds the core and helps guide light
+                through the fibre.
+            </li>
+
+            <li>
+                <strong>Coating:</strong>
+                Provides protection to the glass or plastic fibre.
+            </li>
+
+            <li>
+                <strong>Outer jacket:</strong>
+                Provides additional physical protection.
+            </li>
+        </ul>
+
+        <h3>Types of fibre-optic cables</h3>
+
+        <div class="network-concept-grid">
+
+            <article class="network-concept">
+
+                <h4>Single-mode fibre</h4>
+
+                <p>
+                    Uses a very small core and is designed
+                    to support light propagation in a
+                    single mode.
+                </p>
+
+                <p>
+                    Commonly used for long-distance
+                    telecommunications and high-capacity links.
+                </p>
+
+            </article>
+
+            <article class="network-concept">
+
+                <h4>Multimode fibre</h4>
+
+                <p>
+                    Uses a larger core that supports multiple
+                    propagation modes.
+                </p>
+
+                <p>
+                    Commonly used for shorter-distance links
+                    within buildings and data centres.
+                </p>
+
+            </article>
+
+        </div>
+
+        <h3>Advantages of fibre optics</h3>
+
+        <ul>
+            <li>Supports high data transmission capacity.</li>
+            <li>Can support long-distance communication.</li>
+            <li>Is resistant to electromagnetic interference.</li>
+            <li>Provides electrical isolation between link endpoints.</li>
+        </ul>
+
+        <h3>Limitations and considerations</h3>
+
+        <ul>
+            <li>Optical equipment can be more expensive.</li>
+            <li>Installation and maintenance require specialised skills.</li>
+            <li>Fibre connectors and end faces require careful handling.</li>
+            <li>Different fibre types require compatible optical equipment.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- LESSON 3.6 -->
+
+    <section class="network-lesson">
+
+        <h2>3.6 Wireless Transmission</h2>
+
+        <p>
+            Wireless networking allows devices to communicate
+            without requiring a physical data cable between
+            every connected device.
+        </p>
+
+        <p>
+            It uses electromagnetic waves to carry information
+            through the air or another transmission environment.
+        </p>
+
+        <h3>Common wireless technologies</h3>
+
+        <ul>
+
+            <li>
+                <strong>Wi-Fi:</strong>
+                Provides wireless local area network connectivity.
+            </li>
+
+            <li>
+                <strong>Bluetooth:</strong>
+                Supports short-range communication between
+                devices and accessories.
+            </li>
+
+            <li>
+                <strong>Cellular networks:</strong>
+                Provide mobile communication through technologies
+                such as 4G and 5G.
+            </li>
+
+            <li>
+                <strong>Satellite communication:</strong>
+                Supports communication over large geographical
+                areas using satellite systems.
+            </li>
+
+            <li>
+                <strong>Microwave links:</strong>
+                Can provide point-to-point wireless connectivity.
+            </li>
+
+        </ul>
+
+        <h3>Wi-Fi frequency bands</h3>
+
+        <p>
+            Wi-Fi commonly operates in the 2.4 GHz, 5 GHz and,
+            where supported, 6 GHz frequency bands.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table class="network-comparison">
+
+                <thead>
+                    <tr>
+                        <th>Band</th>
+                        <th>General characteristics</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>2.4 GHz</td>
+                        <td>Generally offers better range through obstacles but has fewer non-overlapping channels and can experience more interference.</td>
+                    </tr>
+
+                    <tr>
+                        <td>5 GHz</td>
+                        <td>Offers more channel capacity and often higher throughput, with generally shorter range through obstacles.</td>
+                    </tr>
+
+                    <tr>
+                        <td>6 GHz</td>
+                        <td>Provides additional spectrum for supported Wi-Fi technologies and compatible devices.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p>
+            Actual wireless performance depends on distance,
+            obstacles, interference, channel configuration,
+            device capabilities and network standards.
+        </p>
+
+    </section>
+
+
+    <!-- LESSON 3.7 -->
+
+    <section class="network-lesson">
+
+        <h2>3.7 Network Interface Cards and Transceivers</h2>
+
+        <h3>Network Interface Card (NIC)</h3>
+
+        <p>
+            A Network Interface Card is a hardware component
+            that enables a computer or other device to connect
+            to a network.
+        </p>
+
+        <p>
+            A NIC may provide a wired Ethernet connection
+            or a wireless connection.
+        </p>
+
+        <p>Its functions include:</p>
+
+        <ul>
+            <li>Connecting the device to a network medium.</li>
+            <li>Sending and receiving network data.</li>
+            <li>Supporting network communication standards.</li>
+            <li>Providing a network interface to the operating system.</li>
+        </ul>
+
+        <h3>Transceivers</h3>
+
+        <p>
+            A transceiver is a device or component that can
+            transmit and receive signals.
+        </p>
+
+        <p>
+            Optical transceivers are commonly installed in
+            compatible network equipment to support fibre-optic
+            connections.
+        </p>
+
+        <p>
+            Examples include SFP and SFP+ modules.
+        </p>
+
+        <div class="network-info-box">
+            A transceiver must be compatible with the equipment,
+            transmission medium, optical wavelength and required
+            link characteristics.
+        </div>
+
+    </section>
+
+
+    <!-- LESSON 3.8 -->
+
+    <section class="network-lesson">
+
+        <h2>3.8 Network Signal Characteristics</h2>
+
+        <p>
+            A network signal carries information between
+            communication devices. Its quality can affect
+            the reliability and performance of a network.
+        </p>
+
+        <h3>Bandwidth</h3>
+
+        <p>
+            Bandwidth describes the capacity of a communication
+            channel. In digital networking, it is commonly
+            expressed in bits per second.
+        </p>
+
+        <h3>Throughput</h3>
+
+        <p>
+            Throughput is the actual rate at which data is
+            successfully transferred over a network.
+        </p>
+
+        <h3>Attenuation</h3>
+
+        <p>
+            Attenuation is the reduction in signal strength
+            as a signal travels through a transmission medium.
+        </p>
+
+        <h3>Interference</h3>
+
+        <p>
+            Interference occurs when unwanted signals affect
+            the transmission or reception of the intended signal.
+        </p>
+
+        <h3>Noise</h3>
+
+        <p>
+            Noise refers to unwanted electrical or electromagnetic
+            disturbances that can affect signal quality.
+        </p>
+
+        <h3>Latency</h3>
+
+        <p>
+            Latency is the time taken for data to travel
+            between two points in a network.
+        </p>
+
+        <h3>Jitter</h3>
+
+        <p>
+            Jitter describes variation in packet delay.
+            It is particularly important for real-time services
+            such as voice and video communication.
+        </p>
+
+        <h3>Packet loss</h3>
+
+        <p>
+            Packet loss happens when transmitted packets
+            fail to reach their intended destination.
+        </p>
+
+    </section>
+
+
+    <!-- LESSON 3.9 -->
+
+    <section class="network-lesson">
+
+        <h2>3.9 Duplex and Transmission Modes</h2>
+
+        <p>
+            Duplex describes the direction in which information
+            can travel between communicating devices.
+        </p>
+
+        <div class="network-concept-grid">
+
+            <article class="network-concept">
+
+                <h4>Simplex</h4>
+
+                <p>
+                    Communication takes place in one direction only.
+                </p>
+
+                <p>
+                    Example: a traditional one-way broadcast.
+                </p>
+
+            </article>
+
+            <article class="network-concept">
+
+                <h4>Half-duplex</h4>
+
+                <p>
+                    Both devices can transmit, but not at the
+                    same time on the shared communication channel.
+                </p>
+
+                <p>
+                    Example: traditional two-way radio communication.
+                </p>
+
+            </article>
+
+            <article class="network-concept">
+
+                <h4>Full-duplex</h4>
+
+                <p>
+                    Both devices can transmit and receive
+                    simultaneously.
+                </p>
+
+                <p>
+                    Modern switched Ethernet links commonly
+                    operate in full-duplex mode.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- LESSON 3.10 -->
+
+    <section class="network-lesson">
+
+        <h2>3.10 Practical Networking and Troubleshooting</h2>
+
+        <p>
+            Understanding transmission media is important
+            when installing, maintaining and troubleshooting
+            a computer network.
+        </p>
+
+        <h3>Common network connection problems</h3>
+
+        <ul>
+            <li>Damaged or disconnected cables.</li>
+            <li>Incorrect cable or equipment compatibility.</li>
+            <li>Faulty network interfaces.</li>
+            <li>Weak wireless signals.</li>
+            <li>Radio-frequency interference.</li>
+            <li>Incorrect network configuration.</li>
+            <li>Faulty network equipment.</li>
+        </ul>
+
+        <h3>Practical activity 1: Inspect network information</h3>
+
+        <p>
+            Examine the network interfaces on your own device
+            or an authorised practice computer.
+        </p>
+
+        <p>On Windows:</p>
+
+        <pre><code>ipconfig /all</code></pre>
+
+        <p>On Linux:</p>
+
+        <pre><code>ip link</code></pre>
+
+        <pre><code>ip addr</code></pre>
+
+        <h3>Practical activity 2: Test local connectivity</h3>
+
+        <p>
+            Use the loopback address to test the local
+            networking stack on your device.
+        </p>
+
+        <pre><code>ping 127.0.0.1</code></pre>
+
+        <h3>Practical activity 3: Explore a network simulator</h3>
+
+        <p>
+            Open Cisco Packet Tracer and build a small network
+            containing two computers and a switch.
+        </p>
+
+        <p>
+            Observe the connection indicators and explore
+            how devices communicate in simulation mode.
+        </p>
+
+        <h3>Practical activity 4: Compare transmission media</h3>
+
+        <p>
+            Research the differences between copper Ethernet,
+            fibre optics and wireless communication. Compare
+            their cost considerations, capacity, distance
+            and interference characteristics.
+        </p>
+
+        <div class="network-info-box">
+            Perform practical activities only on your own
+            equipment or in a laboratory where you have
+            permission to work.
+        </div>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="network-lesson">
+
+        <h2>3.11 Module Summary</h2>
+
+        <p>
+            Physical networking provides the hardware and
+            transmission technologies required for communication.
+        </p>
+
+        <ul>
+            <li>Guided media use physical transmission paths.</li>
+            <li>Unguided media use electromagnetic signals.</li>
+            <li>Twisted-pair cables are widely used in Ethernet networks.</li>
+            <li>Fibre optics transmit information using light.</li>
+            <li>Wireless technologies use radio communication.</li>
+            <li>NICs provide network connectivity to devices.</li>
+            <li>Transceivers support signal transmission and reception.</li>
+            <li>Attenuation and interference can affect signal quality.</li>
+            <li>Bandwidth, throughput and latency describe different performance characteristics.</li>
+            <li>Simplex, half-duplex and full-duplex describe communication direction.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- ASSESSMENT PLACEHOLDER -->
+
+    <section class="network-assessment" id="module-assessment">
+
+        <p class="section-label">MODULE 03 ASSESSMENT</p>
+
+        <h2>Test Your Knowledge</h2>
+
+        <p>
+            The Module 3 assessment will be added in the next step.
+        </p>
+
+    </section>
+
+
+    <div class="network-module-footer">
+
+        <a href="network-lab.html" class="primary-button">
+            Back to Networking Academy
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <p>
+        MASTERCLASS — Made by Wesamba Innocent from Kenya
+    </p>
+
+</footer>
+
+</body>
+</html>
