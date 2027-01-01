@@ -1,4 +1,376 @@
 
+/* =====================================
+   MASTERCLASS NETWORKING ACADEMY
+===================================== */
+
+.network-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+    padding: 40px;
+    margin-top: 25px;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(168,85,247,.20), transparent 40%),
+        linear-gradient(135deg, #17132a, #10101d);
+}
+
+.network-hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.network-hero-content > p:not(.section-label) {
+    color: #b9b3ca;
+    line-height: 1.8;
+}
+
+.network-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.network-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.network-hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.network-hero-stats strong {
+    color: #d8b4fe;
+    font-size: 21px;
+}
+
+.network-hero-stats span {
+    color: #9992ac;
+    font-size: 12px;
+}
+
+.network-hero-art {
+    text-align: center;
+}
+
+.network-hero-art svg {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.network-hero-art p {
+    color: #a9a2bc;
+    font-size: 12px;
+}
+
+.network-section {
+    margin-top: 65px;
+    scroll-margin-top: 25px;
+}
+
+.network-section > h2 {
+    margin: 12px 0;
+    font-size: clamp(24px, 4vw, 34px);
+}
+
+.network-intro,
+.network-section > p:not(.section-label) {
+    color: #aaa5bd;
+    line-height: 1.9;
+    max-width: 850px;
+}
+
+.network-feature-grid,
+.network-concept-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.network-feature,
+.network-concept {
+    padding: 22px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.network-feature > span {
+    font-size: 27px;
+}
+
+.network-feature h3,
+.network-concept h4 {
+    margin: 12px 0;
+}
+
+.network-feature p,
+.network-concept p {
+    color: #aaa5bd;
+    line-height: 1.8;
+}
+
+.network-stage {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.network-stage-heading {
+    margin-bottom: 20px;
+}
+
+.network-stage-heading > span {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.network-stage-heading h3 {
+    margin: 10px 0;
+}
+
+.network-stage-heading p {
+    color: #aaa5bd;
+    line-height: 1.7;
+}
+
+.network-module-list {
+    display: grid;
+    gap: 12px;
+}
+
+.network-module {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.network-module > span {
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(168,85,247,.15);
+    color: #d8b4fe;
+    font-weight: 800;
+}
+
+.network-module div {
+    flex: 1;
+}
+
+.network-module strong {
+    display: block;
+    line-height: 1.5;
+}
+
+.network-module small {
+    display: block;
+    margin-top: 5px;
+    color: #aaa5bd;
+    line-height: 1.6;
+}
+
+.network-module b {
+    color: #91899f;
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.active-module {
+    text-decoration: none;
+    color: inherit;
+    border-color: rgba(168,85,247,.45);
+    background: rgba(168,85,247,.09);
+}
+
+.active-module b {
+    color: #d8b4fe;
+}
+
+.network-lesson {
+    margin-top: 25px;
+    padding: 27px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.08);
+    scroll-margin-top: 20px;
+}
+
+.network-lesson h3 {
+    font-size: 21px;
+    margin-bottom: 17px;
+    color: #e9d5ff;
+}
+
+.network-lesson h4 {
+    margin: 22px 0 10px;
+    color: #d8b4fe;
+}
+
+.network-lesson p,
+.network-lesson li {
+    color: #b7b1c7;
+    line-height: 1.9;
+}
+
+.network-lesson ul {
+    padding-left: 23px;
+    margin-top: 12px;
+}
+
+.network-lesson li {
+    margin-bottom: 9px;
+}
+
+.network-info-box {
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 3px solid #a855f7;
+    border-radius: 8px;
+    background: rgba(168,85,247,.09);
+}
+
+.network-info-box strong {
+    color: #e9d5ff;
+}
+
+.network-info-box p {
+    margin-bottom: 0;
+}
+
+.network-flow {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.network-flow-item {
+    width: 100%;
+    max-width: 420px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #1d1930;
+    border: 1px solid rgba(168,85,247,.25);
+    text-align: center;
+}
+
+.network-flow-item span {
+    display: block;
+    color: #c084fc;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.network-flow-item strong {
+    color: #ffffff;
+}
+
+.network-flow-item p {
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+.network-flow-arrow {
+    color: #c084fc;
+    font-size: 25px;
+}
+
+.network-summary {
+    margin-top: 30px;
+    padding: 28px;
+    border-radius: 16px;
+    background: linear-gradient(
+        120deg,
+        rgba(124,58,237,.16),
+        rgba(219,39,119,.08)
+    );
+    border: 1px solid rgba(168,85,247,.25);
+}
+
+.network-summary h3 {
+    margin: 12px 0;
+}
+
+.network-summary li {
+    color: #c0b9d0;
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 850px) {
+
+    .network-hero {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .network-hero-art {
+        max-width: 500px;
+        margin: auto;
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .network-hero {
+        padding: 20px;
+    }
+
+    .network-hero-stats {
+        gap: 20px;
+    }
+
+    .network-feature-grid,
+    .network-concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .network-stage {
+        padding: 15px;
+    }
+
+    .network-module {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .network-module b {
+        margin-left: 53px;
+    }
+
+    .network-lesson {
+        padding: 19px;
+    }
+
+}
+
 /* PHISHING AWARENESS LAB */
 
 .phishing-email {
