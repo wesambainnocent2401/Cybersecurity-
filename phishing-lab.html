@@ -1,115 +1,188 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Practise identifying phishing warning signs in a safe educational simulation.">
-
-    <title>Phishing Awareness Lab | MASTERCLASS</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn how phishing works, how to spot it and how to respond, with safe practice scenarios.">
+<title>Phishing Awareness Lab | MASTERCLASS</title>
+<style>
+:root{--bg:#06110b;--panel:#0c1d13;--line:#1f4a31;--text:#d9f2e2;--muted:#93b8a2;--green:#3ddc84;--amber:#ffc857;--red:#ff7b72;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+.main-content{max-width:820px;margin:auto;padding:16px}
+h1,h2,h3{line-height:1.25}
+h1{font-size:clamp(1.9rem,7vw,2.8rem);margin:28px 0 10px}
+h2{font-size:1.45rem;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+h3{font-size:1.08rem;margin:20px 0 6px;color:var(--green)}
+p{margin-bottom:10px;max-width:70ch}
+ul,ol{padding-left:22px;margin-bottom:12px}
+li{margin-bottom:6px}
+a{color:var(--green)}
+code{background:#000;padding:1px 5px;border-radius:4px;color:var(--amber);font-size:.9em}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.secondary-button,.primary-button,.choice{display:inline-block;border:1px solid var(--green);border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;background:transparent;color:var(--green)}
+.primary-button{background:var(--green);color:#04130a;font-weight:700;margin-top:8px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.muted{color:var(--muted)}
+.contents{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.contents a{border:1px solid var(--line);border-radius:20px;padding:5px 13px;text-decoration:none}
+.table-wrap{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;min-width:440px}
+th,td{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid var(--line)}
+th{color:var(--green)}
+pre{background:#000;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;white-space:pre;overflow-wrap:normal;font-size:.85rem;margin-bottom:12px}
+.extra-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.extra-card h3{margin-top:0}
+.phishing-email{background:#f4f7f5;color:#17241c;border-left:5px solid var(--amber);border-radius:8px;padding:14px;margin:10px 0 14px}
+.email-body{border-top:1px solid #c5d3ca;padding-top:10px;white-space:pre-line}
+.phishing-option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:8px;cursor:pointer}
+.phishing-option input{width:19px;height:19px;flex:none;margin-top:3px;accent-color:var(--green)}
+.lab-result{margin-top:12px}
+.lab-result:not(:empty){border-top:1px solid var(--line);padding-top:12px}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.url{display:block;margin-bottom:10px}
+.choice{margin:0 8px 8px 0}
+#score{font-size:1.2rem;font-weight:700}
+.site-footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
 <div class="app">
-    <main class="main-content">
+<main class="main-content">
 
-        <header class="topbar">
-            <a href="labs.html" class="secondary-button">
-                ← Back to Labs
-            </a>
+<header class="topbar">
+  <a href="labs.html" class="secondary-button">← Back to Labs</a>
+  <span class="muted">Lab 02</span>
+</header>
 
-            <span class="open-access-label">LAB 02</span>
-        </header>
+<h1>Phishing Awareness Simulator</h1>
+<p>Phishing is a trick where an attacker pretends to be someone you trust, to make you hand over information, send money, open a file or approve a login. Study the guide, then test yourself.</p>
+<nav class="contents" aria-label="On this page">
+  <a href="#types">Types</a><a href="#attack">How it works</a><a href="#signs">Warning signs</a><a href="#links">Links</a><a href="#headers">Headers</a><a href="#defence">Defence</a><a href="#respond">Response</a><a href="#practice">Practice</a>
+</nav>
 
-        <section class="welcome-section">
-            <p class="section-label">CYBERSECURITY AWARENESS</p>
-            <h1>Phishing Awareness Simulator</h1>
+<h2 id="types">Types of phishing</h2>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>What it is</th></tr>
+<tr><td>Email phishing</td><td>The same message sent to thousands of people.</td></tr>
+<tr><td>Spear phishing</td><td>Aimed at one person or group, using details about them.</td></tr>
+<tr><td>Whaling</td><td>Spear phishing aimed at senior leaders.</td></tr>
+<tr><td>Business email compromise</td><td>Posing as a boss or supplier to redirect payments, sometimes from a hijacked real account.</td></tr>
+<tr><td>Smishing</td><td>Phishing by SMS or chat, such as a fake "money sent by mistake" text.</td></tr>
+<tr><td>Vishing</td><td>Phishing by phone call, including cloned voices.</td></tr>
+<tr><td>Quishing</td><td>A QR code that leads to a fake page.</td></tr>
+<tr><td>Clone phishing</td><td>A copy of a real message with the link or file swapped.</td></tr>
+<tr><td>Angler phishing</td><td>Fake support accounts replying to complaints on social media.</td></tr>
+<tr><td>Pharming</td><td>Sending you to a fake site by tampering with DNS or your device, even if you type the right address.</td></tr>
+</table></div>
 
-            <p>
-                Learn to recognise suspicious messages by examining
-                their language, sender information and requests.
-            </p>
-        </section>
+<h2 id="attack">How an attack works</h2>
+<ol>
+<li><strong>Research:</strong> the attacker gathers names, roles and email formats from public sources.</li>
+<li><strong>Preparation:</strong> they register a lookalike domain and build a message or fake page.</li>
+<li><strong>Delivery:</strong> the message arrives by email, SMS, call, chat or QR code.</li>
+<li><strong>Action:</strong> the victim clicks, replies, pays, signs in or opens a file.</li>
+<li><strong>Use:</strong> the attacker takes over accounts, steals money or data, installs malware or targets others.</li>
+</ol>
+<h3>The pressure tactics</h3>
+<ul>
+<li><strong>Urgency:</strong> "Act within 30 minutes."</li>
+<li><strong>Fear:</strong> "Your account will be closed."</li>
+<li><strong>Authority:</strong> "This is the Dean. Do it now."</li>
+<li><strong>Reward:</strong> "You have been selected for a bursary."</li>
+<li><strong>Trust and helpfulness:</strong> "I'm stuck, please assist me."</li>
+</ul>
 
-        <section class="extra-section">
+<h2 id="signs">Warning signs</h2>
+<ul>
+<li>The sender's address does not match the organisation named.</li>
+<li>You are asked for a password, PIN or one-time code.</li>
+<li>Payment details suddenly change.</li>
+<li>An attachment you did not expect, especially <code>.exe</code>, <code>.zip</code>, <code>.html</code>, <code>.iso</code> or a document asking you to enable macros.</li>
+<li>Pressure, threats, secrecy or offers that are too good.</li>
+</ul>
+<p class="warn">Good spelling does not prove a message is safe. AI helps attackers write clean, personal messages. A generic greeting is only a weak clue.</p>
 
-            <div class="extra-card">
+<h2 id="links">Reading links</h2>
+<p>Find the host: the part after <code>https://</code> and before the next <code>/</code>. Then read it from the right.</p>
+<pre>https://example.com.account-check.test/login
+        \_________/ \________________/
+        decoy       real registered domain</pre>
+<ul>
+<li><strong>Typosquatting:</strong> <code>examp1e.com</code> uses the number 1 instead of the letter l.</li>
+<li><strong>Homograph:</strong> letters from another alphabet that look the same.</li>
+<li><strong>@ trick:</strong> in <code>https://example.com@bad.test</code>, the site is <code>bad.test</code>.</li>
+<li><strong>Short links</strong> hide the destination.</li>
+<li><strong>HTTPS</strong> means the connection is encrypted. It does not mean the owner is honest.</li>
+</ul>
 
-                <h2>Scenario 01: Suspicious Email</h2>
+<h2 id="headers">Email headers</h2>
+<p>The display name can be anything. In Gmail on a computer, open the message menu and choose "Show original" to see the headers. This is a fictional example:</p>
+<pre>From: "IT Help Desk" &lt;help@example.com&gt;
+Reply-To: collect@mail-box.test
+Return-Path: bounce@mail-box.test
+Authentication-Results:
+  spf=fail; dkim=none; dmarc=fail</pre>
+<ul>
+<li><strong>SPF</strong> checks whether the server may send mail for the envelope domain.</li>
+<li><strong>DKIM</strong> is a digital signature showing signed parts were not changed.</li>
+<li><strong>DMARC</strong> checks that SPF or DKIM matches the visible From domain, and tells receivers what to do if not.</li>
+</ul>
+<p>A pass does not mean safe: an attacker can set all three up correctly on their own lookalike domain.</p>
 
-                <p>Read this fictional example carefully.</p>
+<h2 id="defence">Defences</h2>
+<h3>For people</h3>
+<ul>
+<li>Verify requests through a number or website you already know, not the one in the message.</li>
+<li>Use a password manager. It will not autofill on a wrong domain.</li>
+<li>Use passkeys or security keys where possible. SMS and app codes help, but fake proxy sites (adversary-in-the-middle) can steal them and your session.</li>
+<li>Reject login prompts you did not start.</li>
+</ul>
+<h3>For organisations</h3>
+<ul>
+<li>Enforce SPF, DKIM and DMARC, and filter mail and links.</li>
+<li>Require a second person to confirm payment changes.</li>
+<li>Give users an easy report button and do not shame people who report.</li>
+<li>Monitor for unusual sign-ins and new mail forwarding rules.</li>
+</ul>
 
-                <div class="phishing-email">
-                    <p><strong>From:</strong> support@example-security.test</p>
-                    <p><strong>Subject:</strong> Urgent Account Verification</p>
+<h2 id="respond">If you took the bait</h2>
+<ol>
+<li>Disconnect the device if you opened a suspicious file.</li>
+<li>From a clean device, change the password, and anywhere you reused it.</li>
+<li>Sign out all sessions, check recovery details and forwarding rules, and turn on MFA.</li>
+<li>Call your bank or mobile money provider at once if money or PINs are involved.</li>
+<li>Keep the message as evidence and report it to your IT team.</li>
+</ol>
+<h3>Reporting in Kenya</h3>
+<ul>
+<li>National KE-CIRT/CC: <a href="mailto:incidents@ke-cirt.go.ke">incidents@ke-cirt.go.ke</a>, +254 703 042700 or +254 730 172700.</li>
+<li>Safaricom fraud: forward the fraudster's number or message to <strong>333</strong>.</li>
+</ul>
+<h3>For learners: stay legal</h3>
+<p>Only run phishing simulations with written permission from the organisation, with an agreed scope. Never collect real passwords. In Kenya, the Computer Misuse and Cybercrimes Act makes phishing an offence.</p>
 
-                    <div class="email-body">
-                        <p>Hello Customer,</p>
-
-                        <p>
-                            We noticed unusual activity on your account.
-                            Please verify your account immediately to
-                            avoid temporary restrictions.
-                        </p>
-
-                        <p>
-                            Failure to respond may result in limited access.
-                        </p>
-
-                        <p>Security Support Team</p>
-                    </div>
-                </div>
-
-                <h3>What warning signs can you identify?</h3>
-
-                <form id="phishingQuiz">
-
-                    <label class="phishing-option">
-                        <input type="checkbox" name="warning" value="urgency">
-                        Creates urgency and pressure.
-                    </label>
-
-                    <label class="phishing-option">
-                        <input type="checkbox" name="warning" value="generic">
-                        Uses a generic greeting.
-                    </label>
-
-                    <label class="phishing-option">
-                        <input type="checkbox" name="warning" value="threat">
-                        Threatens account restrictions.
-                    </label>
-
-                    <label class="phishing-option">
-                        <input type="checkbox" name="warning" value="normal">
-                        Contains a normal professional greeting only.
-                    </label>
-
-                    <button type="submit" class="primary-button">
-                        Check My Answers
-                    </button>
-
-                </form>
-
-                <div id="phishingResult" class="lab-result" aria-live="polite">
-                    Your results will appear here.
-                </div>
-
-            </div>
-
-        </section>
-
-        <footer class="site-footer">
-            <p>MASTERCLASS</p>
-            <p>Made by Wesamba Innocent from Kenya 🇰🇪</p>
-        </footer>
-
-    </main>
+<h2 id="practice">Practice</h2>
+<p>All examples are fictional. Tick every answer that applies. One message may be genuine.</p>
+<div id="scenarios"></div>
+<h2>Link inspector</h2>
+<p>The genuine organisation owns <code>example.com</code>. Judge each link.</p>
+<div id="linkQuiz"></div>
+<div class="extra-card">
+  <div id="score" aria-live="polite"></div>
+  <button type="button" id="restart" class="secondary-button">Start again</button>
 </div>
+<noscript><p class="warn">Turn on JavaScript to use the practice section.</p></noscript>
 
+<footer class="site-footer">
+  <p>MASTERCLASS</p>
+  <p>Made by Wesamba Innocent from Kenya 🇰🇪</p>
+</footer>
+</main>
+</div>
 <script src="phishing-lab.js"></script>
-
 </body>
 </html>
