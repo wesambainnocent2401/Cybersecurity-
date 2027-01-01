@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn network models, the OSI model, TCP/IP architecture, encapsulation and network protocols.">
+    <title>Module 2: Network Models | MASTERCLASS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="network-module-header">
+    <a href="network-lab.html" class="back-link">← Networking Academy</a>
+    <p class="section-label">COMPUTER NETWORKING ACADEMY</p>
+    <h1>Module 02: Network Models and Architecture</h1>
+    <p>
+        Understand the models, layers and protocols that make
+        communication between computers possible.
+    </p>
+</header>
+
+<main class="network-module-container">
+
+    <section class="network-lesson">
+        <h2>2.1 Introduction to Network Models</h2>
+
+        <p>
+            A network model is a conceptual framework that explains
+            how data moves between devices in a computer network.
+            It divides communication into smaller functions called
+            layers.
+        </p>
+
+        <p>
+            Without a common approach, devices made by different
+            manufacturers could struggle to communicate. Network
+            models help standardise how communication works.
+        </p>
+
+        <h3>Why are network models important?</h3>
+
+        <ul>
+            <li>They standardise network communication.</li>
+            <li>They make complex networking easier to understand.</li>
+            <li>They help different devices and software work together.</li>
+            <li>They make network troubleshooting more organised.</li>
+            <li>They separate networking responsibilities into layers.</li>
+        </ul>
+
+        <div class="network-info-box">
+            <strong>Important concept:</strong>
+            A network model describes how communication functions
+            are organised. It is not a physical device or a single
+            networking program.
+        </div>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.2 The OSI Reference Model</h2>
+
+        <p>
+            The Open Systems Interconnection (OSI) model is a
+            seven-layer reference model developed by the
+            International Organization for Standardization (ISO).
+        </p>
+
+        <p>
+            Each layer describes a different part of network
+            communication. Together, the seven layers provide
+            a structured way to understand how information moves
+            between devices.
+        </p>
+
+        <div class="osi-diagram">
+            <h3>The Seven OSI Layers</h3>
+
+            <div class="osi-layer layer-7">
+                <strong>7. Application</strong>
+                <span>Network services used by applications</span>
+            </div>
+
+            <div class="osi-layer layer-6">
+                <strong>6. Presentation</strong>
+                <span>Data format, encryption and compression</span>
+            </div>
+
+            <div class="osi-layer layer-5">
+                <strong>5. Session</strong>
+                <span>Communication session management</span>
+            </div>
+
+            <div class="osi-layer layer-4">
+                <strong>4. Transport</strong>
+                <span>End-to-end delivery and ports</span>
+            </div>
+
+            <div class="osi-layer layer-3">
+                <strong>3. Network</strong>
+                <span>Logical addressing and routing</span>
+            </div>
+
+            <div class="osi-layer layer-2">
+                <strong>2. Data Link</strong>
+                <span>Frames and local network delivery</span>
+            </div>
+
+            <div class="osi-layer layer-1">
+                <strong>1. Physical</strong>
+                <span>Signals and transmission media</span>
+            </div>
+
+            <p class="diagram-caption">
+                Conceptual view of the seven-layer OSI model.
+            </p>
+        </div>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.3 Understanding Every OSI Layer</h2>
+
+        <h3>Layer 7: Application Layer</h3>
+
+        <p>
+            The Application layer provides network services to
+            software applications. It is the layer closest to
+            the user.
+        </p>
+
+        <p>Examples of protocols and services include:</p>
+
+        <ul>
+            <li>HTTP and HTTPS — web communication.</li>
+            <li>DNS — domain name resolution.</li>
+            <li>SMTP — sending email.</li>
+            <li>FTP — file transfer.</li>
+            <li>SSH — secure remote administration.</li>
+        </ul>
+
+        <p>
+            Example: When you open a website, your browser uses
+            application-layer protocols to request information
+            from a web server.
+        </p>
+
+        <h3>Layer 6: Presentation Layer</h3>
+
+        <p>
+            This layer describes how information is represented
+            so that communicating systems can interpret it.
+        </p>
+
+        <p>Its commonly described responsibilities include:</p>
+
+        <ul>
+            <li>Data format translation.</li>
+            <li>Data encryption and decryption.</li>
+            <li>Data compression and decompression.</li>
+        </ul>
+
+        <p>
+            Examples of relevant formats and technologies include
+            UTF-8, JPEG and encryption mechanisms used by secure
+            communication protocols.
+        </p>
+
+        <h3>Layer 5: Session Layer</h3>
+
+        <p>
+            The Session layer describes the establishment,
+            coordination and termination of communication sessions
+            between applications.
+        </p>
+
+        <p>Its responsibilities include:</p>
+
+        <ul>
+            <li>Managing communication sessions.</li>
+            <li>Coordinating exchanges between applications.</li>
+            <li>Supporting session recovery and synchronisation.</li>
+        </ul>
+
+        <h3>Layer 4: Transport Layer</h3>
+
+        <p>
+            The Transport layer supports communication between
+            applications running on different devices.
+        </p>
+
+        <p>Two important transport protocols are:</p>
+
+        <ul>
+            <li>
+                <strong>TCP:</strong> Provides reliable, ordered
+                delivery using acknowledgements and retransmission.
+            </li>
+            <li>
+                <strong>UDP:</strong> Provides connectionless
+                datagram delivery without TCP's built-in delivery
+                guarantees.
+            </li>
+        </ul>
+
+        <p>
+            Transport protocols use port numbers to identify
+            application communication endpoints.
+        </p>
+
+        <h3>Layer 3: Network Layer</h3>
+
+        <p>
+            The Network layer handles logical addressing and
+            routing between different networks.
+        </p>
+
+        <p>Its main responsibilities include:</p>
+
+        <ul>
+            <li>Logical addressing using IP addresses.</li>
+            <li>Determining paths between networks.</li>
+            <li>Forwarding packets through routers.</li>
+        </ul>
+
+        <p>
+            IPv4 and IPv6 operate at this layer. Routers use
+            network-layer information to forward packets.
+        </p>
+
+        <h3>Layer 2: Data Link Layer</h3>
+
+        <p>
+            The Data Link layer supports communication across
+            a local network link.
+        </p>
+
+        <ul>
+            <li>Organises data into frames.</li>
+            <li>Uses MAC addresses in Ethernet and Wi-Fi networks.</li>
+            <li>Supports local delivery.</li>
+            <li>Provides frame error detection in technologies such
+                as Ethernet.</li>
+        </ul>
+
+        <p>
+            Ethernet and Wi-Fi are commonly associated with
+            this layer, although Wi-Fi also involves physical-layer
+            functions.
+        </p>
+
+        <h3>Layer 1: Physical Layer</h3>
+
+        <p>
+            The Physical layer concerns the transmission of raw
+            bits across a communication medium.
+        </p>
+
+        <p>Examples include:</p>
+
+        <ul>
+            <li>Ethernet cables.</li>
+            <li>Fibre-optic cables.</li>
+            <li>Radio signals used by wireless networks.</li>
+            <li>Connectors and physical transmission interfaces.</li>
+        </ul>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.4 The TCP/IP Model</h2>
+
+        <p>
+            The TCP/IP model describes the architecture used by
+            the Internet and many modern networks. It groups
+            communication functions into four layers.
+        </p>
+
+        <div class="tcpip-diagram">
+            <div class="tcpip-layer">
+                <strong>Application</strong>
+                <span>HTTP, DNS, SMTP, SSH</span>
+            </div>
+
+            <div class="tcpip-layer">
+                <strong>Transport</strong>
+                <span>TCP and UDP</span>
+            </div>
+
+            <div class="tcpip-layer">
+                <strong>Internet</strong>
+                <span>IPv4, IPv6, ICMP</span>
+            </div>
+
+            <div class="tcpip-layer">
+                <strong>Network Access</strong>
+                <span>Ethernet, Wi-Fi and physical transmission</span>
+            </div>
+        </div>
+
+        <h3>The four TCP/IP layers</h3>
+
+        <ol>
+            <li>
+                <strong>Application:</strong>
+                Provides services used by network applications.
+            </li>
+            <li>
+                <strong>Transport:</strong>
+                Supports communication between application endpoints.
+            </li>
+            <li>
+                <strong>Internet:</strong>
+                Handles IP addressing and packet routing.
+            </li>
+            <li>
+                <strong>Network Access:</strong>
+                Handles communication over the local network
+                technology and physical medium.
+            </li>
+        </ol>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.5 OSI Model vs TCP/IP Model</h2>
+
+        <p>
+            Both models explain network communication, but they
+            organise the functions differently.
+        </p>
+
+        <div class="table-wrapper">
+            <table class="network-comparison">
+                <thead>
+                    <tr>
+                        <th>OSI Model</th>
+                        <th>TCP/IP Model</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Application</td>
+                        <td rowspan="3">Application</td>
+                    </tr>
+                    <tr>
+                        <td>Presentation</td>
+                    </tr>
+                    <tr>
+                        <td>Session</td>
+                    </tr>
+                    <tr>
+                        <td>Transport</td>
+                        <td>Transport</td>
+                    </tr>
+                    <tr>
+                        <td>Network</td>
+                        <td>Internet</td>
+                    </tr>
+                    <tr>
+                        <td>Data Link</td>
+                        <td rowspan="2">Network Access</td>
+                    </tr>
+                    <tr>
+                        <td>Physical</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            The OSI model is useful for learning and troubleshooting.
+            The TCP/IP model describes the practical architecture
+            used by Internet communication.
+        </p>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.6 Encapsulation and Decapsulation</h2>
+
+        <p>
+            When data is sent across a network, each layer adds
+            information needed for communication. This process is
+            called <strong>encapsulation</strong>.
+        </p>
+
+        <p>
+            When the receiving device processes the information,
+            corresponding headers and other protocol information
+            are interpreted and removed. This is called
+            <strong>decapsulation</strong>.
+        </p>
+
+        <h3>How encapsulation works</h3>
+
+        <div class="encapsulation-flow">
+            <div class="encapsulation-step">
+                <strong>Application</strong>
+                <span>Data</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="encapsulation-step">
+                <strong>Transport</strong>
+                <span>TCP segment / UDP datagram</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="encapsulation-step">
+                <strong>Internet</strong>
+                <span>IP packet</span>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="encapsulation-step">
+                <strong>Network Access</strong>
+                <span>Frame and transmitted bits</span>
+            </div>
+        </div>
+
+        <h3>Protocol Data Units (PDUs)</h3>
+
+        <p>
+            A Protocol Data Unit is the name given to the data
+            handled at a particular networking layer.
+        </p>
+
+        <ul>
+            <li>Application: Data</li>
+            <li>Transport: Segment (TCP) or datagram (UDP)</li>
+            <li>Network: Packet</li>
+            <li>Data Link: Frame</li>
+            <li>Physical: Bits</li>
+        </ul>
+
+        <div class="network-info-box">
+            Remember: these names help describe how data is
+            organised as it moves through the network stack.
+        </div>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.7 Addresses and Ports</h2>
+
+        <p>
+            Network communication uses different identifiers
+            for different purposes.
+        </p>
+
+        <h3>MAC Address</h3>
+        <p>
+            A MAC address identifies a network interface at
+            the Data Link layer. Ethernet and Wi-Fi use MAC
+            addressing for local network communication.
+        </p>
+
+        <h3>IP Address</h3>
+        <p>
+            An IP address provides logical addressing used
+            to identify an interface within an IP network.
+        </p>
+
+        <h3>Port Number</h3>
+        <p>
+            A port number helps identify a transport-layer
+            communication endpoint associated with an application.
+        </p>
+
+        <div class="network-info-box">
+            <strong>Simple example:</strong>
+            An IP address helps identify the destination device
+            at the network layer. A port helps identify the
+            destination application endpoint at the transport layer.
+        </div>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.8 How Data Travels Across a Network</h2>
+
+        <p>
+            Imagine opening a website from your computer.
+            The process involves several layers and network
+            components working together.
+        </p>
+
+        <ol>
+            <li>Your browser prepares a request.</li>
+            <li>Application protocols organise the communication.</li>
+            <li>TCP or UDP handles transport, depending on the protocol.</li>
+            <li>IP addresses identify the source and destination.</li>
+            <li>The local network creates a frame for transmission.</li>
+            <li>Network hardware transmits the data.</li>
+            <li>Routers forward packets toward their destination.</li>
+            <li>The receiving system processes the data through its layers.</li>
+        </ol>
+
+        <p>
+            Real Internet communication may involve DNS lookups,
+            encryption, multiple routers, different network
+            technologies and several protocol exchanges.
+        </p>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.9 Practical Learning Activities</h2>
+
+        <h3>Activity 1: Identify the layers</h3>
+        <p>
+            Use Cisco Packet Tracer to build a small network
+            with two computers and a switch. Use its simulation
+            mode to observe network communication.
+        </p>
+
+        <h3>Activity 2: Explore network information</h3>
+        <p>
+            On a computer or an authorised practice environment,
+            examine the local network configuration.
+        </p>
+
+        <p>Examples of commands:</p>
+
+        <pre><code>ipconfig</code></pre>
+        <pre><code>ip addr</code></pre>
+        <pre><code>ping 127.0.0.1</code></pre>
+
+        <p>
+            These commands help you examine network configuration
+            and test basic connectivity on your own device.
+        </p>
+
+        <h3>Activity 3: Observe protocols</h3>
+        <p>
+            Use Wireshark on your own device or an authorised
+            lab network to learn how protocol information is
+            organised into packets.
+        </p>
+    </section>
+
+    <section class="network-lesson">
+        <h2>2.10 Module Summary</h2>
+
+        <ul>
+            <li>Network models organise communication into layers.</li>
+            <li>The OSI model contains seven layers.</li>
+            <li>The TCP/IP model commonly contains four layers.</li>
+            <li>Encapsulation adds protocol information to data.</li>
+            <li>Decapsulation processes that information at the receiver.</li>
+            <li>MAC addresses, IP addresses and ports have different roles.</li>
+            <li>Routers forward IP packets between networks.</li>
+        </ul>
+
+        <div class="network-info-box">
+            You should now be able to explain the OSI model,
+            the TCP/IP model and how information moves through
+            a network stack.
+        </div>
+    </section>
+
+    <section class="network-assessment" id="module-assessment">
+        <p class="section-label">MODULE 02 ASSESSMENT</p>
+        <h2>Check Your Understanding</h2>
+        <p>
+            Assessment questions and explanations will be added
+            in the next development step.
+        </p>
+    </section>
+
+    <div class="network-module-footer">
+        <a href="network-lab.html" class="primary-button">
+            Back to Networking Academy
+        </a>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <p>MASTERCLASS — Made by Wesamba Innocent from Kenya</p>
+</footer>
+
+</body>
+</html>
