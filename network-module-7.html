@@ -1,0 +1,1342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn network switching, VLANs, trunking, inter-VLAN routing, STP and enterprise switch security.">
+    <title>Module 7: Switching and VLANs | MASTERCLASS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --sw-bg: #0b1020;
+            --sw-card: #141b30;
+            --sw-card2: #1b2540;
+            --sw-purple: #9165ff;
+            --sw-pink: #ed55c7;
+            --sw-text: #f0efff;
+            --sw-muted: #b0b8d0;
+            --sw-border: rgba(255,255,255,.10);
+        }
+
+        body {
+            background: var(--sw-bg);
+            color: var(--sw-text);
+        }
+
+        .sw-container {
+            width: min(1050px, 92%);
+            margin: 35px auto;
+        }
+
+        .sw-hero {
+            padding: 38px 25px;
+            border-radius: 22px;
+            background: linear-gradient(130deg, #25144e, #35194e, #151d3b);
+            border: 1px solid var(--sw-border);
+            margin-bottom: 28px;
+        }
+
+        .sw-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.3rem);
+            margin: 12px 0;
+        }
+
+        .sw-hero p,
+        .sw-section p {
+            color: var(--sw-muted);
+            line-height: 1.85;
+        }
+
+        .sw-label {
+            color: #d3bfff;
+            font-size: .82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .sw-section {
+            background: var(--sw-card);
+            border: 1px solid var(--sw-border);
+            border-radius: 17px;
+            padding: 25px;
+            margin: 22px 0;
+            scroll-margin-top: 20px;
+        }
+
+        .sw-section h2 {
+            color: #cbb7ff;
+            font-size: 1.45rem;
+            margin-bottom: 14px;
+        }
+
+        .sw-section h3 {
+            color: #f1c5ff;
+            margin-top: 24px;
+        }
+
+        .sw-section strong {
+            color: #fff;
+        }
+
+        .sw-diagram {
+            background: #0b1225;
+            border: 1px solid var(--sw-border);
+            border-radius: 14px;
+            padding: 16px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .sw-diagram svg {
+            display: block;
+            width: 100%;
+            min-width: 300px;
+            height: auto;
+        }
+
+        .sw-caption {
+            color: var(--sw-muted);
+            font-size: .86rem;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .sw-note {
+            background: rgba(145,101,255,.10);
+            border-left: 4px solid var(--sw-purple);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 18px 0;
+            color: var(--sw-muted);
+            line-height: 1.7;
+        }
+
+        .sw-warning {
+            background: rgba(237,85,199,.09);
+            border-left: 4px solid var(--sw-pink);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 18px 0;
+            color: var(--sw-muted);
+            line-height: 1.7;
+        }
+
+        .sw-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .sw-section table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 540px;
+        }
+
+        .sw-section th,
+        .sw-section td {
+            padding: 13px;
+            border: 1px solid var(--sw-border);
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .sw-section th {
+            background: var(--sw-card2);
+            color: #d7c5ff;
+        }
+
+        .sw-section td {
+            color: var(--sw-muted);
+        }
+
+        .sw-code {
+            background: #080d1a;
+            color: #b8f6d2;
+            border: 1px solid var(--sw-border);
+            border-radius: 10px;
+            padding: 17px;
+            overflow-x: auto;
+            margin: 15px 0;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            font-size: .9rem;
+        }
+
+        .sw-list {
+            padding-left: 22px;
+            color: var(--sw-muted);
+            line-height: 1.9;
+        }
+
+        .sw-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .sw-mini {
+            background: var(--sw-card2);
+            padding: 17px;
+            border-radius: 12px;
+            border: 1px solid var(--sw-border);
+        }
+
+        .sw-mini h4 {
+            color: #d7c5ff;
+            margin-bottom: 8px;
+        }
+
+        .sw-mini p {
+            font-size: .92rem;
+            margin: 0;
+        }
+
+        .sw-summary {
+            background: linear-gradient(130deg, #261747, #1a2042);
+            border: 1px solid var(--sw-border);
+            padding: 25px;
+            border-radius: 17px;
+            margin: 25px 0;
+        }
+
+        .sw-footer {
+            text-align: center;
+            color: var(--sw-muted);
+            padding: 30px 10px;
+            line-height: 1.8;
+        }
+
+        .sw-back {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(100deg, var(--sw-purple), var(--sw-pink));
+            padding: 12px 20px;
+            border-radius: 9px;
+            margin: 10px 0;
+        }
+
+        @media(max-width:600px) {
+            .sw-container {
+                width: 94%;
+                margin: 18px auto;
+            }
+
+            .sw-section {
+                padding: 17px;
+            }
+
+            .sw-hero {
+                padding: 27px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="sw-container">
+
+    <header class="sw-hero">
+        <div class="sw-label">MASTERCLASS NETWORKING ACADEMY</div>
+        <h1>Module 7: Switching and VLANs</h1>
+        <p>
+            Understand how network switches connect devices, how VLANs
+            divide networks into logical segments, and how enterprise
+            networks control communication between those segments.
+        </p>
+        <p><strong>Level:</strong> Intermediate to Advanced</p>
+        <p><strong>Estimated study time:</strong> 5–7 hours</p>
+        <a href="network-lab.html" class="sw-back">← Back to Networking Academy</a>
+    </header>
+
+    <section class="sw-section">
+        <h2>7.1 Introduction to Network Switching</h2>
+
+        <p>
+            A network switch is a device that connects multiple devices
+            within a local area network (LAN). Examples include computers,
+            printers, servers, wireless access points and other switches.
+        </p>
+
+        <p>
+            Most traditional Ethernet switches operate primarily at
+            Layer 2 of the OSI model, called the Data Link Layer.
+            They use Ethernet frames and MAC addresses to make
+            forwarding decisions.
+        </p>
+
+        <h3>Why do networks need switches?</h3>
+
+        <ul class="sw-list">
+            <li>Connect multiple devices within a LAN.</li>
+            <li>Forward Ethernet frames to appropriate ports.</li>
+            <li>Reduce unnecessary traffic sent to unrelated devices.</li>
+            <li>Support VLANs and logical network segmentation.</li>
+            <li>Provide connectivity for larger network infrastructures.</li>
+        </ul>
+
+        <div class="sw-note">
+            A switch does not automatically understand every application
+            or user. Its basic Layer 2 forwarding decisions rely on
+            Ethernet frame information and its MAC address table.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.2 How an Ethernet Switch Works</h2>
+
+        <p>
+            A switch learns which devices are reachable through its
+            ports. It builds a MAC address table by examining the
+            source MAC addresses of incoming Ethernet frames.
+        </p>
+
+        <h3>The three main switching operations</h3>
+
+        <div class="sw-grid">
+            <div class="sw-mini">
+                <h4>1. Learning</h4>
+                <p>
+                    The switch examines a frame's source MAC address
+                    and records it alongside the incoming port.
+                </p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>2. Forwarding</h4>
+                <p>
+                    If the destination MAC is known, the switch sends
+                    the frame through the associated port.
+                </p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>3. Filtering and flooding</h4>
+                <p>
+                    Unknown unicast and broadcast traffic may be flooded
+                    within the relevant VLAN. A switch also avoids
+                    forwarding a frame back through its incoming port.
+                </p>
+            </div>
+        </div>
+
+        <div class="sw-diagram">
+            <svg viewBox="0 0 700 300" role="img"
+                 aria-label="Three computers connected to a network switch">
+                <rect x="250" y="30" width="200" height="65" rx="12"
+                      fill="#39246c" stroke="#a98bff" stroke-width="2"/>
+                <text x="350" y="58" fill="white" text-anchor="middle"
+                      font-size="19" font-weight="bold">NETWORK SWITCH</text>
+                <text x="350" y="79" fill="#ddd0ff" text-anchor="middle"
+                      font-size="12">MAC address learning</text>
+
+                <path d="M350 95 V140 M110 140 H590 M110 140 V185 M350 140 V185 M590 140 V185"
+                      fill="none" stroke="#a98bff" stroke-width="3"/>
+
+                <g fill="#172b4d" stroke="#57d9c5" stroke-width="2">
+                    <rect x="35" y="185" width="150" height="75" rx="10"/>
+                    <rect x="275" y="185" width="150" height="75" rx="10"/>
+                    <rect x="515" y="185" width="150" height="75" rx="10"/>
+                </g>
+
+                <g fill="white" text-anchor="middle" font-size="16">
+                    <text x="110" y="217">PC 1</text>
+                    <text x="110" y="240" font-size="11">Port 1</text>
+                    <text x="350" y="217">PC 2</text>
+                    <text x="350" y="240" font-size="11">Port 2</text>
+                    <text x="590" y="217">PC 3</text>
+                    <text x="590" y="240" font-size="11">Port 3</text>
+                </g>
+            </svg>
+            <p class="sw-caption">
+                A switch connects multiple devices and uses its MAC
+                table to make forwarding decisions.
+            </p>
+        </div>
+
+        <h3>Example MAC address table</h3>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>MAC address</th>
+                    <th>Switch port</th>
+                    <th>Connected device</th>
+                </tr>
+                <tr>
+                    <td>00:11:22:33:44:01</td>
+                    <td>1</td>
+                    <td>Computer A</td>
+                </tr>
+                <tr>
+                    <td>00:11:22:33:44:02</td>
+                    <td>2</td>
+                    <td>Computer B</td>
+                </tr>
+                <tr>
+                    <td>00:11:22:33:44:03</td>
+                    <td>3</td>
+                    <td>Printer</td>
+                </tr>
+            </table>
+        </div>
+
+        <p>
+            If the switch knows that a destination MAC address is
+            connected to port 2, it can forward the frame through
+            port 2 rather than sending it to every port.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.3 Types of Network Switches</h2>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>Switch type</th>
+                    <th>Description</th>
+                    <th>Typical use</th>
+                </tr>
+                <tr>
+                    <td>Unmanaged</td>
+                    <td>Basic plug-and-play switch with limited configuration.</td>
+                    <td>Small home networks.</td>
+                </tr>
+                <tr>
+                    <td>Managed</td>
+                    <td>Supports configuration, monitoring and advanced features.</td>
+                    <td>Business and enterprise networks.</td>
+                </tr>
+                <tr>
+                    <td>Layer 2</td>
+                    <td>Forwards Ethernet frames using MAC addresses.</td>
+                    <td>Access and distribution networks.</td>
+                </tr>
+                <tr>
+                    <td>Layer 3</td>
+                    <td>Supports Layer 2 switching and IP routing.</td>
+                    <td>Enterprise LANs and VLAN routing.</td>
+                </tr>
+                <tr>
+                    <td>PoE switch</td>
+                    <td>Can deliver electrical power through Ethernet cabling.</td>
+                    <td>Wireless access points and IP phones.</td>
+                </tr>
+                <tr>
+                    <td>Stackable</td>
+                    <td>Multiple physical switches operate as a managed group.</td>
+                    <td>Larger networks.</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.4 Understanding VLANs</h2>
+
+        <p>
+            VLAN stands for Virtual Local Area Network. It is a logical
+            method of dividing a switched network into separate
+            broadcast domains.
+        </p>
+
+        <p>
+            Devices can connect to the same physical switch but belong
+            to different VLANs. Each VLAN behaves as a separate
+            logical Layer 2 network.
+        </p>
+
+        <h3>Why are VLANs important?</h3>
+
+        <ul class="sw-list">
+            <li>Separate departments within an organisation.</li>
+            <li>Reduce the size of individual broadcast domains.</li>
+            <li>Organise devices according to their functions.</li>
+            <li>Support network security policies and access controls.</li>
+            <li>Make large networks easier to manage.</li>
+        </ul>
+
+        <div class="sw-diagram">
+            <svg viewBox="0 0 700 350" role="img"
+                 aria-label="Two VLANs separating staff and student computers on one switch">
+                <rect x="230" y="20" width="240" height="60" rx="12"
+                      fill="#39246c" stroke="#b493ff" stroke-width="2"/>
+                <text x="350" y="56" fill="white" text-anchor="middle"
+                      font-size="20" font-weight="bold">ONE SWITCH</text>
+
+                <path d="M350 80 V115 M165 115 H535 M165 115 V150 M535 115 V150"
+                      stroke="#a98bff" stroke-width="3" fill="none"/>
+
+                <rect x="35" y="150" width="260" height="165" rx="14"
+                      fill="#123c42" stroke="#48ddc2" stroke-width="2"/>
+                <rect x="405" y="150" width="260" height="165" rx="14"
+                      fill="#43234d" stroke="#ee7bdf" stroke-width="2"/>
+
+                <g fill="white" text-anchor="middle">
+                    <text x="165" y="183" font-size="20" font-weight="bold">VLAN 10</text>
+                    <text x="165" y="207" font-size="14">STAFF</text>
+                    <text x="535" y="183" font-size="20" font-weight="bold">VLAN 20</text>
+                    <text x="535" y="207" font-size="14">STUDENTS</text>
+                </g>
+
+                <g fill="#17344a" stroke="#68f0d3" stroke-width="2">
+                    <rect x="75" y="230" width="75" height="55" rx="7"/>
+                    <rect x="180" y="230" width="75" height="55" rx="7"/>
+                </g>
+
+                <g fill="#512b59" stroke="#f49de9" stroke-width="2">
+                    <rect x="445" y="230" width="75" height="55" rx="7"/>
+                    <rect x="550" y="230" width="75" height="55" rx="7"/>
+                </g>
+
+                <g fill="white" text-anchor="middle" font-size="12">
+                    <text x="112" y="263">PC A</text>
+                    <text x="217" y="263">PC B</text>
+                    <text x="482" y="263">PC C</text>
+                    <text x="587" y="263">PC D</text>
+                </g>
+            </svg>
+            <p class="sw-caption">
+                Two logical networks can exist on one physical switch.
+                Communication between VLANs requires Layer 3 routing.
+            </p>
+        </div>
+
+        <div class="sw-note">
+            VLANs provide logical separation, but they are not a
+            complete security solution. Firewalls, access-control
+            lists and proper management are also important.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.5 VLAN IDs and IEEE 802.1Q</h2>
+
+        <p>
+            VLANs are identified using VLAN IDs. IEEE 802.1Q defines
+            how VLAN information can be carried in tagged Ethernet frames.
+        </p>
+
+        <p>
+            The VLAN identifier is 12 bits long. VLAN IDs range from
+            0 to 4095 in the field, but 0 and 4095 have reserved
+            meanings. Normal configurable VLAN IDs are therefore
+            generally 1 to 4094, depending on the platform.
+        </p>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>VLAN ID</th>
+                    <th>Example name</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>STAFF</td>
+                    <td>Staff computers</td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td>STUDENTS</td>
+                    <td>Student devices</td>
+                </tr>
+                <tr>
+                    <td>30</td>
+                    <td>SERVERS</td>
+                    <td>Internal servers</td>
+                </tr>
+                <tr>
+                    <td>40</td>
+                    <td>GUEST</td>
+                    <td>Guest network</td>
+                </tr>
+                <tr>
+                    <td>99</td>
+                    <td>MANAGEMENT</td>
+                    <td>Network management</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>What is an 802.1Q tag?</h3>
+
+        <p>
+            An 802.1Q tag is inserted into an Ethernet frame to identify
+            the VLAN associated with that frame when it travels across
+            a VLAN-aware trunk link.
+        </p>
+
+        <div class="sw-diagram">
+            <svg viewBox="0 0 700 170" role="img"
+                 aria-label="Simplified Ethernet frame with an 802.1Q VLAN tag">
+                <g stroke="white" stroke-width="1">
+                    <rect x="10" y="40" width="130" height="65" rx="5" fill="#263c66"/>
+                    <rect x="140" y="40" width="130" height="65" rx="5" fill="#263c66"/>
+                    <rect x="270" y="40" width="130" height="65" rx="5" fill="#7041a4"/>
+                    <rect x="400" y="40" width="130" height="65" rx="5" fill="#263c66"/>
+                    <rect x="530" y="40" width="160" height="65" rx="5" fill="#263c66"/>
+                </g>
+
+                <g fill="white" text-anchor="middle" font-size="14">
+                    <text x="75" y="68">Destination</text>
+                    <text x="75" y="87">MAC</text>
+                    <text x="205" y="68">Source</text>
+                    <text x="205" y="87">MAC</text>
+                    <text x="335" y="68">802.1Q</text>
+                    <text x="335" y="87">VLAN tag</text>
+                    <text x="465" y="78">Type</text>
+                    <text x="610" y="78">Payload / FCS</text>
+                </g>
+
+                <text x="350" y="135" fill="#d7c5ff"
+                      text-anchor="middle" font-size="13">
+                    Simplified frame illustration — not to scale
+                </text>
+            </svg>
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.6 Access Ports</h2>
+
+        <p>
+            An access port normally belongs to one VLAN. It is commonly
+            used to connect end devices such as desktop computers,
+            printers and many IP phones.
+        </p>
+
+        <p>
+            Frames from an ordinary end device are generally sent
+            untagged into the access port. The switch associates them
+            with the VLAN configured on that port.
+        </p>
+
+        <h3>Example</h3>
+
+        <p>
+            A computer connected to switch port 1 may belong to VLAN 10.
+            Another computer connected to port 2 may belong to VLAN 20.
+            Both use the same physical switch, but their Layer 2
+            networks remain logically separate.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.7 Trunk Ports</h2>
+
+        <p>
+            A trunk port carries traffic for multiple VLANs across
+            a network link. Trunks are commonly used between switches
+            and between switches and routers or Layer 3 devices.
+        </p>
+
+        <h3>Access port versus trunk port</h3>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Access port</th>
+                    <th>Trunk port</th>
+                </tr>
+                <tr>
+                    <td>Typical VLAN use</td>
+                    <td>One assigned VLAN</td>
+                    <td>Multiple VLANs</td>
+                </tr>
+                <tr>
+                    <td>Typical connection</td>
+                    <td>End device</td>
+                    <td>Another network device</td>
+                </tr>
+                <tr>
+                    <td>Frame tagging</td>
+                    <td>Usually untagged end-device traffic</td>
+                    <td>Uses VLAN tags for tagged VLAN traffic</td>
+                </tr>
+                <tr>
+                    <td>Common purpose</td>
+                    <td>Connect a workstation</td>
+                    <td>Carry VLANs between devices</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="sw-diagram">
+            <svg viewBox="0 0 700 230" role="img"
+                 aria-label="Two switches connected through a trunk link carrying multiple VLANs">
+                <rect x="35" y="70" width="190" height="95" rx="12"
+                      fill="#26345a" stroke="#a98bff" stroke-width="2"/>
+                <rect x="475" y="70" width="190" height="95" rx="12"
+                      fill="#26345a" stroke="#a98bff" stroke-width="2"/>
+
+                <path d="M225 118 H475" stroke="#ed7de0" stroke-width="6"/>
+
+                <text x="350" y="96" fill="#f6b8ec"
+                      text-anchor="middle" font-size="16">TRUNK LINK</text>
+
+                <g fill="white" text-anchor="middle">
+                    <text x="130" y="110" font-size="20">Switch A</text>
+                    <text x="130" y="137" font-size="13">VLAN 10, 20, 30</text>
+                    <text x="570" y="110" font-size="20">Switch B</text>
+                    <text x="570" y="137" font-size="13">VLAN 10, 20, 30</text>
+                </g>
+
+                <text x="350" y="200" fill="#d5c6ff"
+                      text-anchor="middle" font-size="14">
+                    Multiple VLANs can cross one physical link.
+                </text>
+            </svg>
+        </div>
+
+        <div class="sw-warning">
+            Trunk configuration must be consistent on both ends
+            of a link. Incorrect VLAN permissions or mismatched
+            settings can cause connectivity problems.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.8 Native VLAN</h2>
+
+        <p>
+            On an IEEE 802.1Q trunk, the native VLAN is the VLAN whose
+            frames are transmitted untagged by default in traditional
+            native-VLAN operation.
+        </p>
+
+        <p>
+            The native VLAN must be configured consistently across
+            connected trunk devices. A mismatch can cause traffic
+            to be associated with the wrong VLAN.
+        </p>
+
+        <ul class="sw-list">
+            <li>Document the native VLAN used on trunk links.</li>
+            <li>Avoid relying on default settings in production networks.</li>
+            <li>Use a deliberate network configuration policy.</li>
+            <li>Follow the equipment manufacturer's recommendations.</li>
+        </ul>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.9 VLAN Communication</h2>
+
+        <p>
+            Devices in the same VLAN can communicate at Layer 2
+            when other network conditions allow it. Devices in
+            different VLANs require Layer 3 routing to communicate.
+        </p>
+
+        <h3>Same VLAN communication</h3>
+
+        <p>
+            Computer A and Computer B are both assigned to VLAN 10.
+            Their switch can forward frames within that VLAN.
+        </p>
+
+        <h3>Different VLAN communication</h3>
+
+        <p>
+            Computer A belongs to VLAN 10, while Computer C belongs
+            to VLAN 20. Communication between them requires a router
+            or Layer 3 switch, along with appropriate IP addressing
+            and routing policies.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.10 Inter-VLAN Routing</h2>
+
+        <p>
+            Inter-VLAN routing allows devices in different VLANs
+            to communicate through a Layer 3 device.
+        </p>
+
+        <h3>Method 1: Router-on-a-Stick</h3>
+
+        <p>
+            A router uses one physical interface with multiple
+            logical subinterfaces. Each subinterface is associated
+            with a VLAN and its IP gateway address.
+        </p>
+
+        <div class="sw-diagram">
+            <svg viewBox="0 0 700 290" role="img"
+                 aria-label="Router-on-a-stick architecture connecting two VLANs">
+                <rect x="245" y="15" width="210" height="70" rx="12"
+                      fill="#3b286f" stroke="#b69aff" stroke-width="2"/>
+
+                <text x="350" y="45" fill="white"
+                      text-anchor="middle" font-size="19">ROUTER</text>
+                <text x="350" y="67" fill="#e1d4ff"
+                      text-anchor="middle" font-size="12">Subinterfaces</text>
+
+                <path d="M350 85 V130" stroke="#ed7de0" stroke-width="5"/>
+                <text x="370" y="113" fill="#f2b3e9" font-size="12">
+                    802.1Q trunk
+                </text>
+
+                <rect x="245" y="130" width="210" height="60" rx="10"
+                      fill="#263c66" stroke="#a98bff" stroke-width="2"/>
+
+                <text x="350" y="167" fill="white"
+                      text-anchor="middle" font-size="19">SWITCH</text>
+
+                <path d="M295 190 V220 H145 V245 M405 190 V220 H555 V245"
+                      stroke="#a98bff" stroke-width="3" fill="none"/>
+
+                <rect x="40" y="245" width="210" height="40" rx="8"
+                      fill="#164b48"/>
+                <rect x="450" y="245" width="210" height="40" rx="8"
+                      fill="#54264e"/>
+
+                <g fill="white" text-anchor="middle" font-size="14">
+                    <text x="145" y="270">VLAN 10</text>
+                    <text x="555" y="270">VLAN 20</text>
+                </g>
+            </svg>
+        </div>
+
+        <h3>Method 2: Layer 3 Switch</h3>
+
+        <p>
+            A multilayer switch can perform both switching and routing.
+            It can use switched virtual interfaces (SVIs) to provide
+            gateway addresses for VLANs.
+        </p>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Router-on-a-Stick</th>
+                    <th>Layer 3 Switch</th>
+                </tr>
+                <tr>
+                    <td>Routing device</td>
+                    <td>Router</td>
+                    <td>Multilayer switch</td>
+                </tr>
+                <tr>
+                    <td>VLAN gateways</td>
+                    <td>Router subinterfaces</td>
+                    <td>SVIs</td>
+                </tr>
+                <tr>
+                    <td>Common use</td>
+                    <td>Smaller or teaching labs</td>
+                    <td>Many enterprise LANs</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.11 Switch Virtual Interfaces (SVIs)</h2>
+
+        <p>
+            An SVI is a logical Layer 3 interface associated with
+            a VLAN. It can provide a default gateway for devices
+            in that VLAN when configured on a Layer 3-capable switch.
+        </p>
+
+        <p>For example, a network may use:</p>
+
+        <div class="sw-code">VLAN 10: 192.168.10.0/24
+Gateway:  192.168.10.1
+
+VLAN 20: 192.168.20.0/24
+Gateway:  192.168.20.1
+
+VLAN 30: 192.168.30.0/24
+Gateway:  192.168.30.1</div>
+
+        <p>
+            Each VLAN has its own IP network and gateway. The Layer 3
+            switch routes between VLANs according to its routing
+            configuration and applicable policies.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.12 Spanning Tree Protocol (STP)</h2>
+
+        <p>
+            Redundant links improve network availability, but they
+            can create Layer 2 loops. Ethernet frames do not have
+            a Layer 2 hop limit like IP packets do.
+        </p>
+
+        <p>
+            A switching loop can cause repeated frame circulation,
+            broadcast storms and MAC address table instability.
+        </p>
+
+        <p>
+            Spanning Tree Protocol (STP) helps prevent Layer 2 loops
+            by creating a loop-free logical topology. It can place
+            redundant ports into a non-forwarding state while
+            maintaining backup paths.
+        </p>
+
+        <h3>Important STP concepts</h3>
+
+        <ul class="sw-list">
+            <li><strong>Root bridge:</strong> The reference switch selected by STP.</li>
+            <li><strong>Bridge ID:</strong> Information used in switch selection.</li>
+            <li><strong>Root port:</strong> The best path towards the root bridge.</li>
+            <li><strong>Designated port:</strong> A forwarding port selected for a network segment.</li>
+            <li><strong>Alternate port:</strong> A port that provides an alternative path.</li>
+            <li><strong>BPDU:</strong> Bridge Protocol Data Unit used to exchange STP information.</li>
+        </ul>
+
+        <div class="sw-diagram">
+            <svg viewBox="0 0 700 290" role="img"
+                 aria-label="Three switches with a redundant link controlled by spanning tree">
+                <g fill="#27365e" stroke="#a98bff" stroke-width="2">
+                    <rect x="260" y="20" width="180" height="65" rx="12"/>
+                    <rect x="70" y="200" width="180" height="65" rx="12"/>
+                    <rect x="450" y="200" width="180" height="65" rx="12"/>
+                </g>
+
+                <path d="M300 85 L160 200 M400 85 L540 200"
+                      stroke="#64ddc6" stroke-width="4"/>
+
+                <path d="M250 232 H450"
+                      stroke="#ed72d6" stroke-width="4"
+                      stroke-dasharray="10 8"/>
+
+                <g fill="white" text-anchor="middle" font-size="17">
+                    <text x="350" y="58">Root switch</text>
+                    <text x="160" y="239">Switch B</text>
+                    <text x="540" y="239">Switch C</text>
+                </g>
+
+                <text x="350" y="180" fill="#f1a9e4"
+                      text-anchor="middle" font-size="14">
+                    Redundant path controlled by STP
+                </text>
+            </svg>
+        </div>
+
+        <div class="sw-note">
+            STP does not simply remove redundant cables. It manages
+            forwarding paths so that a backup path can become
+            available when network conditions change.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.13 STP Variants</h2>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>Protocol</th>
+                    <th>Explanation</th>
+                </tr>
+                <tr>
+                    <td>STP (802.1D)</td>
+                    <td>Original Spanning Tree Protocol.</td>
+                </tr>
+                <tr>
+                    <td>RSTP (802.1w)</td>
+                    <td>Rapid Spanning Tree Protocol, designed for faster convergence.</td>
+                </tr>
+                <tr>
+                    <td>MSTP (802.1s)</td>
+                    <td>Multiple Spanning Tree Protocol, allowing VLANs to be mapped to spanning-tree instances.</td>
+                </tr>
+                <tr>
+                    <td>PVST+</td>
+                    <td>A Cisco implementation that runs a spanning-tree instance per VLAN.</td>
+                </tr>
+            </table>
+        </div>
+
+        <p>
+            The exact available protocols and configuration options
+            depend on the switch platform and software.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.14 EtherChannel and Link Aggregation</h2>
+
+        <p>
+            Link aggregation combines multiple physical network links
+            into one logical connection. This can increase available
+            aggregate bandwidth and provide link redundancy.
+        </p>
+
+        <p>
+            EtherChannel is commonly associated with Cisco equipment.
+            Link Aggregation Control Protocol (LACP), standardised by
+            IEEE 802.1AX, can negotiate aggregation between compatible
+            devices.
+        </p>
+
+        <h3>Benefits</h3>
+
+        <ul class="sw-list">
+            <li>Combines multiple physical links into a logical group.</li>
+            <li>Provides redundancy if an individual member link fails.</li>
+            <li>Can increase aggregate link capacity.</li>
+            <li>Can simplify network topology management.</li>
+        </ul>
+
+        <div class="sw-warning">
+            Link aggregation does not mean that every individual data
+            flow automatically uses the total combined bandwidth.
+            Traffic distribution depends on the device's hashing
+            and load-balancing method.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.15 Switch Management</h2>
+
+        <p>
+            Managed switches provide configuration and monitoring
+            capabilities. Administrators need a controlled method
+            of accessing these devices.
+        </p>
+
+        <h3>Common management methods</h3>
+
+        <div class="sw-grid">
+            <div class="sw-mini">
+                <h4>Console</h4>
+                <p>Direct local access, often used for initial setup and recovery.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>SSH</h4>
+                <p>Encrypted remote command-line administration.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>SNMP</h4>
+                <p>Network monitoring and management using structured information.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>Web interface</h4>
+                <p>Browser-based configuration on supported switches.</p>
+            </div>
+        </div>
+
+        <div class="sw-note">
+            Prefer encrypted management protocols, unique administrator
+            credentials, restricted management access and documented
+            configuration backups.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.16 Switch Security</h2>
+
+        <p>
+            Network switches are important infrastructure devices.
+            Poor configuration can expose network traffic or allow
+            unauthorised devices to connect.
+        </p>
+
+        <h3>Important defensive controls</h3>
+
+        <ul class="sw-list">
+            <li><strong>Port security:</strong> Restricts which MAC addresses can use a switch port, where supported.</li>
+            <li><strong>802.1X:</strong> Provides port-based network access control.</li>
+            <li><strong>DHCP snooping:</strong> Helps distinguish trusted and untrusted DHCP message sources.</li>
+            <li><strong>Dynamic ARP Inspection:</strong> Helps validate ARP messages using trusted binding information.</li>
+            <li><strong>BPDU Guard:</strong> Helps protect selected edge ports against unexpected BPDUs.</li>
+            <li><strong>Unused-port management:</strong> Disable or isolate ports that are not required.</li>
+            <li><strong>Management security:</strong> Restrict administrative access and use secure protocols.</li>
+        </ul>
+
+        <div class="sw-warning">
+            These controls must be planned and tested carefully.
+            An incorrect security configuration can interrupt
+            legitimate network access. Practise in a simulator
+            or an authorised lab.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.17 Voice VLANs and Special-Purpose VLANs</h2>
+
+        <p>
+            Organisations sometimes separate different device
+            categories into dedicated VLANs. This can make
+            administration and policy enforcement easier.
+        </p>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>VLAN category</th>
+                    <th>Example devices</th>
+                </tr>
+                <tr>
+                    <td>Data VLAN</td>
+                    <td>Staff computers and workstations.</td>
+                </tr>
+                <tr>
+                    <td>Voice VLAN</td>
+                    <td>IP phones and voice equipment.</td>
+                </tr>
+                <tr>
+                    <td>Guest VLAN</td>
+                    <td>Visitor devices.</td>
+                </tr>
+                <tr>
+                    <td>Management VLAN</td>
+                    <td>Switch and infrastructure management interfaces.</td>
+                </tr>
+                <tr>
+                    <td>Server VLAN</td>
+                    <td>Application and infrastructure servers.</td>
+                </tr>
+            </table>
+        </div>
+
+        <p>
+            A separate VLAN does not automatically guarantee privacy
+            or security. Routing and access policies must define
+            which devices are allowed to communicate.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.18 Switch Troubleshooting</h2>
+
+        <p>
+            When a device cannot communicate, administrators should
+            investigate the problem systematically rather than
+            changing random configuration settings.
+        </p>
+
+        <h3>Common symptoms and possible causes</h3>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>Problem</th>
+                    <th>Possible cause</th>
+                    <th>What to check</th>
+                </tr>
+                <tr>
+                    <td>No link</td>
+                    <td>Cable, port or device issue.</td>
+                    <td>Physical connection and interface status.</td>
+                </tr>
+                <tr>
+                    <td>Wrong network</td>
+                    <td>Incorrect VLAN assignment.</td>
+                    <td>Access VLAN and port configuration.</td>
+                </tr>
+                <tr>
+                    <td>VLAN unavailable across switches</td>
+                    <td>Trunk or VLAN permission issue.</td>
+                    <td>Trunk configuration and allowed VLANs.</td>
+                </tr>
+                <tr>
+                    <td>Different VLANs cannot communicate</td>
+                    <td>Routing or gateway problem.</td>
+                    <td>SVIs, routing and access policies.</td>
+                </tr>
+                <tr>
+                    <td>Intermittent connectivity</td>
+                    <td>Physical, loop or configuration issue.</td>
+                    <td>Logs, STP state and interface counters.</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>Useful Cisco IOS verification commands</h3>
+
+        <div class="sw-code">show vlan brief
+show interfaces status
+show interfaces trunk
+show mac address-table
+show spanning-tree
+show interfaces
+show running-config
+show ip interface brief</div>
+
+        <p>
+            These are inspection commands for compatible Cisco IOS
+            environments. Other vendors use different command syntax.
+        </p>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.19 Practical Lab: Design a VLAN Network</h2>
+
+        <p>
+            Use Cisco Packet Tracer or another authorised network
+            simulator to design a small campus network.
+        </p>
+
+        <h3>Scenario</h3>
+
+        <p>
+            A university has three departments that need separate
+            network segments.
+        </p>
+
+        <div class="sw-table-wrap">
+            <table>
+                <tr>
+                    <th>Department</th>
+                    <th>VLAN</th>
+                    <th>Example network</th>
+                </tr>
+                <tr>
+                    <td>Administration</td>
+                    <td>10</td>
+                    <td>192.168.10.0/24</td>
+                </tr>
+                <tr>
+                    <td>Students</td>
+                    <td>20</td>
+                    <td>192.168.20.0/24</td>
+                </tr>
+                <tr>
+                    <td>Servers</td>
+                    <td>30</td>
+                    <td>192.168.30.0/24</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>Learning objectives</h3>
+
+        <ul class="sw-list">
+            <li>Understand how multiple VLANs operate on a switched network.</li>
+            <li>Assign end devices to the intended VLANs.</li>
+            <li>Understand the purpose of a trunk between switches.</li>
+            <li>Plan separate IP subnets for the departments.</li>
+            <li>Explore how a Layer 3 device provides inter-VLAN routing.</li>
+            <li>Verify the network using simulation and inspection commands.</li>
+        </ul>
+
+        <h3>Questions to investigate</h3>
+
+        <ol class="sw-list">
+            <li>Can two computers in the same VLAN communicate?</li>
+            <li>Why do computers in different VLANs need routing?</li>
+            <li>What happens if a required VLAN is missing from a trunk?</li>
+            <li>What is the role of the default gateway?</li>
+            <li>Why is STP important when redundant switch links exist?</li>
+        </ol>
+
+        <div class="sw-note">
+            Keep all practical exercises inside your own simulator
+            or network environment where you have explicit permission.
+        </div>
+    </section>
+
+    <section class="sw-section">
+        <h2>7.20 Professional Network Design Principles</h2>
+
+        <p>
+            A well-designed switched network should be reliable,
+            manageable, secure and capable of growing as an
+            organisation expands.
+        </p>
+
+        <div class="sw-grid">
+            <div class="sw-mini">
+                <h4>Segmentation</h4>
+                <p>Separate devices according to their function and security requirements.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>Redundancy</h4>
+                <p>Plan backup connections and avoid single points of failure.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>Documentation</h4>
+                <p>Record VLAN IDs, port assignments, IP ranges and network diagrams.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>Monitoring</h4>
+                <p>Observe interface status, errors, utilisation and device health.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>Access control</h4>
+                <p>Limit network and administrative access according to policy.</p>
+            </div>
+
+            <div class="sw-mini">
+                <h4>Scalability</h4>
+                <p>Design addressing and switching capacity for future expansion.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="sw-summary">
+        <h2>Module 7 Summary</h2>
+
+        <p>
+            You have explored how switches connect devices and forward
+            Ethernet frames, how VLANs create separate broadcast domains,
+            and how trunk links transport multiple VLANs.
+        </p>
+
+        <p>
+            You also studied inter-VLAN routing, SVIs, Spanning Tree
+            Protocol, EtherChannel, switch management, security
+            and troubleshooting.
+        </p>
+
+        <p><strong>Key concepts to remember:</strong></p>
+
+        <ul class="sw-list">
+            <li>Switches learn MAC addresses and use them for forwarding.</li>
+            <li>VLANs logically separate Layer 2 networks.</li>
+            <li>Access ports commonly connect end devices.</li>
+            <li>Trunk ports carry traffic for multiple VLANs.</li>
+            <li>Inter-VLAN communication requires Layer 3 routing.</li>
+            <li>STP helps prevent Layer 2 switching loops.</li>
+            <li>Switch security requires more than VLAN separation.</li>
+        </ul>
+    </section>
+
+    <section class="sw-section">
+        <h2>Module 7 Assessment</h2>
+
+        <p>
+            Test your understanding of switching, VLANs, trunking,
+            routing and network design.
+        </p>
+
+        <div id="networkAssessment">
+            <p>Loading assessment...</p>
+        </div>
+    </section>
+
+    <footer class="sw-footer">
+        <p>MASTERCLASS — Learn. Practise. Master Technology.</p>
+        <p>Built in Kenya, for learners everywhere.</p>
+        <p>Made by Wesamba Innocent from Kenya</p>
+    </footer>
+
+</main>
+
+<script src="network-module-7.js"></script>
+
+</body>
+</html>
