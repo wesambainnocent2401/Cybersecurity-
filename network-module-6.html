@@ -1,0 +1,1366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MASTERCLASS Module 6: Detailed lessons on subnetting, CIDR, IPv4 subnet masks, FLSM and VLSM.">
+    <title>Module 6: Subnetting and CIDR | MASTERCLASS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --subnet-bg: #0b0b18;
+            --subnet-card: #15152a;
+            --subnet-light: #20203b;
+            --subnet-purple: #8b5cf6;
+            --subnet-pink: #ec4899;
+            --subnet-text: #f3f0ff;
+            --subnet-muted: #b2aec9;
+            --subnet-border: rgba(167,139,250,.2);
+        }
+
+        .subnet-page {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+            color: var(--subnet-text);
+        }
+
+        .subnet-hero {
+            padding: 40px 28px;
+            border: 1px solid var(--subnet-border);
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(236,72,153,.22), transparent 35%),
+                linear-gradient(135deg,#19152f,#101020);
+            margin-bottom: 28px;
+        }
+
+        .subnet-label {
+            color: #d8b4fe;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .subnet-hero h1 {
+            font-size: clamp(30px,5vw,46px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .subnet-gradient {
+            background: linear-gradient(90deg,#a78bfa,#f472b6);
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .subnet-page p,
+        .subnet-page li {
+            color: var(--subnet-muted);
+            line-height: 1.85;
+        }
+
+        .subnet-section {
+            padding: 25px;
+            margin: 24px 0;
+            border: 1px solid var(--subnet-border);
+            background: var(--subnet-card);
+            border-radius: 18px;
+            scroll-margin-top: 20px;
+        }
+
+        .subnet-section h2 {
+            color: #e9d5ff;
+            font-size: 24px;
+            margin-top: 8px;
+        }
+
+        .subnet-section h3 {
+            color: #f0abfc;
+            margin-top: 25px;
+        }
+
+        .subnet-number {
+            color: #c4b5fd;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .subnet-note {
+            border-left: 4px solid var(--subnet-purple);
+            background: rgba(139,92,246,.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #ddd6fe;
+            line-height: 1.8;
+        }
+
+        .subnet-warning {
+            border-left: 4px solid var(--subnet-pink);
+            background: rgba(236,72,153,.09);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #fbcfe8;
+            line-height: 1.8;
+        }
+
+        .subnet-code {
+            background: #090914;
+            border: 1px solid var(--subnet-border);
+            border-radius: 10px;
+            padding: 16px;
+            overflow-x: auto;
+            color: #c4b5fd;
+            font-family: monospace;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .subnet-table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .subnet-table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+        }
+
+        .subnet-table th,
+        .subnet-table td {
+            border: 1px solid var(--subnet-border);
+            padding: 12px;
+            text-align: left;
+            color: var(--subnet-muted);
+        }
+
+        .subnet-table th {
+            color: #e9d5ff;
+            background: var(--subnet-light);
+        }
+
+        .subnet-visual {
+            background: #0b0b19;
+            border: 1px solid var(--subnet-border);
+            padding: 18px;
+            border-radius: 14px;
+            margin: 22px 0;
+        }
+
+        .subnet-visual-title {
+            color: #e9d5ff;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .subnet-address {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .subnet-octet {
+            padding: 17px 4px;
+            text-align: center;
+            border-radius: 8px;
+            background: linear-gradient(135deg,#6d28d9,#9333ea);
+            color: white;
+            font-weight: bold;
+        }
+
+        .subnet-octet.host {
+            background: linear-gradient(135deg,#be185d,#db2777);
+        }
+
+        .subnet-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--subnet-muted);
+        }
+
+        .subnet-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        .subnet-range {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .subnet-range span {
+            flex: 1 1 110px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid var(--subnet-border);
+            background: var(--subnet-light);
+            border-radius: 8px;
+            color: #ddd6fe;
+        }
+
+        .subnet-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .subnet-flow-box {
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            background: linear-gradient(135deg,#6d28d9,#9333ea);
+            color: white;
+            min-width: 110px;
+        }
+
+        .subnet-arrow {
+            color: #f472b6;
+            font-size: 23px;
+        }
+
+        .subnet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .subnet-mini-card {
+            padding: 17px;
+            background: var(--subnet-light);
+            border: 1px solid var(--subnet-border);
+            border-radius: 12px;
+        }
+
+        .subnet-mini-card strong {
+            display: block;
+            color: #d8b4fe;
+            margin-bottom: 8px;
+        }
+
+        .subnet-mini-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .subnet-formula {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 20px;
+            color: #f0abfc;
+            background: rgba(139,92,246,.1);
+            border-radius: 12px;
+            margin: 18px 0;
+        }
+
+        .subnet-progress-line {
+            display: flex;
+            gap: 6px;
+            margin: 15px 0;
+        }
+
+        .subnet-progress-line span {
+            height: 12px;
+            flex: 1;
+            border-radius: 4px;
+            background: #7c3aed;
+        }
+
+        .subnet-progress-line span.host-bit {
+            background: #db2777;
+        }
+
+        .subnet-task {
+            background: var(--subnet-light);
+            border: 1px solid var(--subnet-border);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .subnet-task strong {
+            color: #f0abfc;
+        }
+
+        .subnet-assessment {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg,rgba(109,40,217,.2),rgba(190,24,93,.13));
+            border: 1px solid var(--subnet-border);
+            border-radius: 18px;
+        }
+
+        .subnet-footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--subnet-muted);
+        }
+
+        .subnet-footer p {
+            margin: 5px;
+        }
+
+        @media(max-width:600px) {
+            .subnet-page {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .subnet-section {
+                padding: 18px;
+            }
+
+            .subnet-hero {
+                padding: 27px 18px;
+            }
+
+            .subnet-section h2 {
+                font-size: 21px;
+            }
+
+            .subnet-octet {
+                padding: 13px 2px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="subnet-page">
+
+    <header class="subnet-hero">
+        <span class="subnet-label">MASTERCLASS NETWORKING ACADEMY · MODULE 06</span>
+
+        <h1>
+            Subnetting and
+            <span class="subnet-gradient">CIDR</span>
+        </h1>
+
+        <p>
+            Master the techniques used to divide IP networks into smaller
+            logical networks. Learn subnet masks, binary calculations,
+            network addresses, broadcast addresses, usable host ranges,
+            FLSM, VLSM and professional network planning.
+        </p>
+
+        <div class="subnet-grid">
+            <div class="subnet-mini-card">
+                <strong>Level</strong>
+                <p>Intermediate</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Topics</strong>
+                <p>18 detailed sections</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Assessment</strong>
+                <p>10 questions</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 6.1 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.1 · INTRODUCTION</span>
+        <h2>What is subnetting?</h2>
+
+        <p>
+            Subnetting is the process of dividing one larger IP network
+            into smaller logical networks called subnets.
+        </p>
+
+        <p>
+            Imagine a university with hundreds of computers. Instead
+            of placing every computer into one large network, the
+            network administrator can divide the network into smaller
+            sections for students, lecturers, administration and servers.
+        </p>
+
+        <h3>Why is subnetting important?</h3>
+
+        <ul>
+            <li><strong>Organisation:</strong> Devices can be grouped according to departments or functions.</li>
+            <li><strong>Address efficiency:</strong> IP addresses can be allocated according to actual requirements.</li>
+            <li><strong>Security:</strong> Network separation can help control communication between groups.</li>
+            <li><strong>Performance management:</strong> Smaller broadcast domains can reduce unnecessary broadcast traffic.</li>
+            <li><strong>Administration:</strong> Networks become easier to manage and troubleshoot.</li>
+            <li><strong>Scalability:</strong> New subnets can be planned as an organisation grows.</li>
+        </ul>
+
+        <div class="subnet-visual">
+            <div class="subnet-visual-title">Visual: One network divided into four subnets</div>
+
+            <div class="subnet-flow">
+                <div class="subnet-flow-box">
+                    Original network<br>192.168.1.0/24
+                </div>
+                <div class="subnet-arrow">→</div>
+                <div class="subnet-flow-box">Subnetting</div>
+            </div>
+
+            <div class="subnet-grid">
+                <div class="subnet-mini-card">
+                    <strong>Subnet A</strong>
+                    <p>192.168.1.0/26</p>
+                    <p>Department 1</p>
+                </div>
+                <div class="subnet-mini-card">
+                    <strong>Subnet B</strong>
+                    <p>192.168.1.64/26</p>
+                    <p>Department 2</p>
+                </div>
+                <div class="subnet-mini-card">
+                    <strong>Subnet C</strong>
+                    <p>192.168.1.128/26</p>
+                    <p>Department 3</p>
+                </div>
+                <div class="subnet-mini-card">
+                    <strong>Subnet D</strong>
+                    <p>192.168.1.192/26</p>
+                    <p>Department 4</p>
+                </div>
+            </div>
+
+            <p>
+                One /24 network has been divided into four equal /26 subnets.
+            </p>
+        </div>
+
+        <div class="subnet-note">
+            Subnetting does not physically divide a network cable.
+            It divides an IP address allocation into smaller logical
+            networks.
+        </div>
+    </section>
+
+    <!-- 6.2 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.2 · IPv4 STRUCTURE</span>
+        <h2>Understanding IPv4 address structure</h2>
+
+        <p>
+            IPv4 addresses contain 32 binary bits. These bits are
+            divided into four groups called octets. Every octet
+            contains eight bits.
+        </p>
+
+        <p>Example IPv4 address:</p>
+
+        <div class="subnet-code">192.168.1.10</div>
+
+        <div class="subnet-visual">
+            <div class="subnet-visual-title">The four IPv4 octets</div>
+
+            <div class="subnet-address">
+                <div class="subnet-octet">192</div>
+                <div class="subnet-octet">168</div>
+                <div class="subnet-octet">1</div>
+                <div class="subnet-octet">10</div>
+            </div>
+
+            <div class="subnet-legend">
+                <span>Each box represents 8 bits.</span>
+                <span>Total = 32 bits.</span>
+            </div>
+        </div>
+
+        <p>
+            Each bit can contain either 0 or 1. An octet can therefore
+            represent 256 different values, ranging from 0 to 255.
+        </p>
+
+        <h3>Converting IPv4 addresses into binary</h3>
+
+        <p>
+            Computers process network information using binary values.
+            Each bit position in an octet has a decimal value:
+        </p>
+
+        <div class="subnet-table-wrap">
+            <table class="subnet-table">
+                <thead>
+                    <tr>
+                        <th>Bit position</th>
+                        <th>128</th>
+                        <th>64</th>
+                        <th>32</th>
+                        <th>16</th>
+                        <th>8</th>
+                        <th>4</th>
+                        <th>2</th>
+                        <th>1</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Binary example</th>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            Adding the values represented by 1 gives:
+        </p>
+
+        <div class="subnet-code">128 + 64 = 192</div>
+
+        <p>
+            Therefore, binary 11000000 represents decimal 192.
+        </p>
+
+        <h3>Complete address conversion</h3>
+
+        <div class="subnet-code">
+192.168.1.10
+
+11000000.10101000.00000001.00001010
+        </div>
+    </section>
+
+    <!-- 6.3 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.3 · NETWORK AND HOST BITS</span>
+        <h2>Network bits and host bits</h2>
+
+        <p>
+            An IPv4 address used with a subnet prefix has two logical
+            portions: the network portion and the host portion.
+        </p>
+
+        <div class="subnet-grid">
+            <div class="subnet-mini-card">
+                <strong>Network portion</strong>
+                <p>
+                    Identifies the network or subnet to which an
+                    IP address belongs.
+                </p>
+            </div>
+
+            <div class="subnet-mini-card">
+                <strong>Host portion</strong>
+                <p>
+                    Identifies an interface within the particular
+                    IPv4 subnet.
+                </p>
+            </div>
+        </div>
+
+        <p>
+            Consider 192.168.1.10/24. The first 24 bits are the
+            network portion, while the remaining 8 bits are the
+            host portion.
+        </p>
+
+        <div class="subnet-visual">
+            <div class="subnet-visual-title">Network and host bit illustration</div>
+
+            <div class="subnet-progress-line">
+                <span></span><span></span><span></span>
+                <span class="host-bit"></span>
+            </div>
+
+            <div class="subnet-legend">
+                <span><i class="subnet-dot" style="background:#7c3aed"></i>24 network bits</span>
+                <span><i class="subnet-dot" style="background:#db2777"></i>8 host bits</span>
+            </div>
+        </div>
+
+        <p>
+            The prefix length tells the device how many leading bits
+            identify the network. The remaining bits are used for
+            host addressing, subject to the subnet's addressing rules.
+        </p>
+    </section>
+
+    <!-- 6.4 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.4 · SUBNET MASKS</span>
+        <h2>Understanding subnet masks</h2>
+
+        <p>
+            A subnet mask is a 32-bit value used with an IPv4 address
+            to identify the network and host portions.
+        </p>
+
+        <div class="subnet-code">
+IP address:    192.168.1.10
+Subnet mask:   255.255.255.0
+CIDR prefix:   /24
+        </div>
+
+        <h3>Binary representation</h3>
+
+        <div class="subnet-code">
+11111111.11111111.11111111.00000000
+        </div>
+
+        <p>
+            The 24 consecutive 1 bits represent the network portion.
+            The remaining 8 zero bits represent the host portion.
+        </p>
+
+        <h3>Common subnet masks</h3>
+
+        <div class="subnet-table-wrap">
+            <table class="subnet-table">
+                <thead>
+                    <tr>
+                        <th>CIDR</th>
+                        <th>Subnet mask</th>
+                        <th>Host bits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>/8</td><td>255.0.0.0</td><td>24</td></tr>
+                    <tr><td>/16</td><td>255.255.0.0</td><td>16</td></tr>
+                    <tr><td>/20</td><td>255.255.240.0</td><td>12</td></tr>
+                    <tr><td>/24</td><td>255.255.255.0</td><td>8</td></tr>
+                    <tr><td>/25</td><td>255.255.255.128</td><td>7</td></tr>
+                    <tr><td>/26</td><td>255.255.255.192</td><td>6</td></tr>
+                    <tr><td>/27</td><td>255.255.255.224</td><td>5</td></tr>
+                    <tr><td>/28</td><td>255.255.255.240</td><td>4</td></tr>
+                    <tr><td>/29</td><td>255.255.255.248</td><td>3</td></tr>
+                    <tr><td>/30</td><td>255.255.255.252</td><td>2</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subnet-note">
+            A longer prefix means more bits are allocated to the
+            network portion and fewer bits remain for host addresses.
+        </div>
+    </section>
+
+    <!-- 6.5 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.5 · CIDR</span>
+        <h2>Classless Inter-Domain Routing</h2>
+
+        <p>
+            CIDR stands for Classless Inter-Domain Routing. It represents
+            an IPv4 network prefix using slash notation.
+        </p>
+
+        <div class="subnet-code">
+192.168.1.0/24
+192.168.1.0/25
+192.168.1.0/26
+10.0.0.0/8
+172.16.0.0/16
+        </div>
+
+        <p>
+            The number after the slash tells us how many leading bits
+            represent the network portion.
+        </p>
+
+        <h3>Why CIDR is important</h3>
+
+        <ul>
+            <li>Supports flexible network sizes.</li>
+            <li>Reduces unnecessary IPv4 address allocation.</li>
+            <li>Supports route aggregation.</li>
+            <li>Makes network planning more efficient.</li>
+        </ul>
+
+        <div class="subnet-note">
+            For example, /24 means 24 network bits and 8 host bits.
+            /26 means 26 network bits and 6 host bits.
+        </div>
+    </section>
+
+    <!-- 6.6 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.6 · SUBNETTING FORMULAS</span>
+        <h2>Important subnetting formulas</h2>
+
+        <h3>1. Calculate total addresses</h3>
+
+        <div class="subnet-formula">
+            2<sup>h</sup>
+        </div>
+
+        <p>
+            Here, h is the number of host bits.
+        </p>
+
+        <h3>2. Calculate traditional usable IPv4 hosts</h3>
+
+        <div class="subnet-formula">
+            2<sup>h</sup> − 2
+        </div>
+
+        <p>
+            For an ordinary IPv4 subnet, the network address and
+            directed broadcast address are normally excluded from
+            host assignment.
+        </p>
+
+        <div class="subnet-warning">
+            There are exceptions. In particular, /31 prefixes can
+            use both addresses on point-to-point links under RFC 3021.
+            A /32 represents a single host route.
+        </div>
+
+        <h3>3. Calculate the number of subnets</h3>
+
+        <div class="subnet-formula">
+            2<sup>s</sup>
+        </div>
+
+        <p>
+            Here, s represents the number of bits borrowed from the
+            original host portion.
+        </p>
+    </section>
+
+    <!-- 6.7 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.7 · WORKED EXAMPLE</span>
+        <h2>Calculating usable hosts</h2>
+
+        <p>
+            Suppose a network uses the prefix /26. How many usable
+            IPv4 host addresses are available in an ordinary /26 subnet?
+        </p>
+
+        <h3>Step 1: Find the host bits</h3>
+
+        <div class="subnet-code">32 − 26 = 6 host bits</div>
+
+        <h3>Step 2: Calculate total addresses</h3>
+
+        <div class="subnet-code">2⁶ = 64 total addresses</div>
+
+        <h3>Step 3: Calculate usable hosts</h3>
+
+        <div class="subnet-code">64 − 2 = 62 usable hosts</div>
+
+        <div class="subnet-note">
+            Answer: An ordinary /26 IPv4 subnet has 64 total
+            addresses and 62 traditional usable host addresses.
+        </div>
+    </section>
+
+    <!-- 6.8 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.8 · BLOCK SIZE</span>
+        <h2>Understanding subnet block sizes</h2>
+
+        <p>
+            Block size describes the number of addresses in each
+            subnet increment for the octet where the subnet boundary
+            occurs.
+        </p>
+
+        <div class="subnet-formula">
+            Block size = 256 − subnet mask value
+        </div>
+
+        <h3>Example: /26</h3>
+
+        <p>
+            The subnet mask for /26 is 255.255.255.192.
+            The relevant octet is the last one.
+        </p>
+
+        <div class="subnet-code">256 − 192 = 64</div>
+
+        <p>
+            This means the subnet boundaries occur every 64 addresses.
+        </p>
+
+        <div class="subnet-visual">
+            <div class="subnet-visual-title">Four /26 blocks inside a /24</div>
+
+            <div class="subnet-range">
+                <span>0–63</span>
+                <span>64–127</span>
+                <span>128–191</span>
+                <span>192–255</span>
+            </div>
+
+            <p>Each block contains 64 total addresses.</p>
+        </div>
+
+        <h3>Common block sizes</h3>
+
+        <div class="subnet-table-wrap">
+            <table class="subnet-table">
+                <thead>
+                    <tr>
+                        <th>Prefix</th>
+                        <th>Mask value</th>
+                        <th>Block size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>/25</td><td>128</td><td>128</td></tr>
+                    <tr><td>/26</td><td>192</td><td>64</td></tr>
+                    <tr><td>/27</td><td>224</td><td>32</td></tr>
+                    <tr><td>/28</td><td>240</td><td>16</td></tr>
+                    <tr><td>/29</td><td>248</td><td>8</td></tr>
+                    <tr><td>/30</td><td>252</td><td>4</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 6.9 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.9 · SUBNET RANGES</span>
+        <h2>Finding network, host and broadcast addresses</h2>
+
+        <p>
+            Every ordinary IPv4 subnet has an address range containing
+            three important address categories.
+        </p>
+
+        <div class="subnet-grid">
+            <div class="subnet-mini-card">
+                <strong>Network address</strong>
+                <p>Identifies the subnet itself.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Usable host range</strong>
+                <p>Addresses normally assigned to devices.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Broadcast address</strong>
+                <p>Used to send IPv4 broadcast traffic to the subnet.</p>
+            </div>
+        </div>
+
+        <h3>Worked example: 192.168.1.70/26</h3>
+
+        <p>
+            A /26 network has a block size of 64.
+            The last-octet ranges are:
+        </p>
+
+        <div class="subnet-range">
+            <span>0–63</span>
+            <span>64–127</span>
+            <span>128–191</span>
+            <span>192–255</span>
+        </div>
+
+        <p>
+            Since 70 falls between 64 and 127, it belongs to the
+            192.168.1.64/26 subnet.
+        </p>
+
+        <div class="subnet-table-wrap">
+            <table class="subnet-table">
+                <tbody>
+                    <tr><th>Network address</th><td>192.168.1.64</td></tr>
+                    <tr><th>First usable host</th><td>192.168.1.65</td></tr>
+                    <tr><th>Last usable host</th><td>192.168.1.126</td></tr>
+                    <tr><th>Broadcast address</th><td>192.168.1.127</td></tr>
+                    <tr><th>Total addresses</th><td>64</td></tr>
+                    <tr><th>Usable hosts</th><td>62</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subnet-note">
+            192.168.1.70 is a usable host address within this subnet.
+            The network and broadcast addresses are not normally
+            assigned to individual hosts.
+        </div>
+    </section>
+
+    <!-- 6.10 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.10 · COMMON PREFIXES</span>
+        <h2>Understanding /24 through /30</h2>
+
+        <p>
+            These prefixes are frequently used when planning IPv4
+            networks. Every additional network bit reduces the
+            available host address space.
+        </p>
+
+        <div class="subnet-table-wrap">
+            <table class="subnet-table">
+                <thead>
+                    <tr>
+                        <th>Prefix</th>
+                        <th>Total addresses</th>
+                        <th>Traditional usable hosts</th>
+                        <th>Subnet mask</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>/24</td><td>256</td><td>254</td><td>255.255.255.0</td></tr>
+                    <tr><td>/25</td><td>128</td><td>126</td><td>255.255.255.128</td></tr>
+                    <tr><td>/26</td><td>64</td><td>62</td><td>255.255.255.192</td></tr>
+                    <tr><td>/27</td><td>32</td><td>30</td><td>255.255.255.224</td></tr>
+                    <tr><td>/28</td><td>16</td><td>14</td><td>255.255.255.240</td></tr>
+                    <tr><td>/29</td><td>8</td><td>6</td><td>255.255.255.248</td></tr>
+                    <tr><td>/30</td><td>4</td><td>2</td><td>255.255.255.252</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Where are these prefixes useful?</h3>
+
+        <ul>
+            <li>/24: A relatively large ordinary subnet.</li>
+            <li>/25: Up to 126 traditional usable hosts.</li>
+            <li>/26: Up to 62 traditional usable hosts.</li>
+            <li>/27: Up to 30 traditional usable hosts.</li>
+            <li>/28: Up to 14 traditional usable hosts.</li>
+            <li>/29: Up to 6 traditional usable hosts.</li>
+            <li>/30: Often used for traditional point-to-point IPv4 links.</li>
+        </ul>
+    </section>
+
+    <!-- 6.11 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.11 · FIXED LENGTH SUBNETTING</span>
+        <h2>Fixed-Length Subnet Masking (FLSM)</h2>
+
+        <p>
+            FLSM means Fixed-Length Subnet Masking. Every subnet created
+            from the original network uses the same subnet mask and
+            therefore has the same size.
+        </p>
+
+        <h3>Worked example</h3>
+
+        <p>
+            An organisation has 192.168.10.0/24 and needs four
+            equal-sized subnets.
+        </p>
+
+        <p>
+            Two bits must be borrowed because 2² = 4. The resulting
+            prefix is /26.
+        </p>
+
+        <div class="subnet-grid">
+            <div class="subnet-mini-card">
+                <strong>Subnet 1</strong>
+                <p>192.168.10.0/26</p>
+                <p>62 usable hosts</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Subnet 2</strong>
+                <p>192.168.10.64/26</p>
+                <p>62 usable hosts</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Subnet 3</strong>
+                <p>192.168.10.128/26</p>
+                <p>62 usable hosts</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Subnet 4</strong>
+                <p>192.168.10.192/26</p>
+                <p>62 usable hosts</p>
+            </div>
+        </div>
+
+        <h3>Advantages</h3>
+        <ul>
+            <li>Easy to calculate and administer.</li>
+            <li>All subnet sizes are predictable.</li>
+            <li>Useful when departments have similar requirements.</li>
+        </ul>
+
+        <h3>Limitations</h3>
+        <ul>
+            <li>Can waste addresses when departments have different sizes.</li>
+            <li>Less efficient for networks with unequal host requirements.</li>
+        </ul>
+    </section>
+
+    <!-- 6.12 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.12 · VARIABLE LENGTH SUBNETTING</span>
+        <h2>Variable-Length Subnet Masking (VLSM)</h2>
+
+        <p>
+            VLSM allows different subnets within an address allocation
+            to use different prefix lengths.
+        </p>
+
+        <p>
+            A large department can receive a larger subnet, while a
+            smaller department receives a smaller subnet.
+        </p>
+
+        <h3>Example organisation</h3>
+
+        <ul>
+            <li>Administration: 50 devices.</li>
+            <li>Technical department: 25 devices.</li>
+            <li>Management: 10 devices.</li>
+        </ul>
+
+        <div class="subnet-table-wrap">
+            <table class="subnet-table">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Required hosts</th>
+                        <th>Prefix</th>
+                        <th>Usable capacity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Administration</td><td>50</td><td>/26</td><td>62</td></tr>
+                    <tr><td>Technical</td><td>25</td><td>/27</td><td>30</td></tr>
+                    <tr><td>Management</td><td>10</td><td>/28</td><td>14</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subnet-note">
+            VLSM makes address allocation more efficient by matching
+            subnet sizes to actual requirements.
+        </div>
+    </section>
+
+    <!-- 6.13 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.13 · VLSM PLANNING</span>
+        <h2>How to plan a VLSM network</h2>
+
+        <p>
+            A common approach is to allocate the largest required
+            subnet first, then allocate smaller subnets from the
+            remaining address space.
+        </p>
+
+        <h3>Worked address allocation</h3>
+
+        <p>
+            Suppose an organisation receives 192.168.20.0/24 and
+            needs subnets for 50, 25 and 10 hosts.
+        </p>
+
+        <h3>First allocation: Administration</h3>
+
+        <div class="subnet-code">
+Network:   192.168.20.0/26
+Usable:    192.168.20.1 - 192.168.20.62
+Broadcast: 192.168.20.63
+        </div>
+
+        <h3>Second allocation: Technical</h3>
+
+        <div class="subnet-code">
+Network:   192.168.20.64/27
+Usable:    192.168.20.65 - 192.168.20.94
+Broadcast: 192.168.20.95
+        </div>
+
+        <h3>Third allocation: Management</h3>
+
+        <div class="subnet-code">
+Network:   192.168.20.96/28
+Usable:    192.168.20.97 - 192.168.20.110
+Broadcast: 192.168.20.111
+        </div>
+
+        <p>
+            The remaining address space can be reserved for future
+            subnets, provided that new allocations do not overlap
+            existing ranges.
+        </p>
+    </section>
+
+    <!-- 6.14 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.14 · SUBNETTING AND ROUTING</span>
+        <h2>How routers use subnet information</h2>
+
+        <p>
+            Routers examine destination IP addresses and routing
+            tables to decide where packets should be forwarded.
+        </p>
+
+        <p>
+            When multiple routes match a destination address,
+            routers normally select the route with the longest
+            matching prefix.
+        </p>
+
+        <div class="subnet-visual">
+            <div class="subnet-visual-title">Conceptual network diagram</div>
+
+            <div class="subnet-flow">
+                <div class="subnet-flow-box">Subnet A<br>192.168.1.0/26</div>
+                <div class="subnet-arrow">↔</div>
+                <div class="subnet-flow-box">Router</div>
+                <div class="subnet-arrow">↔</div>
+                <div class="subnet-flow-box">Subnet B<br>192.168.1.64/26</div>
+            </div>
+
+            <p>
+                A router can connect different IP subnets and forward
+                traffic between them according to its routing table.
+            </p>
+        </div>
+
+        <p>
+            Devices sending traffic outside their local IP subnet
+            normally forward it to their configured default gateway.
+        </p>
+    </section>
+
+    <!-- 6.15 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.15 · NETWORK DESIGN</span>
+        <h2>Subnetting in real organisations</h2>
+
+        <p>
+            Subnetting is used when designing networks for universities,
+            businesses, hospitals, data centres and other organisations.
+        </p>
+
+        <h3>University network example</h3>
+
+        <div class="subnet-grid">
+            <div class="subnet-mini-card">
+                <strong>Administration</strong>
+                <p>Office computers and printers.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Students</strong>
+                <p>Student computer laboratories.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Lecturers</strong>
+                <p>Academic staff devices.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Servers</strong>
+                <p>Internal applications and services.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Guest Wi-Fi</strong>
+                <p>Visitors and temporary devices.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Network management</strong>
+                <p>Approved infrastructure administration.</p>
+            </div>
+        </div>
+
+        <p>
+            These groups can be separated using VLANs and routing.
+            Firewall policies can then control which groups may
+            communicate with one another.
+        </p>
+
+        <div class="subnet-warning">
+            Subnetting alone does not guarantee security. Network
+            separation should be combined with appropriate firewall
+            rules, access controls and secure configurations.
+        </div>
+    </section>
+
+    <!-- 6.16 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.16 · TROUBLESHOOTING</span>
+        <h2>Common subnetting mistakes</h2>
+
+        <div class="subnet-grid">
+            <div class="subnet-mini-card">
+                <strong>Wrong subnet mask</strong>
+                <p>A device may incorrectly identify local and remote destinations.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Incorrect gateway</strong>
+                <p>Devices may fail to reach external networks.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Overlapping subnets</strong>
+                <p>Conflicting allocations can create routing problems.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Wrong host range</strong>
+                <p>Network and broadcast addresses may be assigned incorrectly.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Incorrect prefix</strong>
+                <p>A wrong prefix changes the network boundary and range.</p>
+            </div>
+            <div class="subnet-mini-card">
+                <strong>Duplicate IP addresses</strong>
+                <p>Two devices may be configured with the same IP address.</p>
+            </div>
+        </div>
+
+        <h3>Useful Windows commands</h3>
+        <div class="subnet-code">
+ipconfig
+ipconfig /all
+route print
+ping 127.0.0.1
+        </div>
+
+        <h3>Useful Linux commands</h3>
+        <div class="subnet-code">
+ip addr
+ip route
+ip route get 8.8.8.8
+ping -c 4 127.0.0.1
+        </div>
+
+        <p>
+            These commands help inspect your own device's IP
+            configuration, routing information and local connectivity.
+        </p>
+    </section>
+
+    <!-- 6.17 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.17 · PRACTICAL LABORATORY</span>
+        <h2>Practical subnetting exercises</h2>
+
+        <p>
+            Work through these exercises using a notebook or calculator.
+            Later, recreate the networks in Cisco Packet Tracer.
+        </p>
+
+        <div class="subnet-task">
+            <strong>Exercise 1: Calculate usable hosts</strong>
+            <p>
+                A network uses 192.168.5.0/27. Calculate the total
+                addresses and traditional usable host addresses.
+            </p>
+            <p>Hint: 32 − 27 = 5 host bits.</p>
+        </div>
+
+        <div class="subnet-task">
+            <strong>Exercise 2: Find a subnet range</strong>
+            <p>
+                A device has the address 192.168.4.100/26.
+                Find its network address, first usable host,
+                last usable host and broadcast address.
+            </p>
+        </div>
+
+        <div class="subnet-task">
+            <strong>Exercise 3: Create four subnets</strong>
+            <p>
+                Divide 10.10.10.0/24 into four equal-sized IPv4
+                subnets. Identify their network addresses and prefixes.
+            </p>
+        </div>
+
+        <div class="subnet-task">
+            <strong>Exercise 4: VLSM planning</strong>
+            <p>
+                Plan an address allocation for departments requiring
+                60, 28 and 12 hosts. Choose suitable prefixes and
+                ensure the allocations do not overlap.
+            </p>
+        </div>
+
+        <div class="subnet-task">
+            <strong>Exercise 5: Explain the concepts</strong>
+            <p>
+                Explain the difference between a network address,
+                broadcast address, host address and subnet mask.
+            </p>
+        </div>
+
+        <h3>Recommended practice tools</h3>
+
+        <ul>
+            <li>Cisco Packet Tracer for creating simulated networks.</li>
+            <li>A notebook or calculator for binary and subnet calculations.</li>
+            <li>Your own computer or a permitted virtual lab for inspecting IP configuration.</li>
+        </ul>
+
+        <div class="subnet-warning">
+            Keep practical network testing inside your own equipment,
+            a simulator or an environment where you have explicit
+            permission.
+        </div>
+    </section>
+
+    <!-- 6.18 -->
+    <section class="subnet-section">
+        <span class="subnet-number">6.18 · MODULE SUMMARY</span>
+        <h2>What you should now understand</h2>
+
+        <ul>
+            <li>Subnetting divides larger IP networks into smaller logical networks.</li>
+            <li>IPv4 addresses contain 32 bits arranged in four octets.</li>
+            <li>Subnet masks identify network and host portions.</li>
+            <li>CIDR represents network prefixes using slash notation.</li>
+            <li>Host bits determine the number of address positions.</li>
+            <li>Block sizes help identify subnet boundaries.</li>
+            <li>Network, host and broadcast addresses have different purposes.</li>
+            <li>FLSM creates equal-sized subnets.</li>
+            <li>VLSM supports subnets of different sizes.</li>
+            <li>Subnetting is essential in network engineering and administration.</li>
+        </ul>
+
+        <div class="subnet-note">
+            You have reached the end of Module 6. Complete the assessment
+            below to test your understanding.
+        </div>
+    </section>
+
+    <!-- ASSESSMENT -->
+    <section class="subnet-assessment" id="assessment">
+        <span class="subnet-number">MODULE 06 · KNOWLEDGE CHECK</span>
+        <h2>Subnetting Assessment</h2>
+
+        <p>
+            Answer all 10 questions. You need at least 7 correct answers
+            to pass.
+        </p>
+
+        <div id="networkAssessment"></div>
+    </section>
+
+    <footer class="subnet-footer">
+        <p>MASTERCLASS · Learn. Practise. Master Technology.</p>
+        <p>Made by Wesamba Innocent from Kenya</p>
+        <p>Built in Kenya, for learners everywhere.</p>
+    </footer>
+
+</main>
+
+<script src="network-module-6.js"></script>
+
+</body>
+</html>
